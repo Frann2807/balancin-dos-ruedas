@@ -1,0 +1,15 @@
+exportar_F3 02-Dec-2026 11:13:27
+
+==== N = 20 (r_w = 0.01651 m, q = 0.01122 rad, signo = -1)
+LQR K [V por m, m/s, rad, rad/s] = [ -22.589 -19.5193 -30.2151 -2.11672]
+firmware k1..k4 [N] = [ -13.5293 -11.6908 -18.0968 -1.26778]  (V por N = 1.66963)
+cascada Ko = [ -70.5387 -108.284 -89.9393 -5.97702]; PI Kp = 0.282, Ki = 7.21
+observador: polos discretos (s) = [ -891.5 -3257 -22.39 -4.151 -0.009258]
+
+==== N = 40 (r_w = 0.01720 m, q = 0.00560999 rad, signo = +1)
+LQR K [V por m, m/s, rad, rad/s] = [ -25.5374 -26.6875 -37.0386 -2.75994]
+firmware k1..k4 [N] = [ -29.3632 -30.6857 -42.5875 -3.17342]  (V por N = 0.869705)
+cascada Ko = [ -40.8682 -87.8435 -56.725 -3.73313]; PI Kp = 0.527, Ki = 14.4
+observador: polos discretos (s) = [ -693 -2753 -46.14 -1.935 -0.03265]
+
+Escrito C:\Users\Francisco Miranda\Desktop\ProyectoCyS\simulacion\scripts\control\..\..\..\firmware\balancin\balance_F3_param.h

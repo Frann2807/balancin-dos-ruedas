@@ -1,0 +1,5 @@
+archivo,config,vbat_V,piaw,valido,nota
+M8_N20_aire_01.csv,20,8.26,1,0,"la rueda rozo el suelo (informado por Francisco, 1/12); se repite en _03"
+M8_N20_aire_02.csv,20,8.26,1,1,
+M8_N20_aire_sinaw_01.csv,20,8.26,0,1,
+M8_N20_aire_03.csv,20,8.26,1,1,"repeticion de _01"

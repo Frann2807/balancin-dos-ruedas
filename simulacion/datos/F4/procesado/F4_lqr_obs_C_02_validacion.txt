@@ -1,0 +1,24 @@
+validar_F4 03-Dec-2026 00:15:14: F4_lqr_obs_C_02 (4000 muestras, N = 20, modo 0, est 1, vbat 8.16 V)
+Armado en la muestra 1 (t = 0.000 s); control hasta la 4000 (19.99 s armado). theta al armar: -0.66 grados (Kalman -0.66), theta_d -0.045 rad/s
+Periodo real del lazo armado: media 5.000 ms, max 5.533 ms, ciclos > Ts + 0,5 ms: 1 de 3999; ejecucion max 1520 us
+1) Observador recalculado - registrado (armado): max |theta| 0.0745 grados, |theta_d| 0.0010 rad/s, |x| 0.117 mm, |x_d| 2.131 mm/s
+   (resolucion del registro: 0,006 grados, 0,001 rad/s, 0,1 mm, 0,1 mm/s)
+2) Simulacion: lqr + obs, K = [ -17.78 -16.65 -24.68 -1.745], V_bat real 8.16 V (firmware 8.16 V), 19.99 s
+3) Comparacion (theta estimado por el observador en los dos; regimen = ultimos 8.0 s)
+                                     robot        sim  sim/robot
+   se cae                                0          0
+   semiamplitud theta [grados]       2.088      1.770       0.85
+   periodo theta, banda dominante [s]      0.045      0.140       3.10
+   periodo theta < 4 Hz [s]          2.667      3.998       1.50
+   periodo theta 4-25 Hz [s]         0.045      0.140       3.10
+   energia de theta en 4-25 Hz       0.980      0.524       0.54
+   theta medio [grados]              0.035     -0.013      -0.39
+   semiamplitud x [mm]              11.350     20.472       1.80
+   x medio [mm]                     -3.019      0.342      -0.11
+   periodo x [s]                     2.667      3.998       1.50
+   desvio del PWM                   35.754     18.905       0.53
+   PWM maximo                      101.000     60.000       0.59
+   theta maximo [grados]             4.200      1.866       0.44
+   (theta verdadero simulado: semiamplitud 1.483 grados, periodo 3.998 s)
+Periodo comparado en la banda rapida: robot 0.045 s, sim 0.140 s
+Criterio del plan (se cae igual; periodo y amplitud +-20 %): cae CUMPLE, amplitud CUMPLE, periodo NO CUMPLE

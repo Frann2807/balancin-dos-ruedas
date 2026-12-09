@@ -1,0 +1,44 @@
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noquoting,es-tabla]{babel}
+\usepackage{csquotes}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,}, group-separator={.}, per-mode=symbol}
+\graphicspath{{../Imagenes/}{../simulacion/datos/T3/procesado/capas/}{../simulacion/datos/T3/procesado/}{../simulacion/datos/M8/procesado/}{../simulacion/datos/D9/procesado/}}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Modelado, estimación y control discreto de un balancín de dos ruedas},
+  pdfauthor={Francisco Miranda}}
+\usepackage[spanish]{cleveref}
+\crefname{table}{tabla}{tablas}
+\Crefname{table}{Tabla}{Tablas}
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\addbibresource{referencias.bib}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+
+\makeatletter
+\newcounter{marca}
+\newcommand{\anotarmarca}[2]{\refstepcounter{marca}%
+  \addcontentsline{loc}{marca}{\protect\numberline{\themarca}#1: #2}}
+\newcommand{\l@marca}{\@dottedtocline{1}{0em}{2em}}
+\newcommand{\listadeconsultas}{\@starttoc{loc}}
+\makeatother
+\newcommand{\pendiente}[2][]{\textcolor{red}{[Pendiente: #2]}%
+  \if\relax\detokenize{#1}\relax\anotarmarca{Pendiente}{#2}\else\anotarmarca{Pendiente}{#1}\fi}
+\newcommand{\consulta}[2][]{\textcolor{blue}{[Consulta: #2]}%
+  \if\relax\detokenize{#1}\relax\anotarmarca{Consulta}{#2}\else\anotarmarca{Consulta}{#1}\fi}
+\newcommand{\borrador}[1]{%
+  \begin{center}\fcolorbox{blue}{white}{\parbox{0.92\linewidth}{\small\color{blue}%
+  #1}}\end{center}}
+\newcommand{\prov}{\textsuperscript{\textcolor{red}{P}}}
+\newcommand{\figpendiente}[3]{\IfFileExists{../Imagenes/#1}%
+  {\includegraphics[width=#2]{#1}}%
+  {\fbox{\parbox{#2}{\centering\small\pendiente{figura \texttt{\detokenize{#1}}: #3}}}}}

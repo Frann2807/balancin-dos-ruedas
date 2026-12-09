@@ -1,0 +1,79 @@
+D8 sensores y estimador - 2026-12-03 00:21
+
+== A1. Test09: el canal "a_z" es la temperatura ==
+mpuLeer de Test09_PenduloBLE.ino lee 14 bytes desde ACCEL_XOUT (0x3B): a_x, [a_y, a_z descartados],
+"azr" = TEMP_OUT, [g_x descartado], g_y, g_z. El giro (g_y) es correcto; el angulo del acel no.
+Prueba: pendulo colgado del eje (ensayo D), pendiente del angulo del acel contra el angulo del giro.
+  Con un acelerometro real: tilt ~ -pi + phi (1 - h w^2/g) (punto a h del pivote, ver imu_modelo.m)
+registro                            w [r/s]  amp deg  pend. med   esperada
+pendulo_eje_conetapa_01               12.35     5.53     0.0041     -0.172
+pendulo_eje_conetapa_02               12.55     4.84     0.0028     -0.211
+pendulo_eje_conetapa_03               12.35     5.29     0.0032     -0.172
+pendulo_eje_conetapa_04               12.35     6.02     0.0030     -0.172
+pendulo_eje_conetapa_05               12.34     7.20    -0.0003     -0.170
+pendulo_eje_sinetapa_01               12.77     9.09     0.0015      0.060
+pendulo_eje_sinetapa_02               12.76     9.06    -0.0034      0.060
+pendulo_eje_sinetapa_03               12.76     6.97    -0.0023      0.061
+pendulo_eje_sinetapa_04               12.75     5.11    -0.0062      0.062
+pendulo_eje_sinetapa_05               12.76     4.71     0.0009      0.060
+  pendiente medida 0.0003 (media, 10 registros) contra -0.21 a 0.06 esperada: el canal no ve el movimiento.
+  Colgado quieto el angulo da 168.2 deg: "a_z" = -0.209 g = -1713 LSB -> 31.5 grados C (TEMP/340 + 36,53).
+  Consecuencia: el sigma del acel (0,0023 rad) y el offset de -11,7 deg de T1 vienen de la temperatura;
+  la deriva de 1,6 deg en 3 min es termica porque el canal ES el termometro. El giro de E vale.
+
+== A2. Ruido del giro ==
+Ensayo E (Test09, 10 ms, 5 registros): sigma = 0.00167 rad/s (0.00153 a 0.00193) -> imu.sig_g = 0.00154
+M8 en reposo (balancin.ino, 5 ms, 0,45 s, registro en mrad/s): 0.0014, 0.0032, 0.0013 rad/s
+  LSB del giro: 0.00053 rad/s; el ruido es ~3 LSB por muestra.
+
+== A3. Complementario de Test09 (filtro 2, alpha 0,98) ==
+Ajuste por minimos cuadrados de A_k = a A_{k-1} + b W_k + c AA_k: a = alpha, b = alpha dt, c = 1 - alpha.
+Despues: complementario del firmware con esas entradas (dt ajustado) y ruido simulado con los sigma medidos.
+registro                   a       c  dt [ms]   RMS deg |  sd A med  sd A sim |  desv med  desv sim
+mesa_01b              0.9800  0.0200    11.03    0.0004 |    0.0644    0.0665 |     -0.02     -0.02
+mesa_02               0.9800  0.0200    10.98    0.0004 |    0.0688    0.0706 |     -0.03     -0.02
+mesa_03               0.9800  0.0200    10.98    0.0004 |    0.0768    0.0764 |     -0.03     -0.03
+colgado_01            0.9801  0.0199    11.09    0.0138 |    0.0124    0.0117 |     -1.71     -1.72
+colgado_02            0.9800  0.0200    11.09    0.0174 |    0.0119    0.0114 |     -1.72     -1.73
+colgado_sinetapa_01   0.9796  0.0203    10.90    0.0986 |    0.0211    0.0129 |    -10.80    -10.69
+  (sd: desvio de la salida respecto de su media movil de 3 s; desv: media de A - AA, en el
+   complementario vale alpha dt <W>/(1 - alpha): el sesgo del giro no se corrige, se convierte en error)
+
+== A4. Kalman del firmware quieto (Ts = 5 ms, sig_g de E, sig_a de la hoja) ==
+rk = 0.2 : K0 = 0.0182, K1 = -0.00858; sigma del angulo 0.0366 deg (acel solo: 0.370 deg)
+        sesgo residual -3,2 dps: error maximo 0.70 deg a los 0.68 s; < 0,1 deg desde 4.5 s
+rk = 5   : K0 = 0.0052, K1 = -0.00173; sigma del angulo 0.0201 deg (acel solo: 0.370 deg)
+        sesgo residual -3,2 dps: error maximo 2.16 deg a los 1.77 s; < 0,1 deg desde 8.5 s
+Complementario con el mismo sesgo: error permanente alpha Ts b/(1 - alpha) = -0.78 deg (no se corrige)
+M8 en reposo (rk 0,2, acostado, 0,45 s): sigma del angulo registrado 0.0102 deg (cuantizacion del registro 0,0029)
+
+== B. M7: caidas libres (rk = 0,2, Ts = 2 ms) ==
+registro               | B0 RMS     K0 |  B1 RMS  acc@30 pred@30 | est@30m est@30s | B2 RMS  lag m  lag s
+conetapa freno 01      |  0.000 0.0110 |    1.24     3.6     6.1 |    21.0    20.0 |   0.67    9.0   10.0
+conetapa freno 02      |  0.000 0.0110 |    1.09     2.3     2.5 |    20.1    20.1 |   0.74    9.9    9.9
+conetapa freno 03      |  0.000 0.0110 |    2.33     5.5     6.0 |    20.9    20.2 |   0.88    9.1    9.8
+conetapa libre 01      |  0.000 0.0110 |    0.95     3.3     3.6 |    20.2    19.9 |   0.83    9.8   10.1
+conetapa libre 02      |  0.000 0.0110 |    1.54     8.9     8.9 |    22.1    20.2 |   0.94    7.9    9.8
+conetapa libre 03      |  0.000 0.0110 |    1.59     7.7     8.3 |    21.9    20.2 |   1.04    8.1    9.8
+sinetapa freno 01      |  0.000 0.0110 |    0.54    10.8    10.2 |    22.3    21.9 |   0.77    7.7    8.1
+sinetapa freno 02      |  0.000 0.0110 |    0.62    10.6     9.8 |    22.9    21.9 |   0.90    7.1    8.1
+sinetapa freno 03      |  0.000 0.0110 |    2.48     9.6    11.0 |    22.6    22.1 |   0.53    7.4    7.9
+sinetapa libre 01      |  0.000 0.0110 |    0.80     9.3     8.1 |    21.9    21.4 |   0.76    8.1    8.6
+sinetapa libre 02      |  0.000 0.0110 |    3.04    11.4    13.1 |    23.5    21.9 |   1.05    6.5    8.1
+sinetapa libre 03      |  0.000 0.0110 |    0.67    10.6    11.2 |    22.9    21.6 |   0.56    7.1    8.4
+Columnas: B0 = RMS (deg) entre el Kalman en MATLAB y el registro, con las entradas reconstruidas;
+  B1 = RMS (deg) del angulo del acel reconstruido contra el predicho, de 10 a 40 deg; acc@30 y pred@30:
+  angulo del acel (reconstruido y predicho) cuando theta = 30 deg; est@30: lo que estimaba el Kalman
+  (registro m, simulacion s) con theta = 30 deg; B2 = RMS estimado simulado - registrado; lag = 30 - est.
+Resumen (11 caidas, sin la atajada):
+  B0: 0.0000 deg como maximo (cuantizacion del registro: 0,0029 deg)
+  B1: RMS medio 1.39 deg (0.54 a 3.04); desvio de la reconstruccion por cuantizacion 0.37 deg
+  Con theta = 30 deg el acelerometro marca 7.8 deg (medido, 2.3 a 11.4) y el modelo 8.2: la aceleracion del
+    punto de montaje cancela casi toda la gravedad (caida que rueda: a ~ (r_w + h) theta_dd ~ g theta).
+  Atraso del Kalman a 30 deg: medido 8.1 deg (6.5 a 9.9), simulado 9.0 (7.9 a 10.1)
+  B2: RMS medio 0.79 deg (0.53 a 1.05)
+
+== C. M6: colgado, escalones de motor (rk = 0,2, Ts = 4 ms, comp = 1) ==
+comp = 0: RMS del acel reconstruido contra el predicho 5.09 deg (cuantizacion 0.25)
+comp = 1: RMS del acel reconstruido contra el predicho 5.56 deg (cuantizacion 0.25)
+  xdd_est del firmware con las ruedas en el aire: hasta 6.3 m/s2 (37 deg de error en el angulo del acel)

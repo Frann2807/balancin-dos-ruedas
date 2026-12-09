@@ -1,0 +1,2 @@
+archivo,condicion,nota,excluir
+T1_imu_colgado_sinetapa_01.csv,colgado,"30/11, sin etapa y sin ruedas, ejes del motor sobre el canto, en reposo, 30 s; BG -18,7185 dps (recalibrado con el robot en movimiento)",0

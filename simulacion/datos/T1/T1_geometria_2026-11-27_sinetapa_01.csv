@@ -1,0 +1,15 @@
+magnitud,repeticion,valor_mm,resolucion_mm,vueltas,instrumento,nota,excluir
+rodado,1,525,1,5,regla,marca de tinta; reemplazada por la medicion repetida con cinta metrica y mas cuidado (repeticion 4); diferencia de ~6 mm sin causa identificada,1
+rodado,2,526,1,5,regla,marca de tinta; reemplazada por la medicion repetida con cinta metrica y mas cuidado (repeticion 4); diferencia de ~6 mm sin causa identificada,1
+rodado,3,526,1,5,regla,marca de tinta; reemplazada por la medicion repetida con cinta metrica y mas cuidado (repeticion 4); diferencia de ~6 mm sin causa identificada,1
+rodado,4,519.62,1,5,cinta metrica,"rueda directa montada en el robot; cinta metrica, medida con mucho cuidado",0
+rodado,5,519.6,1,5,cinta metrica,"segunda lectura, mismas condiciones",0
+rueda_d_goma_ext,1,33.00,0.02,,calibre,"rueda directa, calibre apenas apoyado; 1.a lectura informada como 33",0
+rueda_d_goma_ext,2,33.02,0.02,,calibre,,0
+rueda_d_goma_ext,3,33.02,0.02,,calibre,,0
+h_imu,1,56.58,0.02,,calibre,sin etapa: del eje del motor a la IMU,0
+h_imu,2,56.56,0.02,,calibre,,0
+h_imu,3,56.58,0.02,,calibre,,0
+d_w_ext,1,123.54,0.02,,calibre,borde exterior a borde exterior de las ruedas,0
+d_w_int,1,102.90,0.02,,calibre,cara interior a cara interior,0
+d_w,1,113.22,1,,calibre,promedio de d_w_ext y d_w_int (calculado); Francisco lo estimo en 112.76 y aclara que puede variar: resolucion 1 mm para reflejarlo,0

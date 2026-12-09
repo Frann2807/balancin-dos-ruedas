@@ -1,0 +1,6 @@
+P3.5 vibracion 04-Dec-2026 12:03:46. Pico = maximo del espectro entre 4 y 60 Hz; RMS > 4 Hz del giro y del PWM (ultimos 15 s)
+   robot perfil1_fv25_01      (fv 25): giro pico 14 Hz, RMS>4 Hz 27 grados/s | PWM pico 14 Hz, RMS>4 Hz 14
+   robot perfil1_fv25_02      (fv 25): giro pico 16 Hz, RMS>4 Hz 28 grados/s | PWM pico 16 Hz, RMS>4 Hz 14
+   robot perfil1_fv35_02      (fv 35): giro pico 18 Hz, RMS>4 Hz 51 grados/s | PWM pico 18 Hz, RMS>4 Hz 27
+   sim rigida con juego (k_c 50)     : cae 0 | giro pico 9,2 Hz, RMS>4 Hz 21 grados/s | PWM pico 9,2 Hz, RMS>4 Hz 11
+   sim elastica k_c 0,2, zeta 0,25   : cae 0 | giro pico 13 Hz, RMS>4 Hz 35 grados/s | PWM pico 13 Hz, RMS>4 Hz 20

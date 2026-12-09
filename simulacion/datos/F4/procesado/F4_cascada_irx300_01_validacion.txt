@@ -1,0 +1,25 @@
+validar_F4 04-Dec-2026 18:41:43: F4_cascada_irx300_01 (4000 muestras, N = 20, modo 2, est 1, vbat 8.02 V)
+Armado en la muestra 1 (t = 0.000 s); control hasta la 4000 (19.99 s armado). theta al armar: -7.97 grados (Kalman -7.97), theta_d 0.292 rad/s
+Periodo real del lazo armado: media 5.000 ms, max 5.251 ms, ciclos > Ts + 0,5 ms: 0 de 3999; ejecucion max 2290 us
+1) Observador recalculado - registrado (armado): max |theta| 0.0818 grados, |theta_d| 0.0010 rad/s, |x| 0.111 mm, |x_d| 2.367 mm/s
+   (resolucion del registro: 0,006 grados, 0,001 rad/s, 0,1 mm, 0,1 mm/s)
+2) Simulacion: cas + obs, K = [ -70.54 -108.3 -89.94 -5.977], V_bat real 8.02 V (firmware 8.02 V), fv 0 Hz (af 0.0000), 19.99 s, irx 300 mm en 4.00 s desde t = 5.00 s (kv 4.37)
+3) Comparacion (theta estimado por el observador en los dos; regimen = ultimos 8.0 s)
+                                     robot        sim  sim/robot
+   se cae                                0          0
+   semiamplitud theta [grados]       3.504      1.249       0.36
+   periodo theta, banda dominante [s]      0.136      0.121       0.89
+   periodo theta < 4 Hz [s]          0.306      2.285       7.46
+   periodo theta 4-25 Hz [s]         0.136      0.121       0.89
+   energia de theta en 4-25 Hz       0.674      0.991       1.47
+   theta medio [grados]              0.004      0.007       1.54
+   semiamplitud x [mm]               9.650      2.234       0.23
+   x medio [mm]                    300.056    299.827       1.00
+   periodo x [s]                     6.401      5.815       0.91
+   desvio del PWM                   16.699     16.097       0.96
+   PWM maximo                       98.000    118.000       1.20
+   theta maximo [grados]             8.004      8.114       1.01
+   (theta verdadero simulado: semiamplitud 0.880 grados, periodo 0.121 s)
+Periodo comparado en la banda rapida: robot 0.136 s, sim 0.121 s
+Criterio del plan (se cae igual; periodo y amplitud +-20 %): cae CUMPLE, amplitud NO CUMPLE, periodo CUMPLE
+Avance (irx): robot x0 -0.6 mm, sobrepico 5.8 mm, llega a +-10 % en 3.20 s; sim x0 -0.2 mm, sobrepico 11.0 mm, 2.94 s

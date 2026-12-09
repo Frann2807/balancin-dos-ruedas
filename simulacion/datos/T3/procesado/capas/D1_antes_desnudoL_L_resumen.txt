@@ -1,0 +1,34 @@
+Capa D1_antes, config desnudoL, motor L (banco N0)
+   PWM     w_real      w_sim  e_w[%]   Tm_real    Tm_sim e_Tm[%]
+  -255    -1961.4    -1968.5    0.36      32.9      35.5    7.94
+  -200    -1547.2    -1529.2   -1.17      35.6      35.5   -0.39
+  -160    -1231.3    -1209.6   -1.76      34.9      35.5    1.70
+  -130     -994.2     -970.0   -2.44      34.8      35.5    2.03
+  -100     -753.6     -730.4   -3.09      34.6      35.5    2.62
+   -80     -592.9     -570.6   -3.76      34.6      35.5    2.64
+   -60     -430.2     -410.8   -4.51      34.5      35.5    2.87
+   -40     -267.9     -251.0   -6.29      34.6      35.5    2.52
+   -30     -186.1     -171.2   -8.01      34.9      35.5    1.60
+   -20      -99.5      -91.3   -8.27      37.4      35.5   -5.05
+    20       98.9       91.3   -7.73      41.5      35.5  -14.46
+    30      185.1      171.2   -7.54      36.7      35.5   -3.31
+    40      266.5      251.1   -5.77      33.8      35.5    4.94
+    60      429.4      410.9   -4.31      34.1      35.5    4.14
+    80      589.6      570.7   -3.21      34.0      35.5    4.32
+   100      750.2      730.5   -2.63      34.0      35.5    4.34
+   130      994.3      970.2   -2.43      34.5      35.5    2.79
+   160     1233.7     1209.8   -1.93      34.7      35.5    2.24
+   200     1555.3     1529.4   -1.67      35.7      35.5   -0.69
+   255     1984.5     1968.8   -0.79      34.8      35.5    1.94
+Regimen (escalones): |e| max 8.27 % (todos), 6.29 % (|PWM|>=40), rms 4.61 %  [criterio < 3 %]
+T_m (|PWM|>=40): medido 34.5 ms, simulado 35.5 ms; error medio 2.87 %, max 7.94 %  [criterio < 5 %]
+Rampa T3_rampa_desnudoL_decay1_adel_01     arranque 0.614 / 0.409 V, parada 0.351 / 0.322 V (medido / sim)
+Rampa T3_rampa_desnudoL_decay1_adel_02     arranque 0.555 / 0.409 V, parada 0.322 / 0.322 V (medido / sim)
+Rampa T3_rampa_desnudoL_decay1_adel_03     arranque 0.497 / 0.409 V, parada 0.322 / 0.322 V (medido / sim)
+Rampa T3_rampa_desnudoL_decay1_atras_01    arranque 0.555 / 0.409 V, parada 0.322 / 0.322 V (medido / sim)
+Rampa T3_rampa_desnudoL_decay1_atras_02    arranque 0.555 / 0.409 V, parada 0.322 / 0.322 V (medido / sim)
+Rampa T3_rampa_desnudoL_decay1_atras_03    arranque 0.438 / 0.409 V, parada 0.322 / 0.322 V (medido / sim)
+Zona muerta: error medio arranque -0.127 V (max 0.205), parada -0.005 V (max 0.029)  [criterio +-0,05 V]
+Secuencia T3_seq_desnudoL_d1_01: RMSE 0.46 % del rango; regimen por tramo [%] [-3.7 -1.5 -0.8 -1.5 -3.8 -1.5 1.2 -2.3 -3.3 -5.6 -1.6 -2.9 -0.8]
+Secuencia T3_seq_desnudoL_d1_02: RMSE 0.48 % del rango; regimen por tramo [%] [-4.1 -1.7 -1 -1.6 -3.5 -1.3 1.5 -2.4 -4.1 -5.8 -1.8 -2.8 -0.7]
+Secuencia: RMSE max 0.48 %  [criterio < 5 %]; regimen |e| max 5.78 %, rms 2.80 %

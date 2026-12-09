@@ -1,0 +1,333 @@
+\section{Controlador}
+\label{sec:control}
+
+\subsection{Controlabilidad y observabilidad}
+\label{sec:controlabilidad}
+\label{sec:observabilidad}
+Para el modelo lineal \eqref{eq:ss}, con cuatro estados y una entrada, la
+matriz de controlabilidad $\mathcal{C}=[B\ \ AB\ \ A^2B\ \ A^3B]$ tiene
+rango 4 \cite{ogata2010}: el balancín es controlable con una única
+tensión, común a los dos motores, porque la tensión acelera a la vez la
+base y el cuerpo, y la gravedad y el acople inercial ligan $\theta$ con
+$x$. El par discreto $(A_d,B_d)$, con $T_s=\SI{5}{\milli\second}$, también
+tiene rango 4. Para la observabilidad, la matriz
+$\mathcal{O}=[C;\ CA;\ CA^2;\ CA^3]$ tiene que tener rango 4. Con el
+giróscopo solo, o con la IMU completa, tiene rango 3: la posición no se
+ve, porque la dinámica no depende de dónde está el robot. El encoder,
+$\alpha=x/r_w-\theta$, es indispensable y basta por sí solo; con el
+encoder y el giróscopo, y el sesgo del giróscopo como quinto estado
+constante, el rango es 5. Un observador basado en el modelo estima
+entonces todo el estado, sesgo incluido, sin el acelerómetro (matrices y
+rangos de cada combinación de sensores en el anexo).
+
+\subsection{Arquitectura e implementación}
+\label{sec:cascada}
+El control es una cascada que corre en el ESP32-C3 cada
+$T_s=\SI{5}{\milli\second}$ (\cref{fig:lazos}). En cada ciclo las señales
+recorren este camino:
+\begin{itemize}
+\item Mediciones: los encoders dan las cuentas de cada motor, $n_L$ y
+$n_R$, y el giróscopo la velocidad de cabeceo $\omega_g$. De las cuentas
+salen el ángulo de las ruedas respecto del cuerpo $\alpha$, la velocidad
+de cada rueda $\hat\omega_L$ y $\hat\omega_R$ \eqref{eq:encoder} y el
+rumbo $\psi$ (\cref{sec:yaw}).
+\item Estimación: el observador (\cref{sec:observador}) recibe $\alpha$,
+$\omega_g$ y la tensión aplicada $v$, y da el estado
+$\hat{\mathbf{x}}=[x,\ \dot x,\ \theta,\ \dot\theta]$.
+\item Lazo externo: con $\hat{\mathbf{x}}$ y la referencia
+$\mathbf{x}_r$ del perfil de posición (\cref{sec:referencia}), el LQR
+(\cref{sec:lqr}) o el PD (\cref{sec:pid}) da la velocidad de rueda de
+referencia $r$, a la que se suma la prealimentación $r_{ff}$.
+\item Rumbo: un PI compara $\psi$ con la referencia $\psi_r$ del giro y da
+una diferencia de velocidades $\Delta\omega$, que se suma a una rueda y se
+resta a la otra, $r_{R,L}=r\pm\Delta\omega/2$.
+\item Lazo interno: el PI de cada rueda (\cref{sec:pi_vel}) compara su
+referencia con la velocidad medida y da la tensión de su motor, $v_R$ y
+$v_L$, que el driver aplica como PWM.
+\end{itemize}
+El LQR es el control final; el PD, con la misma cascada, sirve para
+comparar. Se probó primero un LQR directo sobre la tensión; presentó una
+vibración que la cascada eliminó (anexo, desarrollo: control directo).
+
+El firmware, en C aplicado a un microcontrolador ESP32 c3 super mini, corre el ciclo en una tarea
+de FreeRTOS que se despierta cada $T_s$; los comandos de movimiento y de
+ajuste llegan por Bluetooth de baja energía (BLE). El mismo ciclo está armado en
+Simulink con bloques elementales (anexo) y se cierra con la planta no
+lineal. Para comprobar que los dos hacen lo mismo, una prueba en la PC
+alimenta el código del firmware con las entradas de la simulación, ciclo
+por ciclo, y compara el PWM: con avance, giro y zona muerta.
+
+
+La cascada se eligió por tres razones. Primero, el integrador de cada PI
+vence la fricción estática y la zona muerta de su motor, cerca de donde
+se originan, y el robot permanece en reposo en el equilibrio. Segundo, cada rueda
+tiene su PI, de modo que se compensa la asimetría entre lados (fricción y
+juego), que con la misma tensión en los dos motores queda sin corregir.
+Tercero, el giro alrededor de la vertical se comanda como una diferencia de
+velocidades de rueda, sin tocar el balance. La simulación no lineal ya
+indicaba que la cascada era la mejor en régimen, y el ensayo en el robot lo
+confirmó (\cref{sec:resultados}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{lazos_cascada.pdf}
+\caption{Arquitectura del control y recorrido de las señales en un ciclo:
+mediciones de los sensores, estado estimado $\hat{\mathbf{x}}$,
+referencias, consignas de velocidad de rueda y tensiones de los motores.}
+\label{fig:lazos}
+\end{figure}
+
+\subsection{Lazo de velocidad de las ruedas}
+\label{sec:pi_vel}
+Con el motor reducido \eqref{eq:motor_reducido}, las inercias referidas al
+eje del motor y sin fricción, la planta desde la tensión $v$ hasta la
+velocidad de la rueda es de primer orden, con ganancia
+$K_w=1/(k_eN)=\SI{13,9}{\radian\per\second\per\volt}$ y constante
+$T_m=\SI{39,2}{\milli\second}$ con la rueda en el aire. La fricción actúa
+como un torque casi constante, que la acción integral rechaza. La ley, igual
+en la simulación y en el firmware, es
+\begin{equation}
+\label{eq:pi_vel}
+e_k=r_k-\hat{\dot\alpha}_k,\qquad v_k=K_pe_k+I_k,\qquad
+I_{k+1}=I_k+K_iT_se_k,
+\end{equation}
+con $e_k$ el error, $r_k$ la velocidad de rueda de referencia, $\hat{\dot\alpha}_k$ la
+medida por diferencia de cuentas \eqref{eq:encoder}, $I_k$ la parte
+integral y $K_p$, $K_i$ las ganancias. El PWM es $255\,v_k/V_{bat}$,
+saturado en $\pm255$.
+
+El diseño ubica el polo de lazo cerrado \cite{astrom2010}, sin sobrepico
+(que la velocidad no pase de la consigna antes de asentarse), porque en el
+balance un sobrepico de velocidad de rueda se vuelve una oscilación del
+cuerpo. El motor y el PI son
+\begin{equation}
+\label{eq:pi_diseno}
+G(s)=\frac{K_w}{T_ms+1},\qquad C(s)=K_p\,\frac{s+K_i/K_p}{s}.
+\end{equation}
+Con $K_i/K_p=1/T_m$ el cero del PI cancela el polo del motor, en
+$-1/T_m$; en lazo abierto queda el integrador $K_pK_w/(T_ms)$ y en lazo
+cerrado un primer orden de constante $\tau_d=T_m/(K_pK_w)$, de donde
+$K_p=T_m/(K_w\tau_d)$ y $K_i=1/(K_w\tau_d)$. Poner el cero más
+rápido que el polo deja el lazo subamortiguado, con sobrepico; más lento,
+con una reacción lenta: sobre el polo es la respuesta más rápida sin
+sobrepico. La cancelación se degrada si el $T_m$ real difiere del de
+diseño (anexo). Se eligió
+$\tau_d=\SI{10}{\milli\second}$, con el polo en
+\SI{-100}{\radian\per\second}: diez veces más rápido que el polo
+inestable del balance (\SI{10,4}{\radian\per\second}), para separar los
+lazos de la cascada; no más rápido por el encoder, porque una cuenta por
+período (\SI{2,24}{\radian\per\second}) ya mueve el PWM un
+\SI{8,5}{\percent} del rango; y del orden de $2T_s$, el piso del
+muestreo: con $\tau_d=\SI{5}{\milli\second}$ el robot mostró un sobrepico
+del \SI{13}{\percent} (M8). Resultan
+$K_p=\SI{0,282}{\volt\second\per\radian}$ y
+$K_i=\SI{7,21}{\volt\per\radian}$. Con el muestreo, el retardo y la
+cuantización, el lazo real no es exactamente de primer orden: en la planta
+discreta, \SI{10}{\milli\second} es el menor $\tau_d$ con margen de fase
+de al menos \SI{60}{\degree} (\SI{61,6}{\degree}, anexo), y la respuesta se
+validó en el robot. El PI no lleva acción derivativa: la velocidad sale de
+una diferencia de cuentas, y derivarla otra vez amplificaría la
+cuantización (una cuenta por período es un salto de unos
+\SI{45}{\radian\per\second} de motor).
+
+La saturación del PWM necesita anti-windup: si el integrador sigue sumando con
+el lazo saturado, al salir de la saturación la integral quedó demasiado
+grande y la respuesta supera la consigna antes de volver a ella. La solución es la
+integración condicional: la integral no se actualiza mientras el PWM esté
+saturado en el sentido del error. En el robot (M8,
+\cref{fig:val_pi}), en la inversión de $-30$ a
+\SI{30}{\radian\per\second} el sobrepico fue de
+\SIrange{0,5}{1,4}{\percent} con anti-windup y del \SI{8}{\percent} sin
+él, y la subida de 10 a \SI{90}{\percent} tardó
+\SIrange{15}{20}{\milli\second}, igual que la simulada.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.5\linewidth]{fig_M8_seguimiento.png}
+\caption{Lazo de velocidad en el robot, con las ruedas en el aire (M8):
+arriba con anti-windup, abajo sin él; referencia, velocidad medida de las
+dos ruedas y simulada.}
+\label{fig:val_pi}
+\end{figure}
+
+\subsection{Lazo externo: LQR discreto}
+\label{sec:lqr}
+La planta tiene una entrada y cuatro estados que importan, y la
+realimentación de estado con un regulador lineal cuadrático (LQR) elige
+las cuatro ganancias de una vez con un criterio explícito. Se diseña en
+discreto, con retención de orden cero y $T_s=\SI{5}{\milli\second}$, el
+período del firmware,
+\begin{equation}
+\label{eq:zoh}
+\mathbf{x}_{k+1}=A_d\mathbf{x}_k+B_dv_k,\qquad
+A_d=e^{AT_s},\qquad B_d=\int_0^{T_s}e^{A\sigma}\,d\sigma\;B,
+\end{equation}
+porque el atraso del muestreo no es despreciable frente al polo inestable
+(con el polo inestable $p=\SI{10,4}{\radian\per\second}$,
+$p\,T_s\approx0{,}05$). La ley minimiza
+\begin{equation}
+\label{eq:costo}
+J=\sum_{k=0}^{\infty}\left(\mathbf{x}_k^TQ\,\mathbf{x}_k + R\,v_k^2\right),
+\end{equation}
+con pesos por la regla de Bryson \cite{franklin2015}, $Q=\operatorname{diag}(1/x_{max}^2,\,1/\dot
+x_{max}^2,\,1/\theta_{max}^2,\,1/\dot\theta_{max}^2)$ y $R=1/v_{max}^2$:
+$x_{max}=\SI{5}{\centi\meter}$ (la distancia que se acepta que se corra
+al recuperarse),
+$\dot x_{max}=\SI{0,5}{\meter\per\second}$,
+$\theta_{max}=\SI{3}{\degree}$ (del orden de O3),
+$\dot\theta_{max}=\SI{1}{\radian\per\second}$ y $v_{max}=\SI{1,5}{\volt}$.
+
+En la cascada el lazo externo da $r_k=-K_o\mathbf{x}_k$, y la planta que
+ve incluye el PI y la diferencia de cuentas. Para esa planta no hay una
+ecuación de Riccati, porque el PI tiene estructura fija; $K_o$ se obtuvo
+minimizando el costo \eqref{eq:costo} sobre el modelo discreto con el
+lazo interno (\texttt{fminsearch}),
+\begin{equation}
+\label{eq:Ko}
+K_o = \begin{bmatrix}-70{,}5 & -108 & -89{,}9 & -5{,}98\end{bmatrix},
+\end{equation}
+en \si{\radian\per\second} de rueda por \si{\meter}, \si{\meter\per\second},
+\si{\radian} y \si{\radian\per\second}. El lazo interno no se supuso ideal: con
+$\tau_d=\SI{10}{\milli\second}$ está solo de tres a cinco veces por encima
+del cruce del externo, y suponerlo ideal da otro $K_o$.
+
+El lazo externo no lleva integrador. Ya realimenta $x$, que es la
+integral de la velocidad, y un integrador sobre $\theta$ competiría con la
+realimentación de posición. Los errores permanentes (zona muerta, fricción,
+asimetría entre las ruedas) los corrige el integrador de cada PI, cerca de
+donde se originan; por eso la cascada tiene mejor desempeño. Un integrador
+sobre $x$, para pendientes, queda como trabajo futuro.
+
+\subsection{Lazo de rumbo (giro alrededor del eje vertical)}
+\label{sec:yaw_control}
+El rumbo $\psi$, el giro del robot alrededor del eje vertical, se mide
+con los encoders, $\psi=r_w(\alpha_R-\alpha_L)/d_w$
+(\cref{sec:yaw}), y se corrige con una diferencia de velocidades de
+rueda, $r_R=r+\Delta\omega/2$ y $r_L=r-\Delta\omega/2$. Con los lazos
+internos rápidos, $\dot\psi\simeq(r_w/d_w)\,\Delta\omega$: de
+$\Delta\omega$ a $\psi$ queda un integrador, y alcanza un PI,
+\begin{equation}
+\label{eq:yaw_pi}
+\Delta\omega=K_{p\psi}\,e_\psi+K_{i\psi}\int e_\psi\,dt+\frac{d_w}{r_w}\dot\psi_r,
+\qquad e_\psi=\psi_r-\psi,
+\end{equation}
+saturado en $|\Delta\omega|\le\SI{15}{\radian\per\second}$, con
+integración condicional e integral nula al armar.
+
+El lazo abierto es un integrador, $(r_w/d_w)/s$: su ganancia decrece como
+$1/\omega$ y vale uno en la frecuencia de cruce de ganancia
+$\omega_c=K_{p\psi}\,r_w/d_w$. El cruce se ubicó en
+\SI{5}{\radian\per\second}, la mitad del polo inestable del balance, para
+que los dos lazos no se mezclen: $K_{p\psi}=5\,d_w/r_w=\SI{34}{\per\second}$,
+y el cero del PI en \SI{1}{\radian\per\second},
+$K_{i\psi}=\SI{34}{\per\second\squared}$. El integrador corrige la deriva
+lenta del rumbo que dejan el juego y las asimetrías de las ruedas.
+
+El rumbo se resolvió con este lazo propio, desacoplado del balance, y no
+como un estado más del LQR: incluir el rumbo en el modelo de la planta
+completa y fusionarlo con el giróscopo se dejó fuera del alcance, en una
+decisión tomada en conjunto con la cátedra. Queda como mejora posible;
+con el acople completo modelado, el rumbo podría sumarse como variable
+del LQR. Para girar un ángulo $\Delta\psi$ (comando
+\texttt{girar}), $\psi_r$ sigue el mismo perfil cicloidal de la posición
+(\cref{sec:referencia}), con velocidad y aceleración pico de
+\SI{100}{\degree\per\second} y \SI{300}{\degree\per\second\squared}, y el
+último término de \eqref{eq:yaw_pi} lo
+prealimenta. $\psi$ es positivo hacia la izquierda visto desde atrás.
+
+\subsection{Referencias de posición y rumbo}
+\label{sec:referencia}
+Los movimientos se comandan por BLE, \texttt{irx} <distancia en milímetros>
+y \texttt{girar} <ángulo en grados>, y el firmware los convierte, en cada
+ciclo de control, en una referencia continua que arranca de la
+aceleración: se elige una aceleración senoidal, nula al empezar y al
+terminar, $a_r(\tau)=a_p\sin(2\pi\tau/T)$, con $D$ la distancia pedida,
+$T$ la duración y $a_p$ la aceleración pico, que integrada dos veces da la
+velocidad y la posición del perfil cicloidal
+\begin{equation}
+\label{eq:perfil}
+x_r=D\left(\frac{\tau}{T}-\frac{\sin(2\pi\tau/T)}{2\pi}\right),\qquad
+v_r=\frac{D}{T}\left(1-\cos\frac{2\pi\tau}{T}\right),\qquad
+\theta_r=\frac{a_r}{g},
+\end{equation}
+con $\tau$ el tiempo desde el pedido (desarrollo en el anexo). Como
+$x_r(T)=a_pT^2/2\pi=D$, la duración es el mayor entre
+$2|D|/v_{max}$ y $\sqrt{2\pi|D|/a_{max}}$: velocidad y aceleración quedan
+acotadas, y al ser ambas nulas en los extremos el robot parte y llega
+sin discontinuidades de aceleración. Acelerar con $a_r$ exige inclinar el cuerpo
+$\theta_r=a_r/g$, el equilibrio cuasi estático; la referencia completa
+es $\mathbf{x}_r=[x_r,\ v_r,\ \theta_r,\ \dot\theta_r]$. En el firmware
+final $v_{max}=\SI{0,35}{\meter\per\second}$ y
+$a_{max}=\SI{0,3}{\meter\per\second\squared}$; para $|D|$ menor a \SI{20}{\centi\meter} la aceleración límite se
+reduce en proporción a $|D|$, con lo que la duración no baja de
+\SI{2}{\second} y la llegada no excita oscilaciones. Para
+\texttt{irx 300} el límite activo es el de aceleración: el perfil dura \SI{2,5}{\second},
+con una velocidad pico de \SI{0,24}{\meter\per\second} y una inclinación
+de referencia de hasta \SI{1,8}{\degree} (\cref{fig:perfil}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{perfil_irx300.pdf}
+\caption{Referencia de \texttt{irx 300}: posición, velocidad e
+inclinación de referencia del perfil cicloidal.}
+\label{fig:perfil}
+\end{figure}
+
+Los dos términos de \eqref{eq:r_ff} son los dos caminos por los que la
+referencia entra al control, los mismos de la figura~\ref{fig:lazos}. El
+primer término desplaza el estado del lazo externo: la realimentación
+actúa sobre el error $\hat{\mathbf{x}}_k-\mathbf{x}_{r,k}$, con lo que la
+dinámica del error queda como en el diseño y las ganancias $K_o$ no se
+cambian. El segundo es la prealimentación $v_r/r_w-\dot\theta_r$, la
+velocidad de la rueda respecto del cuerpo que el perfil exige en cada
+instante, sumada a la consigna del lazo interno,
+\begin{equation}
+\label{eq:r_ff}
+r_k=-K_o\left(\hat{\mathbf{x}}_k-\mathbf{x}_{r,k}\right)+\frac{v_r}{r_w}-\dot\theta_r .
+\end{equation}
+Si el modelo fuera exacto, el error se mantendría en cero y el lazo
+externo no aportaría nada: el PI recibe la consigna justa desde el
+primer ciclo, y la realimentación corrige lo que las perturbaciones y el
+modelo aproximado apartan del perfil. El firmware arma $\mathbf{x}_r$ y
+$r_k$ en cada ciclo (\SI{5}{\milli\second}), en la misma tarea que el
+resto del control; un pedido que llega por BLE solo cambia los
+parámetros del perfil en curso.
+
+\subsection{Control de comparación: PD + PI}
+\label{sec:pid}
+El segundo control usa la misma cascada, el mismo observador y los mismos
+PI; cambia solo el lazo externo, que regula el ángulo con un PD. Un PD que
+pida directamente la velocidad de rueda no puede estabilizar: si la rueda
+sigue su consigna, el cuerpo cumple aproximadamente
+$\ddot\theta=k_1\theta-k_2\dot r$, con $k_1$ y $k_2$ positivos, y con
+$r=-K_\theta\theta-K_\omega\dot\theta$ queda
+$(1-k_2K_\omega)\ddot\theta-k_2K_\theta\dot\theta-k_1\theta=0$, cuyo
+término independiente es negativo para cualquier ganancia: siempre hay una
+raíz real positiva. Para equilibrar, la aceleración de la rueda tiene que
+ser proporcional a $\theta$. Por eso el PD calcula una aceleración de rueda
+$u_k$, y la consigna del PI es su integral,
+\begin{equation}
+\label{eq:pd}
+u_k=-\left(K_\theta\hat\theta_k+K_\omega\hat{\dot\theta}_k\right),\qquad
+r_k=\operatorname{sat}\left(r_{k-1}+T_su_k\right),
+\end{equation}
+saturada en \SI{\pm100}{\radian\per\second}. Se diseñó en frecuencia con
+el mismo margen de fase que el LQR + PI: cruce en
+\SI{18}{\radian\per\second} y \SI{50}{\degree} de fase, con
+$K_\theta=-857$ (\si{\radian\per\second\squared} por \si{\radian}) y
+$K_\omega=-73$ (\si{\radian\per\second\squared} por
+\si{\radian\per\second}). No tiene término de posición: regula $\theta$,
+pero deja $x$ libre.
+
+\subsection{Estimador en el lazo y márgenes}
+\label{sec:margenes}
+El controlador usa el estado estimado, y el estimador cambia el lazo. Los
+márgenes se calculan sobre el lazo abierto cortado en la tensión, con el
+estimador adentro; como la planta es inestable, hay una ganancia mínima
+por debajo de la cual se pierde la estabilidad, además de la máxima. Con el observador, el
+LQR + PI admite ganancias de 0,10 a 4,8 veces la de diseño, con
+\SI{51}{\degree} de fase y \SI{9,4}{\milli\second} de retardo, igual que
+con el estado medido: el observador no le quita nada al lazo. El PD + PI
+queda en \SI{50}{\degree} y \SI{11}{\milli\second}. Los dos cumplen O6. El
+filtro con acelerómetro, probado y descartado, baja la fase del LQR + PI a
+\SI{16}{\degree}: es la razón para usar el observador sin acelerómetro.

@@ -1,0 +1,40 @@
+\section{Conclusiones}
+\label{sec:conclusiones}
+El modelo de la planta se construyó por capas: cada una se identificó con
+ensayos propios y se validó contra el robot con otros, que no se usaron
+para ajustarla. El accionamiento, con la rueda en el aire, reproduce la
+velocidad del motor ante una secuencia de escalones de PWM con un error
+del \SIrange{0,4}{0,5}{\percent} del rango, y el modelo acoplado reproduce
+el tiempo de las caídas libres con un error medio del \SI{-1,6}{\percent}. El acelerómetro
+ve la aceleración del cuerpo además de la gravedad; por eso el estado se
+estima con un observador con el encoder y el giróscopo, que en las caídas
+se equivoca \SI{0,3}{\degree} contra unos \SI{8}{\degree} del filtro con
+acelerómetro.
+
+El control final, una cascada con un LQR discreto sobre un PI de
+velocidad en cada motor, balancea el robot real: queda en un ciclo límite
+de $\theta$ de \SIrange{1,3}{1,7}{\degree} y $x$ de unos
+\SI{2}{\milli\meter}, se recupera desde 11, 16 y \SI{21}{\degree} y de
+empujones manuales, y balancea con \SI{43}{\gram} de carga sin cambiar las
+ganancias. Sigue una secuencia de avance de \SI{300}{\milli\meter}, giro
+de \SI{180}{\degree} y avance, comandada por Bluetooth, con sobrepasos de
+10 a \SI{15}{\milli\meter} y de \SI{0,3}{\degree}, y la simulación
+reproduce la posición, el rumbo y la inclinación en cada movimiento. El integrador de cada PI corrige la zona muerta,
+la fricción y la asimetría entre ruedas, y es lo que hace a la cascada
+mejor que el control directo sobre la tensión, que presentaba una vibración. Con la misma
+cascada, un PD de ángulo regula $\theta$ igual que el LQR, pero no
+controla la posición: el robot se desplaza sin volver a su posición, y
+con el sesgo del giróscopo acelera. La simulación no lineal reproduce todos estos resultados, salvo
+el recorrido de $x$ en el arranque, que en el robot es de 1,2 a 1,9 veces
+el simulado. La robustez se cumple en parte: con $J_p$ un
+\SI{20}{\percent} menor o con el sesgo de giróscopo más grande medido, el
+robot simulado mantiene el equilibrio, pero tarda más en estabilizarse o
+se aparta de su posición.
+
+Como trabajo futuro quedan incorporar el rumbo al modelo de la planta,
+para diseñar un único LQR de balance y rumbo; un control de odometría con
+objetivos de posición y dirección en un mapa de dos dimensiones; y un
+integrador sobre $x$ para mantenerse en una pendiente.
+
+Los ensayos del robot pueden verse en video en
+\url{https://youtu.be/mo14gluk-cE}.

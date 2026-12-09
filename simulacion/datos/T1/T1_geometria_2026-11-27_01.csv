@@ -1,0 +1,30 @@
+magnitud,repeticion,valor_mm,resolucion_mm,vueltas,instrumento,nota,excluir
+rodado,1,223,1,2,cinta o regla,"2 vueltas, resultado inconsistente con el calibre; repetido con 5 vueltas",1
+rodado,2,223,1,2,cinta o regla,"2 vueltas, resultado inconsistente con el calibre; repetido con 5 vueltas",1
+rodado,3,222,1,2,cinta o regla,"2 vueltas, resultado inconsistente con el calibre; repetido con 5 vueltas",1
+rodado,4,550,1,5,cinta o regla,"5 vueltas contadas a mano; lecturas identicas; reemplazado por el metodo de marca de tinta (repeticiones 7-11)",1
+rodado,5,550,1,5,cinta o regla,"5 vueltas contadas a mano; lecturas identicas; reemplazado por el metodo de marca de tinta (repeticiones 7-11)",1
+rodado,6,550,1,5,cinta o regla,"5 vueltas contadas a mano; lecturas identicas; reemplazado por el metodo de marca de tinta (repeticiones 7-11)",1
+diametro_rueda,1,34.20,0.02,,calibre,,0
+diametro_rueda,2,34.20,0.02,,calibre,,0
+diametro_rueda,3,34.20,0.02,,calibre,,0
+h_imu,1,75.42,0.02,,calibre,,0
+h_imu,2,75.42,0.02,,calibre,,0
+h_imu,3,75.42,0.02,,calibre,,0
+d_w,1,132,0.02,,calibre,,0
+d_w,2,133,0.02,,calibre,,0
+d_w,3,132,0.02,,calibre,,0
+rueda_d_goma_int,1,27.12,0.02,,calibre,lecturas identicas (anotado: sin repeticiones),0
+rueda_d_goma_int,2,27.12,0.02,,calibre,,0
+rueda_d_goma_int,3,27.12,0.02,,calibre,,0
+rueda_d_cubo,1,13,1,,informado,dato informado por Francisco en el chat (rayos de D13 a D20 mm),0
+rueda_ancho,1,9,0.02,,calibre,,0
+rueda_ancho,2,9,0.02,,calibre,,0
+rueda_ancho,3,9,0.02,,calibre,,0
+rueda_d_goma_ext,1,34.42,0.02,,calibre,,0
+rueda_d_goma_ext,2,34.40,0.02,,calibre,,0
+rodado,7,542,1,5,regla,"marca de tinta en la goma, distancia entre 1.a y 6.a marca en papel",0
+rodado,8,544,1,5,regla,"marca de tinta en la goma, distancia entre 1.a y 6.a marca en papel",0
+rodado,9,541,1,5,regla,"marca de tinta en la goma, distancia entre 1.a y 6.a marca en papel",0
+rodado,10,545,1,5,regla,"marca de tinta en la goma, distancia entre 1.a y 6.a marca en papel",0
+rodado,11,546,1,5,regla,"marca de tinta en la goma, distancia entre 1.a y 6.a marca en papel",0

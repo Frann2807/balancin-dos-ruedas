@@ -1,0 +1,13 @@
+registro                                     lado  PWM_arr V_arr  PWM_par V_par   K[rad/s/V] V0[V]  w_max
+T3_rampa_desnudoL_decay1_adel_01.csv         L       21  0.63      12  0.36      268.5   0.26    1531
+T3_rampa_desnudoL_decay1_adel_01.csv         R       18  0.54      12  0.36      267.8   0.27    1521
+T3_rampa_desnudoL_decay1_adel_02.csv         L       19  0.57      12  0.36      268.2   0.26    1530
+T3_rampa_desnudoL_decay1_adel_02.csv         R       18  0.54      12  0.36      267.0   0.27    1515
+T3_rampa_desnudoL_decay1_adel_03.csv         L       17  0.51      11  0.33      267.8   0.25    1530
+T3_rampa_desnudoL_decay1_adel_03.csv         R       15  0.45      12  0.36      267.1   0.27    1517
+T3_rampa_desnudoL_decay1_atras_01.csv        L       19  0.57      11  0.33      267.6   0.24    1531
+T3_rampa_desnudoL_decay1_atras_01.csv        R       15  0.45      11  0.33      270.4   0.28    1538
+T3_rampa_desnudoL_decay1_atras_02.csv        L       18  0.54      11  0.33      267.0   0.23    1528
+T3_rampa_desnudoL_decay1_atras_02.csv        R       25  0.75      12  0.36      269.9   0.28    1533
+T3_rampa_desnudoL_decay1_atras_03.csv        L       15  0.45      12  0.36      266.7   0.23    1526
+T3_rampa_desnudoL_decay1_atras_03.csv        R       15  0.45      11  0.33      269.4   0.27    1535

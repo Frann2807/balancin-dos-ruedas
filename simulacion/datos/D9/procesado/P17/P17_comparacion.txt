@@ -1,0 +1,44 @@
+P17 09-Dec-2026 09:53:16: PD de angulo en aceleracion (wc 18 rad/s, MF 50 grados: Kth -857.1 rad/s^2 por rad, Kw -72.95 rad/s^2 por rad/s) contra cascada LQR (Ko de D9)
+Margenes en la tension de la planta: PD 0,15-4,8, 50 grados, 11 ms | LQR 0,095-4,8, 51 grados, 9,4 ms
+
+Lineal (estado medido, sin saturar): theta0 | PWM eq. max | x max | x y xd a los 8 s
+   PD acel      5 grados | PWM 14 | x max 600 mm | x(8 s) 600 mm, xd(8 s) 75 mm/s
+   LQR cascada  5 grados | PWM 70 | x max 11 mm | x(8 s) 0,0000028 mm, xd(8 s) 0,0000036 mm/s
+   PD acel     11 grados | PWM 30 | x max 1300 mm | x(8 s) 1300 mm, xd(8 s) 160 mm/s
+   LQR cascada 11 grados | PWM 150 | x max 23 mm | x(8 s) 0,0000061 mm, xd(8 s) 0,0000079 mm/s
+   PD acel     16 grados | PWM 44 | x max 1900 mm | x(8 s) 1900 mm, xd(8 s) 240 mm/s
+   LQR cascada 16 grados | PWM 220 | x max 34 mm | x(8 s) 0,0000089 mm, xd(8 s) 0,000011 mm/s
+   PD acel     21 grados | PWM 58 | x max 2500 mm | x(8 s) 2500 mm, xd(8 s) 310 mm/s
+   LQR cascada 21 grados | PWM 290 | x max 45 mm | x(8 s) 0,000012 mm, xd(8 s) 0,000015 mm/s
+
+No lineal, regimen (5 grados quieto, 20 s; metricas en t = 5-20 s)
+   PD acel     balancea | theta sd 0,39 grados | x de 380 a 1300 mm, x(20 s) 1300 mm, velocidad media en 5-20 s 60 mm/s | PWM sd 10,0
+   LQR cascada balancea | theta sd 0,44 grados | x de -2,1 a 2,9 mm, x(20 s) 1,4 mm, velocidad media en 5-20 s 0,16 mm/s | PWM sd 16
+
+No lineal, arranques (6 s) y empujon chico (50 ms en t = 2 s, desde la vertical, 8 s)
+   PD acel     arranque 11 grados: balancea  x max 990 mm, PWM max 57, saturado 0 s, x(6 s) 990 mm
+   PD acel     arranque 16 grados: balancea  x max 1400 mm, PWM max 72, saturado 0 s, x(6 s) 1400 mm
+   PD acel     arranque 21 grados: balancea  x max 1900 mm, PWM max 92, saturado 0 s, x(6 s) 1900 mm
+   PD acel     arranque 25 grados: balancea  x max 2200 mm, PWM max 97, saturado 0 s, x(6 s) 2200 mm
+   PD acel     empujon  5 mN s: balancea  theta max 2,6 grados, x max 46 mm, x(8 s) -0,21 mm
+   PD acel     empujon 10 mN s: balancea  theta max 4,3 grados, x max 90 mm, x(8 s) 64 mm
+   PD acel     empujon 20 mN s: balancea  theta max 7,9 grados, x max 190 mm, x(8 s) 190 mm
+   LQR cascada arranque 11 grados: balancea  x max 23 mm, PWM max 160, saturado 0 s, x(6 s) -0,24 mm
+   LQR cascada arranque 16 grados: balancea  x max 36 mm, PWM max 220, saturado 0 s, x(6 s) 0,55 mm
+   LQR cascada arranque 21 grados: balancea  x max 51 mm, PWM max 260, saturado 0,0050 s, x(6 s) 2,4 mm
+   LQR cascada arranque 25 grados: balancea  x max 64 mm, PWM max 260, saturado 0,010 s, x(6 s) -1,5 mm
+   LQR cascada empujon  5 mN s: balancea  theta max 3,3 grados, x max 15 mm, x(8 s) -2,5 mm
+   LQR cascada empujon 10 mN s: balancea  theta max 7,2 grados, x max 28 mm, x(8 s) -0,67 mm
+   LQR cascada empujon 20 mN s: balancea  theta max 14 grados, x max 56 mm, x(8 s) 0,14 mm
+
+No lineal, robustez E5 (5 grados quieto, 10 s; metricas en t = 5-10 s; el firmware cree V_bat 8,2 V)
+   PD acel     J_p -20 %            balancea  theta sd 0,42 grados, x(10 s) 580 mm, velocidad media 5-10 s 47 mm/s
+   PD acel     J_p +20 %            balancea  theta sd 0,36 grados, x(10 s) 680 mm, velocidad media 5-10 s 67 mm/s
+   PD acel     V_bat 6,5 V          balancea  theta sd 0,44 grados, x(10 s) 640 mm, velocidad media 5-10 s 56 mm/s
+   PD acel     V_bat 8,4 V          balancea  theta sd 0,39 grados, x(10 s) 720 mm, velocidad media 5-10 s 71 mm/s
+   PD acel     sesgo giro -3,2 dps  CAE 8,25s theta sd 3,5 grados, x(10 s) 7300 mm, velocidad media 5-10 s 910 mm/s
+   LQR cascada J_p -20 %            balancea  theta sd 0,48 grados, x(10 s) -0,25 mm, velocidad media 5-10 s -0,16 mm/s
+   LQR cascada J_p +20 %            balancea  theta sd 0,41 grados, x(10 s) -0,50 mm, velocidad media 5-10 s -0,26 mm/s
+   LQR cascada V_bat 6,5 V          balancea  theta sd 0,44 grados, x(10 s) -0,45 mm, velocidad media 5-10 s -0,046 mm/s
+   LQR cascada V_bat 8,4 V          balancea  theta sd 0,44 grados, x(10 s) -0,78 mm, velocidad media 5-10 s -0,21 mm/s
+   LQR cascada sesgo giro -3,2 dps  balancea  theta sd 0,45 grados, x(10 s) 30 mm, velocidad media 5-10 s 0,22 mm/s

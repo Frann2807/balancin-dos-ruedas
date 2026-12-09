@@ -1,0 +1,5 @@
+P17 sesgo 09-Dec-2026 10:29:46: 5 grados quieto, 20 s, V_bat 8,2 V; metricas en t = 5-20 s (o hasta la caida)
+LQR + PI             sesgo  -0.2 dps: balancea         | theta sd 0.44 grados | x(fin) 0 mm, velocidad media -0 mm/s | PWM sd 16
+PD + PI              sesgo  -0.2 dps: balancea         | theta sd 0.39 grados | x(fin) 3558 mm, velocidad media 204 mm/s | PWM sd 12
+PD + PI, sesgo 0     sesgo   0.0 dps: balancea         | theta sd 0.39 grados | x(fin) 1275 mm, velocidad media 60 mm/s | PWM sd 10
+PD + PI, sesgo -3,2  sesgo  -3.2 dps: se cae a 8.2 s   | theta sd 3.50 grados | x(fin) 7264 mm, velocidad media 1395 mm/s | PWM sd 27

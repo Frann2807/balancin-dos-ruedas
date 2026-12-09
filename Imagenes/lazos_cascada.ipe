@@ -1,0 +1,586 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="Ipe 7.2.29">
+<info created="D:20261127210000" modified="D:20261127210000"/>
+<ipestyle name="basic">
+<symbol name="arrow/arc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/farc(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/ptarc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/fptarc(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="mark/circle(sx)" transformations="translations">
+<path fill="sym-stroke">
+0.6 0 0 0.6 0 0 e
+0.4 0 0 0.4 0 0 e
+</path>
+</symbol>
+<symbol name="mark/disk(sx)" transformations="translations">
+<path fill="sym-stroke">
+0.6 0 0 0.6 0 0 e
+</path>
+</symbol>
+<symbol name="mark/fdisk(sfx)" transformations="translations">
+<group>
+<path fill="sym-fill">
+0.5 0 0 0.5 0 0 e
+</path>
+<path fill="sym-stroke" fillrule="eofill">
+0.6 0 0 0.6 0 0 e
+0.4 0 0 0.4 0 0 e
+</path>
+</group>
+</symbol>
+<symbol name="mark/box(sx)" transformations="translations">
+<path fill="sym-stroke" fillrule="eofill">
+-0.6 -0.6 m
+0.6 -0.6 l
+0.6 0.6 l
+-0.6 0.6 l
+h
+-0.4 -0.4 m
+0.4 -0.4 l
+0.4 0.4 l
+-0.4 0.4 l
+h
+</path>
+</symbol>
+<symbol name="mark/square(sx)" transformations="translations">
+<path fill="sym-stroke">
+-0.6 -0.6 m
+0.6 -0.6 l
+0.6 0.6 l
+-0.6 0.6 l
+h
+</path>
+</symbol>
+<symbol name="mark/fsquare(sfx)" transformations="translations">
+<group>
+<path fill="sym-fill">
+-0.5 -0.5 m
+0.5 -0.5 l
+0.5 0.5 l
+-0.5 0.5 l
+h
+</path>
+<path fill="sym-stroke" fillrule="eofill">
+-0.6 -0.6 m
+0.6 -0.6 l
+0.6 0.6 l
+-0.6 0.6 l
+h
+-0.4 -0.4 m
+0.4 -0.4 l
+0.4 0.4 l
+-0.4 0.4 l
+h
+</path>
+</group>
+</symbol>
+<symbol name="mark/cross(sx)" transformations="translations">
+<group>
+<path fill="sym-stroke">
+-0.43 -0.57 m
+0.57 0.43 l
+0.43 0.57 l
+-0.57 -0.43 l
+h
+</path>
+<path fill="sym-stroke">
+-0.43 0.57 m
+0.57 -0.43 l
+0.43 -0.57 l
+-0.57 0.43 l
+h
+</path>
+</group>
+</symbol>
+<symbol name="arrow/fnormal(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/pointed(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/fpointed(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/linear(spx)">
+<path stroke="sym-stroke" pen="sym-pen">
+-1 0.333 m
+0 0 l
+-1 -0.333 l
+</path>
+</symbol>
+<symbol name="arrow/fdouble(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+-1 0 m
+-2 0.333 l
+-2 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/double(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+-1 0 m
+-2 0.333 l
+-2 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-normal(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0.5 0 m
+-0.5 0.333 l
+-0.5 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-fnormal(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0.5 0 m
+-0.5 0.333 l
+-0.5 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-pointed(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0.5 0 m
+-0.5 0.333 l
+-0.3 0 l
+-0.5 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-fpointed(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0.5 0 m
+-0.5 0.333 l
+-0.3 0 l
+-0.5 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-double(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+1 0 m
+0 0.333 l
+0 -0.333 l
+h
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-fdouble(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+1 0 m
+0 0.333 l
+0 -0.333 l
+h
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<anglesize name="22.5 deg" value="22.5"/>
+<anglesize name="30 deg" value="30"/>
+<anglesize name="45 deg" value="45"/>
+<anglesize name="60 deg" value="60"/>
+<anglesize name="90 deg" value="90"/>
+<arrowsize name="large" value="10"/>
+<arrowsize name="small" value="5"/>
+<arrowsize name="tiny" value="3"/>
+<color name="blue" value="0 0 1"/>
+<color name="brown" value="0.647 0.165 0.165"/>
+<color name="darkblue" value="0 0 0.545"/>
+<color name="darkcyan" value="0 0.545 0.545"/>
+<color name="darkgray" value="0.663"/>
+<color name="darkgreen" value="0 0.392 0"/>
+<color name="darkmagenta" value="0.545 0 0.545"/>
+<color name="darkorange" value="1 0.549 0"/>
+<color name="darkred" value="0.545 0 0"/>
+<color name="gold" value="1 0.843 0"/>
+<color name="gray" value="0.745"/>
+<color name="green" value="0 1 0"/>
+<color name="lightblue" value="0.678 0.847 0.902"/>
+<color name="lightcyan" value="0.878 1 1"/>
+<color name="lightgray" value="0.827"/>
+<color name="lightgreen" value="0.565 0.933 0.565"/>
+<color name="lightyellow" value="1 1 0.878"/>
+<color name="navy" value="0 0 0.502"/>
+<color name="orange" value="1 0.647 0"/>
+<color name="pink" value="1 0.753 0.796"/>
+<color name="purple" value="0.627 0.125 0.941"/>
+<color name="red" value="1 0 0"/>
+<color name="seagreen" value="0.18 0.545 0.341"/>
+<color name="turquoise" value="0.251 0.878 0.816"/>
+<color name="violet" value="0.933 0.51 0.933"/>
+<color name="yellow" value="1 1 0"/>
+<dashstyle name="dash dot dotted" value="[4 2 1 2 1 2] 0"/>
+<dashstyle name="dash dotted" value="[4 2 1 2] 0"/>
+<dashstyle name="dashed" value="[4] 0"/>
+<dashstyle name="dotted" value="[1 3] 0"/>
+<gridsize name="10 pts (~3.5 mm)" value="10"/>
+<gridsize name="14 pts (~5 mm)" value="14"/>
+<gridsize name="16 pts (~6 mm)" value="16"/>
+<gridsize name="20 pts (~7 mm)" value="20"/>
+<gridsize name="28 pts (~10 mm)" value="28"/>
+<gridsize name="32 pts (~12 mm)" value="32"/>
+<gridsize name="4 pts" value="4"/>
+<gridsize name="56 pts (~20 mm)" value="56"/>
+<gridsize name="8 pts (~3 mm)" value="8"/>
+<opacity name="10%" value="0.1"/>
+<opacity name="30%" value="0.3"/>
+<opacity name="50%" value="0.5"/>
+<opacity name="75%" value="0.75"/>
+<pen name="fat" value="1.2"/>
+<pen name="heavier" value="0.8"/>
+<pen name="ultrafat" value="2"/>
+<symbolsize name="large" value="5"/>
+<symbolsize name="small" value="2"/>
+<symbolsize name="tiny" value="1.1"/>
+<textsize name="Huge" value="\Huge"/>
+<textsize name="LARGE" value="\LARGE"/>
+<textsize name="Large" value="\Large"/>
+<textsize name="footnote" value="\footnotesize"/>
+<textsize name="huge" value="\huge"/>
+<textsize name="large" value="\large"/>
+<textsize name="script" value="\scriptsize"/>
+<textsize name="small" value="\small"/>
+<textsize name="tiny" value="\tiny"/>
+<textstyle name="center" begin="\begin{center}" end="\end{center}"/>
+<textstyle name="item" begin="\begin{itemize}\item{}" end="\end{itemize}"/>
+<textstyle name="itemize" begin="\begin{itemize}" end="\end{itemize}"/>
+<tiling name="falling" angle="-60" step="4" width="1"/>
+<tiling name="rising" angle="30" step="4" width="1"/>
+</ipestyle>
+
+<page>
+<layer name="alpha"/>
+<view layers="alpha" active="alpha"/>
+<path stroke="black" pen="normal" dash="dashed">
+102.56 30.00 m
+396.48 30.00 l
+396.48 316.00 l
+102.56 316.00 l
+h
+</path>
+<text transformations="translations" pos="106.08 309.00" stroke="black" type="label" halign="left" valign="center" size="footnote">ESP32-C3: firmware en C, un ciclo cada $T_s=5$ ms</text>
+<path stroke="black" pen="normal" dash="dashed">
+417.60 30.00 m
+581.28 30.00 l
+581.28 252.00 l
+417.60 252.00 l
+h
+</path>
+<text transformations="translations" pos="421.12 245.00" stroke="black" type="label" halign="left" valign="center" size="footnote">Robot</text>
+<path stroke="black" pen="normal" fill="lightgray">
+11.04 195.00 m
+84.96 195.00 l
+84.96 235.00 l
+11.04 235.00 l
+h
+</path>
+<text transformations="translations" pos="48.00 225.00" stroke="black" type="label" halign="center" valign="center" size="small">Perfil de \texttt{irx}</text>
+<text transformations="translations" pos="48.00 207.00" stroke="black" type="label" halign="center" valign="center" size="footnote">$\mathbf{x}_r$, $r_{ff}$</text>
+<path stroke="black" pen="normal" fill="lightgray">
+11.04 258.00 m
+84.96 258.00 l
+84.96 282.00 l
+11.04 282.00 l
+h
+</path>
+<text transformations="translations" pos="48.00 270.00" stroke="black" type="label" halign="center" valign="center" size="small">Perfil de \texttt{girar}</text>
+<path stroke="black" pen="normal" fill="lightblue">
+106.08 182.00 m
+197.60 182.00 l
+197.60 232.00 l
+106.08 232.00 l
+h
+</path>
+<text transformations="translations" pos="151.84 222.00" stroke="black" type="label" halign="center" valign="center" size="small">Lazo externo</text>
+<text transformations="translations" pos="151.84 207.00" stroke="black" type="label" halign="center" valign="center" size="footnote">LQR: $-K_o\,(\hat{\mathbf{x}}-\mathbf{x}_r)$</text>
+<text transformations="translations" pos="151.84 193.00" stroke="black" type="label" halign="center" valign="center" size="footnote">o PD con integrador</text>
+<path stroke="black" pen="normal" fill="white">
+6.00 0 0 6.00 213.44 207.00 e
+</path>
+<text transformations="translations" pos="205.52 214.00" stroke="black" type="label" halign="center" valign="center" size="footnote">$+$</text>
+<text transformations="translations" pos="219.60 198.00" stroke="black" type="label" halign="center" valign="center" size="footnote">$+$</text>
+<path stroke="black" pen="normal" fill="lightblue">
+229.28 184.00 m
+283.84 184.00 l
+283.84 230.00 l
+229.28 230.00 l
+h
+</path>
+<text transformations="translations" pos="256.56 215.00" stroke="black" type="label" halign="center" valign="center" size="small">Reparto</text>
+<text transformations="translations" pos="256.56 198.00" stroke="black" type="label" halign="center" valign="center" size="footnote">$r\pm\Delta\omega/2$</text>
+<path stroke="black" pen="normal" fill="lightblue">
+304.96 212.00 m
+361.28 212.00 l
+361.28 238.00 l
+304.96 238.00 l
+h
+</path>
+<text transformations="translations" pos="333.12 225.00" stroke="black" type="label" halign="center" valign="center" size="small">PI rueda R</text>
+<path stroke="black" pen="normal" fill="lightblue">
+304.96 172.00 m
+361.28 172.00 l
+361.28 198.00 l
+304.96 198.00 l
+h
+</path>
+<text transformations="translations" pos="333.12 185.00" stroke="black" type="label" halign="center" valign="center" size="small">PI rueda L</text>
+<path stroke="black" pen="normal" fill="white">
+6.00 0 0 6.00 197.60 270.00 e
+</path>
+<text transformations="translations" pos="188.80 262.00" stroke="black" type="label" halign="center" valign="center" size="footnote">$+$</text>
+<text transformations="translations" pos="204.64 284.00" stroke="black" type="label" halign="center" valign="center" size="footnote">$-$</text>
+<path stroke="black" pen="normal" fill="lightblue">
+213.44 256.00 m
+282.08 256.00 l
+282.08 284.00 l
+213.44 284.00 l
+h
+</path>
+<text transformations="translations" pos="247.76 270.00" stroke="black" type="label" halign="center" valign="center" size="small">PI de rumbo</text>
+<path stroke="black" pen="normal" fill="lightblue">
+116.64 58.00 m
+190.56 58.00 l
+190.56 110.00 l
+116.64 110.00 l
+h
+</path>
+<text transformations="translations" pos="153.60 90.00" stroke="black" type="label" halign="center" valign="center" size="small">Observador</text>
+<text transformations="translations" pos="153.60 74.00" stroke="black" type="label" halign="center" valign="center" size="footnote">(modelo lineal)</text>
+<path stroke="black" pen="normal" fill="lightblue">
+283.84 58.00 m
+363.04 58.00 l
+363.04 110.00 l
+283.84 110.00 l
+h
+</path>
+<text transformations="translations" pos="323.44 92.00" stroke="black" type="label" halign="center" valign="center" size="small">Procesamiento</text>
+<text transformations="translations" pos="323.44 77.00" stroke="black" type="label" halign="center" valign="center" size="footnote">de las cuentas</text>
+<path stroke="black" pen="normal" fill="lightgray">
+438.72 182.00 m
+500.32 182.00 l
+500.32 232.00 l
+438.72 232.00 l
+h
+</path>
+<text transformations="translations" pos="469.52 214.00" stroke="black" type="label" halign="center" valign="center" size="small">Driver</text>
+<text transformations="translations" pos="469.52 200.00" stroke="black" type="label" halign="center" valign="center" size="small">y motores</text>
+<path stroke="black" pen="normal" fill="lightgray">
+516.16 172.00 m
+576.00 172.00 l
+576.00 242.00 l
+516.16 242.00 l
+h
+</path>
+<text transformations="translations" pos="546.08 214.00" stroke="black" type="label" halign="center" valign="center" size="small">Cuerpo</text>
+<text transformations="translations" pos="546.08 200.00" stroke="black" type="label" halign="center" valign="center" size="small">y ruedas</text>
+<path stroke="black" pen="normal" fill="lightgray">
+516.16 58.00 m
+576.00 58.00 l
+576.00 118.00 l
+516.16 118.00 l
+h
+</path>
+<text transformations="translations" pos="546.08 96.00" stroke="black" type="label" halign="center" valign="center" size="small">Encoders</text>
+<text transformations="translations" pos="546.08 82.00" stroke="black" type="label" halign="center" valign="center" size="small">y giróscopo</text>
+<path stroke="blue" pen="normal" arrow="normal/small">
+84.96 215.00 m
+106.08 215.00 l
+</path>
+<text transformations="translations" pos="100.80 222.00" stroke="blue" type="label" halign="center" valign="center" size="footnote">$\mathbf{x}_r$</text>
+<path stroke="blue" pen="normal" arrow="normal/small">
+48.00 195.00 m
+48.00 160.00 l
+213.44 160.00 l
+213.44 201.00 l
+</path>
+<text transformations="translations" pos="92.00 166.00" stroke="blue" type="label" halign="center" valign="center" size="footnote">$r_{ff}$</text>
+<path stroke="blue" pen="normal" arrow="normal/small">
+84.96 270.00 m
+192.32 270.00 l
+</path>
+<text transformations="translations" pos="100.80 277.00" stroke="blue" type="label" halign="center" valign="center" size="footnote">$\psi_r$</text>
+<path stroke="blue" pen="normal" arrow="normal/small">
+197.60 207.00 m
+208.16 207.00 l
+</path>
+<path stroke="blue" pen="normal" arrow="normal/small">
+218.72 207.00 m
+229.28 207.00 l
+</path>
+<text transformations="translations" pos="224.00 214.00" stroke="blue" type="label" halign="center" valign="center" size="footnote">$r$</text>
+<path stroke="blue" pen="normal" arrow="normal/small">
+283.84 225.00 m
+304.96 225.00 l
+</path>
+<text transformations="translations" pos="297.04 232.00" stroke="blue" type="label" halign="center" valign="center" size="footnote">$r_R$</text>
+<path stroke="blue" pen="normal" arrow="normal/small">
+283.84 185.00 m
+304.96 185.00 l
+</path>
+<text transformations="translations" pos="297.04 192.00" stroke="blue" type="label" halign="center" valign="center" size="footnote">$r_L$</text>
+<path stroke="red" pen="normal" arrow="normal/small">
+361.28 225.00 m
+438.72 225.00 l
+</path>
+<text transformations="translations" pos="370.08 232.00" stroke="red" type="label" halign="center" valign="center" size="footnote">$v_R$</text>
+<path stroke="red" pen="normal" arrow="normal/small">
+361.28 185.00 m
+438.72 185.00 l
+</path>
+<text transformations="translations" pos="370.08 192.00" stroke="red" type="label" halign="center" valign="center" size="footnote">$v_L$</text>
+<text transformations="translations" pos="428.16 205.00" stroke="red" type="label" halign="center" valign="center" size="footnote">PWM</text>
+<path stroke="red" pen="normal" arrow="normal/small">
+500.32 207.00 m
+516.16 207.00 l
+</path>
+<text transformations="translations" pos="508.24 214.00" stroke="red" type="label" halign="center" valign="center" size="footnote">$\tau$</text>
+<path stroke="blue" pen="normal" arrow="normal/small">
+202.88 270.00 m
+213.44 270.00 l
+</path>
+<path stroke="blue" pen="normal" arrow="normal/small">
+256.56 256.00 m
+256.56 230.00 l
+</path>
+<text transformations="translations" pos="266.24 243.00" stroke="blue" type="label" halign="left" valign="center" size="footnote">$\Delta\omega$</text>
+<path stroke="darkgreen" pen="normal" arrow="normal/small">
+546.08 172.00 m
+546.08 118.00 l
+</path>
+<text transformations="translations" pos="551.36 145.00" stroke="darkgreen" type="label" halign="left" valign="center" size="footnote">$\alpha_m$, $\dot{\theta}$</text>
+<path stroke="darkgreen" pen="normal" arrow="normal/small">
+516.16 96.00 m
+363.04 96.00 l
+</path>
+<text transformations="translations" pos="461.60 103.00" stroke="darkgreen" type="label" halign="center" valign="center" size="footnote">$n_R$, $n_L$ (cuentas)</text>
+<path stroke="darkgreen" pen="normal" arrow="normal/small">
+546.08 58.00 m
+546.08 44.00 l
+153.60 44.00 l
+153.60 58.00 l
+</path>
+<text transformations="translations" pos="268.00 50.00" stroke="darkgreen" type="label" halign="center" valign="center" size="footnote">$\omega_g$ (giróscopo)</text>
+<path stroke="darkgreen" pen="normal" arrow="normal/small">
+283.84 90.00 m
+190.56 90.00 l
+</path>
+<text transformations="translations" pos="237.20 97.00" stroke="darkgreen" type="label" halign="center" valign="center" size="footnote">$\alpha$</text>
+<path stroke="darkgreen" pen="normal" arrow="normal/small">
+333.12 110.00 m
+333.12 172.00 l
+</path>
+<text transformations="translations" pos="336.64 140.00" stroke="darkgreen" type="label" halign="left" valign="center" size="footnote">$\hat{\omega}_L$</text>
+<path stroke="darkgreen" pen="normal" arrow="normal/small">
+356.00 110.00 m
+356.00 150.00 l
+377.12 150.00 l
+377.12 250.00 l
+333.12 250.00 l
+333.12 238.00 l
+</path>
+<text transformations="translations" pos="379.76 255.00" stroke="darkgreen" type="label" halign="left" valign="center" size="footnote">$\hat{\omega}_R$</text>
+<path stroke="darkgreen" pen="normal" arrow="normal/small">
+363.04 70.00 m
+387.68 70.00 l
+387.68 300.00 l
+197.60 300.00 l
+197.60 276.00 l
+</path>
+<text transformations="translations" pos="294.40 294.00" stroke="darkgreen" type="label" halign="center" valign="center" size="footnote">$\psi$ (encoders)</text>
+<path stroke="red" pen="normal" arrow="normal/small">
+469.52 182.00 m
+469.52 130.00 l
+171.20 130.00 l
+171.20 110.00 l
+</path>
+<text transformations="translations" pos="268.00 124.00" stroke="red" type="label" halign="center" valign="center" size="footnote">$v$ aplicada</text>
+<path stroke="black" pen="normal" arrow="normal/small">
+144.80 110.00 m
+144.80 182.00 l
+</path>
+<text transformations="translations" pos="141.28 145.00" stroke="black" type="label" halign="right" valign="center" size="footnote">$\hat{\mathbf{x}}=[x,\,\dot x,\,\theta,\,\dot{\theta}]$</text>
+<path stroke="blue" pen="normal" arrow="normal/small">
+5.76 140.00 m
+16.32 140.00 l
+</path>
+<text transformations="translations" pos="18.96 140.00" stroke="blue" type="label" halign="left" valign="center" size="footnote">Consignas</text>
+<path stroke="darkgreen" pen="normal" arrow="normal/small">
+5.76 124.00 m
+16.32 124.00 l
+</path>
+<text transformations="translations" pos="18.96 124.00" stroke="darkgreen" type="label" halign="left" valign="center" size="footnote">Mediciones</text>
+<path stroke="black" pen="normal" arrow="normal/small">
+5.76 108.00 m
+16.32 108.00 l
+</path>
+<text transformations="translations" pos="18.96 108.00" stroke="black" type="label" halign="left" valign="center" size="footnote">Estado estimado</text>
+<path stroke="red" pen="normal" arrow="normal/small">
+5.76 92.00 m
+16.32 92.00 l
+</path>
+<text transformations="translations" pos="18.96 92.00" stroke="red" type="label" halign="left" valign="center" size="footnote">Acciones de control</text>
+</page>
+</ipe>

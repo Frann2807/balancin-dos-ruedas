@@ -1,0 +1,17 @@
+P3 cascada 04-Dec-2026 17:54:08 (t = 5-20 s del armado; 2 cifras significativas)
+
+1) validar_F4 (robot / sim): theta semiamp., x semiamp., desvio PWM, theta sd
+   perfil4_01           | th 1,3 / 1,2 | x 1,5 / 1,9 mm | PWM sd 12 / 16 | th sd 0,42 / 0,69 grados | cae 0 / 0
+   perfil4_02           | th 1,7 / 1,3 | x 1,7 / 2,0 mm | PWM sd 13 / 16 | th sd 0,54 / 0,69 grados | cae 0 / 0
+   perfil1_fv25_01      | th 2,0 / 1,8 | x 19 / 15 mm | PWM sd 17 / 15 | th sd 0,65 / 0,74 grados | cae 0 / 0
+   perfil1_fv25_02      | th 2,3 / 1,8 | x 21 / 14 mm | PWM sd 20 / 15 | th sd 0,74 / 0,74 grados | cae 0 / 0
+
+2) Simulacion en las mismas condiciones (5 grados quieto, V_bat 8,2 V, 20 s, observador)
+   cascada (Ko D9, PI D6)   | theta sd 0,43 grados, x -2,4..2,8 mm, PWM sd 16, |PWM| < 8: 36 %, sd(uL - uR) 0
+   LQR B + fv 25            | theta sd 0,62 grados, x -15..15 mm, PWM sd 16, |PWM| < 8: 31 %, sd(uL - uR) 0
+
+3) Registro (t = 5-20 s)
+   perfil4_01           | PWM sd 12, |PWM| < 8: 32 %, ruedas quietas 69 % de los ciclos, sd(uL - uR) 9,7, media(uL - uR) -1,8, pico del PWM 4,1 Hz
+   perfil4_02           | PWM sd 13, |PWM| < 8: 43 %, ruedas quietas 69 % de los ciclos, sd(uL - uR) 9,3, media(uL - uR) -0,99, pico del PWM 4,1 Hz
+   perfil1_fv25_01      | PWM sd 17, |PWM| < 8: 35 %, ruedas quietas 49 % de los ciclos, sd(uL - uR) 0, media(uL - uR) 0, pico del PWM 14 Hz
+   perfil1_fv25_02      | PWM sd 20, |PWM| < 8: 18 %, ruedas quietas 42 % de los ciclos, sd(uL - uR) 0, media(uL - uR) 0, pico del PWM 16 Hz

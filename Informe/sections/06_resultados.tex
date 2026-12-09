@@ -1,0 +1,230 @@
+\section{Resultados}
+\label{sec:resultados}
+Cada resultado compara, cuando existe, la planta lineal, la no lineal
+(\texttt{balancin.slx}, con juego, fricción, saturación, sensores y el mismo
+ciclo de control que el firmware) y el robot. Salvo que se indique otra
+cosa, el control es el LQR + PI con el observador sin acelerómetro y
+$N=20$. La simulación no lineal de cada ensayo usa el $\theta$ y el
+$\dot\theta$ registrados al armar y la tensión de batería del ensayo. Las
+cifras van con dos cifras significativas.
+
+\subsection{Planta lineal contra no lineal}
+\label{sec:res_lineal}
+Sin fricción, juego ni ruido, la planta no lineal con el observador
+reproduce la lineal: la diferencia cuadrática media de $\theta$ es de
+\SI{0,043}{\degree} desde \SI{5}{\degree} (anexo). Con el modelo completo
+(\cref{fig:res_lineal}) coinciden en el transitorio, durante el primer
+segundo, en $\theta$ y en el recorrido de $x$, y se separan en régimen: la
+lineal converge a cero, y la no lineal queda en un ciclo límite, con
+$\theta$ de \SI{\pm0,81}{\degree} y $x$ de \SI{\pm2,3}{\milli\meter}
+entre 5 y \SI{12}{\second}. Ese ciclo lo dejan lo que la lineal no tiene:
+el juego, la fricción estática y de Coulomb, la zona muerta, el PWM entero
+y saturado, y el ruido y la cuantización de los sensores.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{P3/P3_lineal_vs_no_lineal_cascada.pdf}
+\caption{LQR + PI desde $\theta_0=\SI{5}{\degree}$ quieto: planta lineal
+(trazos) y no lineal completa (continuo).}
+\label{fig:res_lineal}
+\end{figure}
+Con el PD + PI la lineal anticipa lo que después muestran la no lineal y
+el robot: desde \SI{5}{\degree} el ángulo vuelve a cero, pero el robot
+queda rodando ($x$ de \SI{600}{\milli\meter} a los \SI{8}{\second}),
+porque el PD no realimenta la posición.
+
+\FloatBarrier
+\subsection{Arranque desde distintos ángulos}
+\label{sec:res_arranque}
+\label{sec:res_recuperacion}
+En el robot el control arma cuando $|\theta|$ baja de un umbral
+(\texttt{angarr}). Se lo soltó al armar desde 11, 16 y \SI{21}{\degree}
+(\cref{fig:res_arranque,tab:res_arranque}). En $\theta$ el robot, la no
+lineal y la lineal coinciden: vuelve a cero en 0,1 a \SI{0,2}{\second}.
+El PWM máximo coincide dentro del \SI{5}{\percent}, y la lineal anticipa la
+saturación desde \SI{21}{\degree}, donde su PWM equivalente pasa de 255.
+El $x$ máximo del robot es de 1,2 a 1,9 veces el simulado, y llega más
+tarde (\SI{1}{\second} contra \SI{0,3}{\second}): en el registro $x$ sube,
+baja y vuelve a subir. En el ensayo el robot se sostiene manualmente del
+lado hacia el que está inclinado y se lo libera en forma gradual, para
+perturbar lo mínimo el arranque; esa perturbación podría explicar la
+diferencia de $x$ en los primeros instantes, mientras que el ángulo y el
+PWM coinciden con la simulación.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\linewidth]{P3/P3_5_2_arranque_cascada.pdf}
+\caption{Arranque con el LQR + PI desde 11, 16 y \SI{21}{\degree}: robot,
+planta no lineal y lineal. $\theta$ y $x$ en los primeros 3 y \SI{6}{\second};
+PWM en el primer \SI{1,5}{\second}, con el límite de $\pm255$ punteado.}
+\label{fig:res_arranque}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Arranque con el LQR + PI: robot / no lineal / lineal, en los
+primeros \SI{6}{\second}. Para la lineal, PWM equivalente
+($255\,v/V_{bat}$, sin saturar).}
+\label{tab:res_arranque}
+\footnotesize
+\begin{tabular}{cccc}
+\toprule
+$\theta_0$ & $x$ máx [\si{\milli\meter}] & PWM máx & Saturado [\si{\milli\second}] \\
+\midrule
+\SI{11}{\degree} & 42 / 22 / 22 & 160 / 150 / 140 & 0 / 0 / 0 \\
+\SI{16}{\degree} & 51 / 34 / 33 & 230 / 220 / 220 & 0 / 0 / 0 \\
+\SI{21}{\degree} & 59 / 49 / 44 & 260 / 260 / 290 & 10 / 5 / 5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\subsection{Amplitudes máximas}
+\label{sec:res_robustez}
+En la simulación no lineal, desde quieto, el LQR + PI balancea hasta
+\SI{29,9}{\degree}: el límite lo pone el freno del firmware, que corta
+cuando el ángulo estimado pasa \SI{30}{\degree}. El PWM empieza a saturar
+entre 15 y \SI{20}{\degree}. Frente a un empujón en el centro de masa
+(pulso de \SI{50}{\milli\second}, desde la vertical), el ángulo máximo
+crece casi en proporción al impulso, y con \SI{40}{\milli\newton\second}
+llega a los \SI{30}{\degree} del freno (\cref{tab:res_amplitudes}). En el
+robot, con empujones manuales, se recuperó de inclinaciones de hasta unos
+\SI{22}{\degree} con el PWM saturado, y el último empujón la llevó a más de
+\SI{30}{\degree}, donde actuó el freno.
+
+\begin{table}[htbp]
+\centering
+\caption{LQR + PI en la planta no lineal: empujón de
+\SI{50}{\milli\second} en el centro de masa, desde la vertical.}
+\label{tab:res_amplitudes}
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+Impulso [\si{\milli\newton\second}] & 10 & 20 & 30 & 40 \\
+\midrule
+$\theta$ máx & \SI{7,1}{\degree} & \SI{15}{\degree} & \SI{22}{\degree} & \SI{30}{\degree} \\
+$x$ máx [\si{\milli\meter}] & 28 & 56 & 82 & 110 \\
+PWM máx & 98 & 140 & 180 & 240 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Modelo contra robot en régimen}
+\label{sec:res_regimen}
+La \cref{fig:res_regimen} compara el robot con la simulación del mismo
+control en régimen (\SIrange{5}{20}{\second} después de armar). El modelo
+acierta en todos los casos si el robot pierde el equilibrio o no, y la
+semiamplitud de $\theta$ y de $x$: \SIrange{1,3}{1,7}{\degree} y
+\SIrange{1,5}{1,7}{\milli\meter} en el robot, contra
+\SIrange{1,2}{1,3}{\degree} y \SIrange{1,9}{2,0}{\milli\meter} simulados.
+Con la carga de \SI{43}{\gram} (51\,\% más de masa) el LQR + PI balancea
+con las mismas ganancias, con $\theta$ de \SI{1,9}{\degree} y $x$ de
+\SI{2,9}{\milli\meter}. Las ruedas están quietas el \SI{69}{\percent} de
+los ciclos: el integrador de cada PI vence la fricción estática y el robot
+permanece en reposo en el equilibrio. El modelo reproduce la amplitud del
+ciclo límite, pero no su forma (\cref{fig:res_regimen}): depende del
+juego, de la fricción a velocidad casi nula y de la cuantización, que el
+modelo representa en forma aproximada.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\linewidth]{P3/P3_regimen_robot_sim.pdf}
+\caption{LQR + PI en régimen, robot (continuo) y simulación no lineal
+(trazos): $\theta$ en una ventana de \SI{2}{\second} y $x$ entre 5 y
+\SI{20}{\second}.}
+\label{fig:res_regimen}
+\end{figure}
+
+Con el LQR + PI el espectro de $\theta$ del robot no presenta un pico
+dominante, y la energía entre 4 y \SI{30}{\hertz} es baja ($\theta$ de
+\SI{\pm0,3}{} a \SI{0,6}{\degree}). La simulación con el contacto rígido
+presenta una oscilación de \SI{8}{\hertz}, asociada al recorrido del juego,
+con mayor amplitud que en el robot. En la banda lenta el robot tiene un
+movimiento irregular de varios segundos, sin un período definido.
+
+\FloatBarrier
+\subsection{LQR + PI contra PD + PI}
+\label{sec:res_lqr_pd}
+Los dos controles se ensayaron en el robot en las mismas condiciones
+(\SI{8,3}{\volt}, giróscopo recién calibrado) y se simularon con el
+$\theta$ y el $\dot\theta$ registrados al armar (\cref{fig:res_lqr_pd}).
+Regulan el ángulo igual y con el mismo esfuerzo: el desvío de $\theta$ es
+de \SI{0,55}{\degree} con el LQR y \SI{0,48}{\degree} con el PD
+(\SI{0,68}{} y \SI{0,62}{\degree} simulados), y el del PWM, de 13 y 16.
+La diferencia está en la posición: el LQR vuelve a $x=0$, y el PD, que no
+la realimenta, se desplaza unos \SI{29}{\centi\meter} en \SI{6}{\second}; la
+simulación da la misma deriva. El sentido lo decide el primer segundo
+después de soltarlo, que ninguno de los dos controla: en el robot fue
+hacia adelante y en la simulación, que no incluye la liberación manual, hacia atrás. Con
+un sesgo residual del giróscopo realista, de
+\SI{-0,2}{\degree\per\second}, el PD simulado se desplaza \SI{3,6}{\meter} en
+\SI{20}{\second}, acelerando, y con el peor medido,
+\SI{-3,2}{\degree\per\second}, pierde el equilibrio; el LQR los compensa con el término
+de $x$. Por eso el control final es el LQR + PI.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.55\linewidth]{P17/P17_lqr_vs_pd.pdf}
+\caption{Arriba: LQR + PI contra PD + PI en el robot (continuo) y en la
+simulación (trazos), mismas condiciones. Abajo: $x$ del PD + PI simulado
+en \SI{20}{\second}, según el sesgo residual del giróscopo.}
+\label{fig:res_lqr_pd}
+\end{figure}
+
+\FloatBarrier
+\subsection{Posición y rumbo}
+\label{sec:res_posicion}
+Con el firmware final se ensayó la secuencia \texttt{irx 300} a los
+\SI{5}{\second}, \texttt{girar 180} a los \SI{9}{\second} e \texttt{irx
+300} a los \SI{14}{\second}, y se simuló con los mismos comandos y el
+estado registrado al armar (\cref{fig:res_rumbo}). El robot avanzó hasta
+\SI{315}{\milli\meter}, con \SI{15}{\milli\meter} de sobrepaso (lo que
+supera el destino antes de volver a él), y se asentó en
+\SI{303}{\milli\meter}; giró \SI{180}{\degree} con \SI{0,3}{\degree} de
+sobrepaso, y el segundo avance terminó en \SI{593}{\milli\meter}, contra
+\SI{600}{\milli\meter} simulados. Como $x$ se mide en la dirección del
+robot, después del giro el segundo avance lo devuelve al punto de partida.
+Durante los avances el rumbo se mantuvo dentro de \SI{\pm0,3}{\degree}.
+La simulación reproduce la posición, el rumbo y la inclinación del cuerpo
+en cada movimiento ($\theta$ entre $-8{,}0$ y \SI{4,6}{\degree} en el
+robot, entre $-8{,}2$ y \SI{3,9}{\degree} simulado); el robot sigue la
+referencia con un pequeño atraso. El PI de cada rueda compensa la fricción
+y la zona muerta de su lado, y por eso el rumbo no deriva durante los
+avances. El rumbo se obtiene de los encoders, por lo que un deslizamiento
+de las ruedas no sería detectado.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.6\linewidth]{P3/P3_secuencia_robot_sim.pdf}
+\caption{Secuencia \texttt{irx 300}, \texttt{girar 180} e \texttt{irx 300}
+con el LQR + PI: $\theta$, $x$ y rumbo $\psi$ (de los encoders), robot
+(continuo) y simulación no lineal (trazos).}
+\label{fig:res_rumbo}
+\end{figure}
+
+\FloatBarrier
+\subsection{Cumplimiento de los objetivos}
+\label{sec:res_cumplimiento}
+La \cref{tab:cumplimiento} resume el cumplimiento de los objetivos de la
+\cref{tab:objetivos} con el control final.
+
+\begin{table}[H]
+\centering
+\caption{Cumplimiento de los objetivos con el control final, LQR + PI:
+simulación no lineal y robot.}
+\label{tab:cumplimiento}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l>{\raggedright}p{0.43\linewidth}>{\raggedright}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}@{}}
+\toprule
+& Simulación & Robot & Cumple \\
+\midrule
+O1 & desde \SI{5}{\degree}: $|\theta|<\SI{2}{\degree}$ a \SI{1,2}{\second}; se recupera hasta \SI{30}{\degree} (límite del firmware) & se recupera desde 11, 16 y \SI{21}{\degree}, en \SIrange{0,1}{0,2}{\second} & sí \\
+O2 & \SI{5}{\milli\newton\second}: $\theta$ máx. \SI{3,5}{\degree}, PWM 73, sin saturar & empujones manuales hasta $\theta\approx\SI{22}{\degree}$ (impulso no medido) & sí (simulación) \\
+O3 & $\theta$ \SI{0,89}{\degree}, $x$ \SI{2,7}{\milli\meter} & $\theta$ \SIrange{1,3}{1,7}{\degree}, $x$ \SIrange{1,5}{1,7}{\milli\meter} & sí (robot: aceptable) \\
+O4 & PWM máx. 75 (O1) y 73 (O2); desvío 17 & PWM máx. 160 y 230 desde 11 y \SI{16}{\degree}; satura \SI{0,01}{\second} desde \SI{21}{\degree}; desvío 12 a 13 & sí \\
+O5 & mantiene el equilibrio; $\theta$ \SIrange{0,75}{1,0}{\degree}, $x$ \SIrange{1,4}{2,6}{\milli\meter}, PWM máx. 75; con $J_p-\SI{20}{\percent}$ tarda \SI{6,9}{\second} en $|\theta|<\SI{2}{\degree}$; con el sesgo, $x$ medio \SI{30}{\milli\meter} & balancea con \SI{43}{\gram} de carga (+\SI{51}{\percent}) y las mismas ganancias & parcial: O1 en tiempo, O3 en $x$ medio \\
+O6 & ganancia de 0,10 a 4,8, fase \SI{51}{\degree}, retardo \SI{9,4}{\milli\second} (\cref{sec:margenes}) & --- & sí \\
+\bottomrule
+\end{tabular}
+\end{table}

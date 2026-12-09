@@ -1,0 +1,2 @@
+LQR + PI  robot / sim: theta sd 0.55 / 0.68 grados | x de -3 a 30 mm / de -9 a 2 mm, x final -0 / -0 mm | PWM sd 13 / 16 (t >= 2 s; duracion 8.3 s)
+PD + PI   robot / sim: theta sd 0.48 / 0.62 grados | x de -8 a 292 mm / de -288 a -1 mm, x final 281 / -288 mm | PWM sd 16 / 9 (t >= 2 s; duracion 8.3 s)

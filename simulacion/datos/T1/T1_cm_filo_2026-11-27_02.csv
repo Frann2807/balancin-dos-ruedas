@@ -1,0 +1,4 @@
+repeticion,cara,distancia_mm,resolucion_mm,instrumento,nota,excluir
+1,,32.86,0.02,calibre,control de rearmado: CON etapa 1:2 otra vez montada; esperado 32.82 +- 0.17 mm (archivo _01); desde el eje de las ruedas,0
+2,,32.88,0.02,calibre,,0
+3,,32.86,0.02,calibre,,0

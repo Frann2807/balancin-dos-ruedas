@@ -1,0 +1,70 @@
+D8 observador de estado completo - 2026-12-03 00:22
+
+N = 40, Ts = 5 ms. Planta lineal (seccion 4): polos [-25.9 -8.84 0 9.71] 1/s
+  observabilidad: rango 5 de 5 con acel, 5 sin acel
+  OBS    (sigF 0.01 N, sigT 0.01 N m): polos (discreto, en s) [-2.75e+03 -693 -164 -2.16 -0.0439]
+  OBS-F  (sigF 0.3 N, sigT 0 N m): polos (discreto, en s) [-0.0192 -21.5-1.25i -21.5+1.25i -108 -2.99e+03]
+  OBS-a  (sigF 0.01 N, sigT 0.01 N m): polos (discreto, en s) [-2.75e+03 -693 -46.1 -1.94 -0.0327]
+  Kalman-Bucy continuo (OBS), polos [-0.367-0.366i -0.367+0.366i -175-133i -175+133i -1.95e+05]: el mas rapido no se puede muestrear a 5 ms (pi/Ts = 628)
+  ganancia M (OBS), filas x, x_d, theta, theta_d, b; columnas alpha, giro, acel:
+    [0.0176 0.000254 -0.00372;0.122 -0.0129 -0.72;0.0561 0.0148 -0.211;0.00619 1 -0.00162;-0.0062 -0.000234 0.00303]
+
+N = 20, Ts = 5 ms. Planta lineal (seccion 4): polos [-23.2 -8.04 0 10.4] 1/s
+  observabilidad: rango 5 de 5 con acel, 5 sin acel
+  OBS    (sigF 0.01 N, sigT 0.01 N m): polos (discreto, en s) [-3.26e+03 -892 -80.9 -14.3 -0.0098]
+  OBS-F  (sigF 0.3 N, sigT 0 N m): polos (discreto, en s) [-3.1e+03 -205 -21.1 -18.7 -0.0153]
+  OBS-a  (sigF 0.01 N, sigT 0.01 N m): polos (discreto, en s) [-3.26e+03 -892 -22.4 -4.15 -0.00926]
+  Kalman-Bucy continuo (OBS), polos [-0.544-0.542i -0.544+0.542i -135-123i -135+123i -6.87e+05]: el mas rapido no se puede muestrear a 5 ms (pi/Ts = 628)
+  ganancia M (OBS), filas x, x_d, theta, theta_d, b; columnas alpha, giro, acel:
+    [0.0196 -0.000168 0.0127;0.359 -0.0383 -0.311;0.201 -0.0103 0.779;0.00135 1 0.00942;-0.00132 0.000152 -0.00868]
+
+== S1: caida simulada desde 0,5 deg en reposo (freno, juego 0, ruido activo, Ts = 5 ms) ==
+Error theta - estimado [deg] cuando theta = 10 / 20 / 30 deg, y RMS de 0 a 30 deg
+N = 40 (theta = 30 deg a los 0.510 s)
+  bloque del observador vs mismo codigo fuera de Simulink: max |dif| = 2e-13 deg
+  K02          2.72   4.96   7.49 | RMS  2.61
+  K5           0.96   1.65   2.42 | RMS  0.88
+  CF           2.76   5.10   7.73 | RMS  2.67
+  OBS          0.68   0.46   0.41 | RMS  1.23
+  OBS-F       -0.72  -0.48   0.37 | RMS  6.47
+  OBS-a        0.06   0.11   0.14 | RMS  0.06
+N = 20 (theta = 30 deg a los 0.500 s)
+  bloque del observador vs mismo codigo fuera de Simulink: max |dif| = 3.4e-12 deg
+  K02          2.24   4.00   5.98 | RMS  2.15
+  K5           0.78   1.30   1.87 | RMS  0.71
+  CF           2.27   4.10   6.16 | RMS  2.19
+  OBS         -1.16  -3.22  -6.10 | RMS  6.38
+  OBS-F       -2.12  -5.22  -9.01 | RMS  6.16
+  OBS-a        0.06   0.10   0.12 | RMS  0.05
+
+== S2: quieto en la vertical 3 s, sesgo residual del giro -3,2 dps (ruido activo, Ts = 5 ms) ==
+Desvio del estimado en el ultimo segundo y error medio [deg]; tiempo hasta |error| < 0,2 deg
+  K02        sigma 0.060, media  +0.34, < 0,2 deg desde 3.00 s
+  K5         sigma 0.112, media  +2.02, < 0,2 deg desde 3.00 s
+  CF         sigma 0.019, media  +0.82, < 0,2 deg desde 3.00 s
+  OBS        sigma 0.086, media  +1.47, < 0,2 deg desde 3.00 s
+  OBS-F      sigma 0.392, media  +0.40, < 0,2 deg desde 2.98 s
+  OBS-a      sigma 0.008, media  +1.60, < 0,2 deg desde 3.00 s
+
+== S3: caidas M7 reales (mediciones reconstruidas del registro, Ts = 2 ms) ==
+Referencia: theta del giro integrado con la vertical de D7. Error [deg] a 30 deg y RMS de 10 a 40 deg
+(el acel reconstruido tiene ademas el ruido de cuantizacion del registro, ~0,37 deg)
+conetapa freno 01      K02   9.5/ 7.3 K5   2.9/ 2.2 CF  13.2/10.2 OBS  -1.2/ 0.8 OBS-F   4.4/ 3.5 OBS-a  -0.6/ 0.5 registro   9.5/ 7.3
+conetapa freno 02      K02   9.9/ 8.0 K5   3.0/ 2.4 CF  13.8/11.0 OBS   3.5/ 3.6 OBS-F   8.8/ 7.7 OBS-a  -1.0/ 0.8 registro   9.9/ 8.0
+conetapa freno 03      K02   9.2/ 7.3 K5   2.8/ 2.2 CF  12.6/10.0 OBS  -0.0/ 1.2 OBS-F   1.7/ 1.7 OBS-a  -0.7/ 0.6 registro   9.2/ 7.3
+conetapa libre 01      K02   9.9/ 8.0 K5   3.1/ 2.5 CF  13.6/10.9 OBS   3.5/ 3.8 OBS-F   6.7/ 6.7 OBS-a  -1.0/ 0.9 registro   9.9/ 8.0
+conetapa libre 02      K02   8.3/ 6.2 K5   2.6/ 1.9 CF  11.5/ 8.5 OBS -13.7/12.5 OBS-F  -6.2/ 6.2 OBS-a   1.1/ 1.1 registro   8.3/ 6.2
+sinetapa freno 01      K02   7.7/ 6.0 K5   2.3/ 1.8 CF  10.6/ 8.3 OBS  -3.9/ 3.2 OBS-F  -5.4/ 4.2 OBS-a   2.2/ 2.7 registro   7.7/ 6.0
+sinetapa freno 02      K02   7.3/ 5.7 K5   2.2/ 1.7 CF  10.1/ 7.8 OBS  -4.7/ 3.9 OBS-F  -6.5/ 5.4 OBS-a   0.0/ 0.3 registro   7.3/ 5.7
+sinetapa freno 03      K02   7.5/ 5.9 K5   2.3/ 1.8 CF  10.3/ 8.2 OBS  -3.2/ 2.5 OBS-F  -5.0/ 3.9 OBS-a  -0.6/ 0.5 registro   7.5/ 5.9
+sinetapa libre 01      K02   8.2/ 6.5 K5   2.6/ 2.0 CF  11.3/ 9.0 OBS   1.1/ 2.3 OBS-F   0.5/ 3.0 OBS-a   1.3/ 1.8 registro   8.2/ 6.5
+sinetapa libre 02      K02   6.7/ 5.0 K5   2.1/ 1.5 CF   9.4/ 6.9 OBS -11.8/10.9 OBS-F -14.1/12.8 OBS-a   1.6/ 1.6 registro   6.7/ 4.9
+sinetapa libre 03      K02   7.5/ 5.8 K5   2.3/ 1.8 CF  10.2/ 7.9 OBS  -6.3/ 4.8 OBS-F  -8.4/ 6.5 OBS-a   1.0/ 1.1 registro   7.5/ 5.8
+Resumen S3 (11 caidas): error medio a 30 deg / RMS medio de 10 a 40 deg
+  K02          8.3 (6.7 a 9.9) /  6.5
+  K5           2.6 (2.1 a 3.1) /  2.0
+  CF          11.5 (9.4 a 13.8) /  9.0
+  OBS         -3.3 (-13.7 a 3.5) /  4.5
+  OBS-F       -2.1 (-14.1 a 8.8) /  5.6
+  OBS-a        0.3 (-1.0 a 2.2) /  1.1
+  registro     8.3 (6.7 a 9.9) /  6.5

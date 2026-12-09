@@ -1,0 +1,9 @@
+registro                                     lado  PWM_arr V_arr  PWM_par V_par   K[rad/s/V] V0[V]  w_max
+T3_rampa_conetapa_decay0_adel_01.csv         L      139  4.15      81  2.42      493.3   3.80    1070
+T3_rampa_conetapa_decay0_adel_01.csv         R      141  4.21      86  2.57      533.8   3.96    1068
+T3_rampa_conetapa_decay0_atras_01.csv        L      129  3.85      84  2.51      458.4   3.68    1079
+T3_rampa_conetapa_decay0_atras_01.csv        R      149  4.45      81  2.42      592.8   4.09    1089
+T3_rampa_conetapa_decay1_adel_01.csv         L       19  0.57      12  0.36      270.9   0.27    1542
+T3_rampa_conetapa_decay1_adel_01.csv         R       19  0.57      11  0.33      273.3   0.27    1557
+T3_rampa_conetapa_decay1_atras_01.csv        L       18  0.54      11  0.33      271.5   0.26    1547
+T3_rampa_conetapa_decay1_atras_01.csv        R       15  0.45      11  0.33      275.3   0.25    1569

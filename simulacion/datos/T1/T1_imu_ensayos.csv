@@ -1,0 +1,7 @@
+archivo,condicion,nota,excluir
+T1_imu_mesa_01.csv,mesa,"30/11: 32 muestras en 60 s (una cada 2,007 s): Serial.print bloqueado con el USB conectado sin monitor abierto; se repite en _01b",1
+T1_imu_mesa_01b.csv,mesa,"30/11, robot acostado quieto, 60 s, a bateria; BG 1,2504 dps",0
+T1_imu_mesa_02.csv,mesa,"30/11; BG 1,2504 dps",0
+T1_imu_mesa_03.csv,mesa,"30/11; BG 1,2504 dps",0
+T1_imu_colgado_01.csv,colgado,"30/11, con etapa, colgado del eje en reposo (sin oscilar), 30 s; BG -1,8761 dps (recalibrado al reiniciar, con el robot en la mano)",0
+T1_imu_colgado_02.csv,colgado,"30/11, con etapa; BG -1,8761 dps",0

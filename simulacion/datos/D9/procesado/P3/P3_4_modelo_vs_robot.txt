@@ -1,0 +1,18 @@
+P3.4 modelo contra robot (04-Dec-2026 18:44:44). robot / sim; regimen = ultimos 8 s; 2 cifras significativas.
+
+| Registro | Control | Se cae | theta semiamp. [°] | x semiamp. [mm] | desvío PWM | PWM máx | ciclo lento [s] | banda rápida [Hz] |
+|---|---|---|---|---|---|---|---|---|
+| cascada\_irx300\_01 | Cascada, fv 0, obs. | no / no | 3,5 / 1,2 | 9,7 / 2,2 | 17 / 16 | 98 / 120 | 0,31 / 2,3 | 7,3 / 8,3 |
+| cascada\_carga43\_01 | Cascada, fv 0, obs. | no / no | 1,9 / 1,3 | 2,9 / 2,0 | 16 / 16 | 160 / 110 | 0,37 / 0,81 | 5,5 / 8,3 |
+| perfil4\_02 | Cascada, fv 0, obs. | no / no | 1,7 / 1,3 | 1,7 / 2,0 | 13 / 16 | 71 / 77 | 0,49 / 0,53 | 11 / 8,4 |
+| perfil4\_01 | Cascada, fv 0, obs. | no / no | 1,3 / 1,2 | 1,5 / 1,9 | 12 / 16 | 110 / 120 | 0,60 / 3,8 | 4,4 / 8,4 |
+| perfil1\_01 | LQR B, fv 35, obs. | no / no | 2,1 / 1,7 | 15 / 16 | 27 / 16 | 100 / 92 | 4,3 / 2,9 | 17 / 11 |
+| perfil1\_fv25\_01 | LQR B, fv 25, obs. | no / no | 2,0 / 1,8 | 19 / 15 | 17 / 16 | 82 / 83 | 5,3 / 2,9 | 14 / 8,6 |
+| perfil1\_fv25\_02 | LQR B, fv 25, obs. | no / no | 2,3 / 1,8 | 21 / 14 | 20 / 15 | 92 / 56 | 3,8 / 2,8 | 16 / 8,9 |
+| perfil1\_fv35\_02 | LQR B, fv 35, obs. | no / no | 2,3 / 1,7 | 16 / 13 | 29 / 16 | 95 / 60 | 4,6 / 2,8 | 18 / 9,6 |
+| perfil2\_01 | PD, fv 0, obs. | no / no | 4,0 / 3,3 | 70 / 60 | 28 / 25 | 85 / 66 | 4,3 / 4,3 | 8,6 / 8,0 |
+| perfil3\_01 | PD, fv 0, Kalman | sí / sí | máx 45 / 250 | | | 260 / 260 | | |
+| perfil3\_02 | PD, fv 0, Kalman | sí / sí | máx 51 / 190 | | | 260 / 260 | | |
+| irx300\_03 | LQR B, fv 35, obs. | no / no | 1,7 / 1,8 | 4,0 / 16 | 30 / 17 | 110 / 73 | 6,4 / 2,8 | 19 / 9,6 |
+| carga43\_B\_fv35\_01 | LQR B, fv 35, obs. | no / no | 1,9 / 1,9 | 20 / 18 | 17 / 17 | 120 / 110 | 3,4 / 2,7 | 4,6 / 12 |
+| lqr\_obs\_01 | LQR D9, fv 0, obs. | no / no | 2,4 / 1,5 | 10 / 13 | 54 / 19 | 140 / 150 | 3,4 / 2,7 | 23 / 13 |

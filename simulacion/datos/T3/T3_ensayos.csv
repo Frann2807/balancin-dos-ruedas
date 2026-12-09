@@ -1,0 +1,33 @@
+archivo,ensayo,config,nota,excluir
+T3_signos_conetapa_L_01.csv,signos,conetapa,"30/11, PWM 160 motor L 400 ms, decay 0, ts 5; PWM+ = rueda adelante = encoder creciente (observado por Francisco)",0
+T3_signos_conetapa_R_01.csv,signos,conetapa,"idem motor R",0
+T3_signos_conetapa_L_02.csv,signos,conetapa,"1,5 s; ruedas tocadas a mano para ver el sentido: solo signo, no velocidad",1
+T3_signos_conetapa_R_02.csv,signos,conetapa,"idem",1
+T3_signos_conetapa_L_03.csv,signos,conetapa,"3 s; ruedas tocadas a mano: solo signo",1
+T3_signos_conetapa_R_03.csv,signos,conetapa,"idem",1
+T3_rampa_conetapa_decay0_adel_01.csv,M2,conetapa,"decaimiento rapido; V_bat 7,61 V",0
+T3_rampa_conetapa_decay0_atras_01.csv,M2,conetapa,"decaimiento rapido",0
+T3_rampa_conetapa_decay1_adel_01.csv,M2,conetapa,"decaimiento lento",0
+T3_rampa_conetapa_decay1_atras_01.csv,M2,conetapa,"decaimiento lento",0
+T3_escalon_conetapa_decay1_pwm*_0*.csv,M1,conetapa,"5 niveles x 2 repeticiones, ts 1, decay 1 (primer juego del 30/11)",0
+T3_escalon_conetapa_decay0_libre_pwm200_0*.csv,rueda libre,conetapa,"encendido decay 0 (rapido) y apagado en rueda libre: desaceleracion por friccion",0
+T3_esc_conetapa_d1_*_01.csv,M1,conetapa,"20 niveles +-20..+-255, ts 1, decay 1",0
+T3_rampa_conetapa_decay1_*_02.csv / _03.csv,M2,conetapa,"repeticiones",0
+T3_seq_conetapa_d1_0*.csv,M3,conetapa,"secuencia de validacion, ts 2, decay 1",0
+T3_juego_conetapa_01.csv,M4,conetapa,"ruedas sujetas en el aire con la mano: la mano gira, el giro no es relativo a las ruedas; procedimiento mal planteado",1
+T3_juego_conetapa_02.csv,M4,conetapa,"sin balanceo (no se veia cuando empezaba la grabacion); al final se volco",1
+T3_juego_conetapa_03.csv,M4,conetapa,"idem, vuelco a proposito al final",1
+T3_juego_conetapa_04.csv,M4,conetapa,"ruedas bloqueadas sobre la mesa, 10 inversiones +-25 deg; arranca levantando el robot (t < 2,5 s no se usa)",0
+T3_colgado_motor_conetapa_01.csv,M6,conetapa,"colgado del canto, ruedas libres, seq 600 ms PWM +-40/60/80, ts 4, decay 1; calibrar con el cuerpo algo en movimiento: deriva del giro integrado ~5 deg/s",0
+T3_caida_conetapa_freno_0*.csv,M7,conetapa,"caidas libres, decay 1 (motor en corto), ts 2; ruedas no giran respecto del cuerpo",0
+T3_caida_conetapa_libre_0*.csv,M7,conetapa,"decay 0 (rueda libre); ruedas tampoco giran; la 03 se ataja a ~40 deg",0
+T3_esc_sinetapa_d1_*_01.csv,M1,sinetapa,"20 niveles, ts 1, decay 1",0
+T3_rampa_sinetapa_decay1_*_0*.csv,M2,sinetapa,"3 por sentido",0
+T3_seq_sinetapa_d1_0*.csv,M3,sinetapa,"secuencia de validacion",0
+T3_juego_sinetapa_01.csv,M4,sinetapa,"balanceo recien a los 9 s, giro grande y la rueda derecha se solto del bloqueo; 4 inversiones: solo indicio",1
+T3_juego_sinetapa_02.csv,M4,sinetapa,"16 inversiones, ruedas bloqueadas sobre la mesa",0
+T3_caida_sinetapa_freno_0*.csv,M7,sinetapa,"ruedas no giran respecto del cuerpo; dispersion grande de lambda (suelta)",0
+T3_caida_sinetapa_libre_0*.csv,M7,sinetapa,"idem",0
+T3_esc_desnudoL_d1_*_01.csv,M9,desnudoL,"motor IZQUIERDO sin caja 1:20; el derecho (con caja, sin etapa) rozo el piso al principio: columnas pR/uR no se usan",0
+T3_rampa_desnudoL_decay1_*_0*.csv,M9,desnudoL,"idem; usar solo motor L",0
+T3_seq_desnudoL_d1_0*.csv,M9,desnudoL,"idem; usar solo motor L",0

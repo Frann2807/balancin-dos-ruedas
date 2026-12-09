@@ -1,0 +1,15 @@
+raiz = fullfile(fileparts(mfilename('fullpath')), '..', '..', '..');
+cd(raiz); addpath('scripts','scripts/control','scripts/validacion','scripts/sensores', fileparts(mfilename('fullpath')));
+config_N = 20; variables_silencio = true; run('variables.m');
+S = load('datos/F3/diseno_F3.mat'); D = S.DD.N20;
+K = [-13.5293 -11.6908 -18.0968 -1.26778]*1.669631;
+dv = drv; dv.V_bat = 7.97; deg = pi/180; M = {};
+b = struct('drv', dv);
+c = b; m2 = mot; m2.J = mot.J/4; c.mot = m2; M{end+1} = corrida_f4(D, K, c, 'J rotor /4');
+c = b; m2 = mot; m2.tau_c = 0.3*mot.tau_c; m2.tau_s = 0.3*mot.tau_s; c.mot = m2; M{end+1} = corrida_f4(D, K, c, 'friccion motor x0,3');
+c = b; m2 = mot; m2.tau_c = 2*mot.tau_c; m2.tau_s = 2*mot.tau_s; c.mot = m2; M{end+1} = corrida_f4(D, K, c, 'friccion motor x2');
+c = b; c.k_c = 0.5; c.c_c = 2*sqrt(0.5*J_m*N^2); M{end+1} = corrida_f4(D, K, c, 'contacto blando k_c 0,5');
+c = b; c.k_c = 0.1; c.c_c = 0.2*sqrt(0.1*J_m*N^2); M{end+1} = corrida_f4(D, K, c, 'contacto blando 0,1 poco amort');
+c = b; im = imu; im.sig_a = D9.sig_a; im.ruido = 0; c.imu = im; M{end+1} = corrida_f4(D, K, c, 'sin ruido IMU');
+c = b; c.juego_L = 5.6*deg; c.juego_R = 5.6*deg; m2 = mot; m2.J = mot.J/4; c.mot = m2; M{end+1} = corrida_f4(D, K, c, 'juego x2 + J/4');
+save(fullfile(raiz, 'datos', 'F4', 'procesado', 'F4_vibracion_lote2.mat'), 'M');

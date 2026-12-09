@@ -1,0 +1,40 @@
+
+===== D5: carga (01-Dec-2026 00:32:31) =====
+
+N = 20: M = 84.0 g, r_w = 16.51 mm -> carga.J_carrito = 1.14e-05 kg m2 por motor (rueda.J = 1.18e-06)
+  al motor: rotor+cajas 3.2e-08, rueda 2.94e-09, carrito 2.86e-08 kg m2 (+82 % sobre el aire)
+  PWM 100: T_m aire 38.9 ms, carrito 71.0 ms; cociente 1.824 (inercias 1.820)
+          par 2.0e-03 N m en la rueda: w_ss 748.2 -> 636.1 rad/s del motor (dw -112.1; lineal -112.1)
+          velocidad lineal del carrito en regimen: 0.62 m/s
+  PWM 200: T_m aire 38.9 ms, carrito 71.0 ms; cociente 1.824 (inercias 1.820)
+          par 2.0e-03 N m en la rueda: w_ss 1563.6 -> 1451.5 rad/s del motor (dw -112.1; lineal -112.1)
+          velocidad lineal del carrito en regimen: 1.29 m/s
+
+N = 40: M = 118.2 g, r_w = 17.20 mm -> carga.J_carrito = 1.75e-05 kg m2 por motor (rueda.J = 9.28e-07)
+  al motor: rotor+cajas 3.2e-08, rueda 5.8e-10, carrito 1.09e-08 kg m2 (+34 % sobre el aire)
+  PWM 100: T_m aire 36.3 ms, carrito 48.5 ms; cociente 1.338 (inercias 1.336)
+          par 4.0e-03 N m en la rueda: w_ss 748.2 -> 636.1 rad/s del motor (dw -112.1; lineal -112.1)
+          velocidad lineal del carrito en regimen: 0.32 m/s
+  PWM 200: T_m aire 36.3 ms, carrito 48.5 ms; cociente 1.338 (inercias 1.336)
+          par 4.0e-03 N m en la rueda: w_ss 1563.6 -> 1451.5 rad/s del motor (dw -112.1; lineal -112.1)
+          velocidad lineal del carrito en regimen: 0.67 m/s
+
+===== D5: carga (01-Dec-2026 00:38:34) =====
+
+N = 20: M = 84.0 g, r_w = 16.51 mm -> carga.J_carrito = 1.14e-05 kg m2 por motor (rueda.J = 1.18e-06)
+  al motor: rotor+cajas 3.2e-08, rueda 2.94e-09, carrito 2.86e-08 kg m2 (+82 % sobre el aire)
+  PWM 100: T_m aire 38.9 ms, carrito 71.0 ms; cociente 1.824 (inercias 1.820)
+          par 2.0e-03 N m en la rueda: w_ss 748.2 -> 636.1 rad/s del motor (dw -112.1; lineal -112.1)
+          velocidad lineal del carrito en regimen: 0.62 m/s
+  PWM 200: T_m aire 38.9 ms, carrito 71.0 ms; cociente 1.824 (inercias 1.820)
+          par 2.0e-03 N m en la rueda: w_ss 1563.6 -> 1451.5 rad/s del motor (dw -112.1; lineal -112.1)
+          velocidad lineal del carrito en regimen: 1.29 m/s
+
+N = 40: M = 118.2 g, r_w = 17.20 mm -> carga.J_carrito = 1.75e-05 kg m2 por motor (rueda.J = 9.28e-07)
+  al motor: rotor+cajas 3.2e-08, rueda 5.8e-10, carrito 1.09e-08 kg m2 (+34 % sobre el aire)
+  PWM 100: T_m aire 36.3 ms, carrito 48.5 ms; cociente 1.338 (inercias 1.336)
+          par 4.0e-03 N m en la rueda: w_ss 748.2 -> 636.1 rad/s del motor (dw -112.1; lineal -112.1)
+          velocidad lineal del carrito en regimen: 0.32 m/s
+  PWM 200: T_m aire 36.3 ms, carrito 48.5 ms; cociente 1.338 (inercias 1.336)
+          par 4.0e-03 N m en la rueda: w_ss 1563.6 -> 1451.5 rad/s del motor (dw -112.1; lineal -112.1)
+          velocidad lineal del carrito en regimen: 0.67 m/s

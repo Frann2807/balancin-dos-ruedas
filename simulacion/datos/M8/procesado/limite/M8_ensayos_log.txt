@@ -1,0 +1,65 @@
+
+===== Limite del PI: robot contra el banco D6 (M8_ensayos.csv, 01-Dec-2026 16:53:59) =====
+M8_N20_aire_01.csv: excluido (la rueda rozo el suelo (informado por Francisco, 1/12); se repite en _03)
+
+--- M8_N20_aire_02: N = 20, aire, V_bat 8.26 V, Ts 5 ms (medido 5.00), Kp 0.282, Ki 7.21 (Ti 39.1 ms, tau_d eq. 10.0 ms), piaw 1 ---
+control firmware: max |w_fw - diff(p)| = 0.00997 (L), 0.00997 (R) rad/s
+analitico: 1 cuenta de diferencia = 2.24 rad/s de rueda = 19.5 de PWM
+ondulacion en regimen               L          R      banco
+  desvio del PWM                 11.3       11.1        8.7
+  pico |PWM - media|               37         36         20
+  PWM saturado [%]                0.0        0.0        0.0
+  desvio de w_hat [rad/s]        1.38       1.36       1.07
+RMSE de w(t) contra el banco (% del rango 75 rad/s): L 0.55 %, R 0.59 %
+escalon         lin | tr ms L / R / sim     | Mp %  L / R / sim    
+  0.0 ->  15.0    1 |    20 /    20 /    20 |   4.7 /   1.0 /   4.7
+ 15.0 ->  30.0    1 |    15 /    15 /    15 |   2.0 /   5.7 /   5.7
+ 30.0 ->  45.0    1 |    15 /    15 /    15 |   3.0 /   6.6 /   2.9
+ 45.0 ->  30.0    1 |    15 /    15 /    15 |   5.5 /   1.8 /   1.8
+ 30.0 ->  15.0    1 |    15 /    15 /    15 |   2.8 /   2.8 /   2.8
+ 15.0 ->   0.0    1 |    15 /    15 /    20 |   0.0 /   0.0 /   0.0
+  0.0 -> -15.0    1 |    20 /    20 /    20 |   4.7 /   4.7 /   4.7
+-15.0 -> -30.0    1 |    15 /    15 /    15 |   2.0 /   2.0 /   5.7
+-30.0 ->  30.0    0 |    40 /    40 /    35 |   1.4 /   0.5 /   0.5
+ 30.0 ->   0.0    1 |    15 /    15 /    20 |   0.0 /   0.0 /   1.9
+promedio de los escalones lineales: tr 16 / 16 / 17 ms; Mp 2.7 / 2.7 / 3.4 %
+
+--- M8_N20_aire_sinaw_01: N = 20, aire, V_bat 8.26 V, Ts 5 ms (medido 5.00), Kp 0.282, Ki 7.21 (Ti 39.1 ms, tau_d eq. 10.0 ms), piaw 0 ---
+control firmware: max |w_fw - diff(p)| = 0.00997 (L), 0.00997 (R) rad/s
+analitico: 1 cuenta de diferencia = 2.24 rad/s de rueda = 19.5 de PWM
+ondulacion en regimen               L          R      banco
+  desvio del PWM                 11.3       11.4        NaN
+  pico |PWM - media|               37         36        NaN
+  PWM saturado [%]                0.0        0.0        NaN
+  desvio de w_hat [rad/s]        1.38       1.40        NaN
+
+--- M8_N20_aire_03: N = 20, aire, V_bat 8.26 V, Ts 5 ms (medido 5.00), Kp 0.282, Ki 7.21 (Ti 39.1 ms, tau_d eq. 10.0 ms), piaw 1 ---
+control firmware: max |w_fw - diff(p)| = 0.00997 (L), 0.00997 (R) rad/s
+analitico: 1 cuenta de diferencia = 2.24 rad/s de rueda = 19.5 de PWM
+ondulacion en regimen               L          R      banco
+  desvio del PWM                 11.1       11.7        8.7
+  pico |PWM - media|               36         37         20
+  PWM saturado [%]                0.0        0.0        0.0
+  desvio de w_hat [rad/s]        1.36       1.43       1.07
+RMSE de w(t) contra el banco (% del rango 75 rad/s): L 0.54 %, R 0.57 %
+escalon         lin | tr ms L / R / sim     | Mp %  L / R / sim    
+  0.0 ->  15.0    1 |    20 /    20 /    20 |   4.7 /   4.7 /   4.7
+ 15.0 ->  30.0    1 |    15 /    15 /    15 |   5.7 /   5.7 /   5.7
+ 30.0 ->  45.0    1 |    15 /    15 /    15 |   2.9 /   2.9 /   2.9
+ 45.0 ->  30.0    1 |    15 /    15 /    15 |   5.5 /   1.8 /   5.5
+ 30.0 ->  15.0    1 |    15 /    15 /    15 |   2.8 /   2.8 /   6.5
+ 15.0 ->   0.0    1 |    15 /    15 /    20 |   0.0 /   0.0 /   0.0
+  0.0 -> -15.0    1 |    25 /    25 /    20 |   4.7 /   4.7 /   4.7
+-15.0 -> -30.0    1 |    15 /    15 /    15 |   5.7 /   2.0 /   5.7
+-30.0 ->  30.0    0 |    40 /    45 /    35 |   0.5 /   0.5 /   0.5
+ 30.0 ->   0.0    1 |    15 /    15 /    15 |   0.0 /   1.9 /   1.9
+promedio de los escalones lineales: tr 17 / 17 / 17 ms; Mp 3.6 / 3.0 / 4.2 %
+
+=== Resumen (M8_ensayos.csv) ===
+           archivo            Ts_ms    tau_d_ms     dpwm     pwm_std_L    pwm_std_R    pwm_std_sim    what_std_L    what_std_R    what_std_sim     tr_L      tr_R     tr_sim     Mp_L      Mp_R     Mp_sim    rmse_L     rmse_R 
+    ______________________    _____    ________    ______    _________    _________    ___________    __________    __________    ____________    ______    ______    ______    ______    ______    ______    _______    _______
+
+    "M8_N20_aire_02"            5       10.016     19.536     11.277       11.096        8.7354         1.3796        1.3563         1.0697       16.111    16.111    17.222    2.7477    2.7398    3.3543    0.54692    0.58834
+    "M8_N20_aire_sinaw_01"      5       10.016     19.536     11.274       11.444           NaN         1.3798        1.3986            NaN          NaN       NaN       NaN       NaN       NaN       NaN        NaN        NaN
+    "M8_N20_aire_03"            5       10.016     19.536       11.1       11.672        8.7249          1.358        1.4297         1.0704       16.666    16.666    16.667    3.5674    2.9511    4.1854    0.54193    0.56886
+

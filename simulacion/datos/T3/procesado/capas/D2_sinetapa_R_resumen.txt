@@ -1,0 +1,34 @@
+Capa D2, config sinetapa, motor R (banco N20)
+   PWM     w_real      w_sim  e_w[%]   Tm_real    Tm_sim e_Tm[%]
+  -255    -2033.5    -2008.2   -1.24      40.0      38.9   -2.74
+  -200    -1585.2    -1560.6   -1.55      39.9      38.9   -2.44
+  -160    -1259.9    -1235.1   -1.97      39.1      38.9   -0.48
+  -130    -1014.7     -990.9   -2.35      39.0      38.9   -0.13
+  -100     -763.7     -746.8   -2.21      38.2      38.9    1.99
+   -80     -597.4     -584.0   -2.25      37.7      38.9    3.29
+   -60     -432.6     -421.2   -2.62      38.9      38.9    0.17
+   -40     -266.7     -258.5   -3.09      38.8      38.9    0.38
+   -30     -181.5     -177.1   -2.45      35.2      38.9   10.68
+   -20      -97.7      -95.7   -2.03      37.4      39.3    5.17
+    20       89.5       95.7    6.99      37.2      39.3    5.79
+    30      175.7      177.1    0.81      43.5      38.9  -10.45
+    40      258.5      258.5   -0.01      37.4      38.9    4.17
+    60      424.7      421.3   -0.79      38.5      38.9    1.01
+    80      590.1      584.1   -1.02      40.1      38.9   -2.85
+   100      754.1      746.9   -0.96      38.8      38.9    0.40
+   130     1002.7      991.1   -1.15      38.6      38.9    0.73
+   160     1246.2     1235.3   -0.88      38.7      38.9    0.59
+   200     1569.4     1560.9   -0.54      39.8      38.9   -2.12
+   255     2023.2     2008.5   -0.72      39.8      38.9   -2.12
+Regimen (escalones): |e| max 6.99 % (todos), 3.09 % (|PWM|>=40), rms 2.29 %  [criterio < 3 %]
+T_m (|PWM|>=40): medido 38.9 ms, simulado 38.9 ms; error medio -0.01 %, max 4.17 %  [criterio < 5 %]
+Rampa T3_rampa_sinetapa_decay1_adel_01     arranque 0.558 / 0.587 V, parada 0.323 / 0.294 V (medido / sim)
+Rampa T3_rampa_sinetapa_decay1_adel_02     arranque 0.499 / 0.587 V, parada 0.323 / 0.294 V (medido / sim)
+Rampa T3_rampa_sinetapa_decay1_adel_03     arranque 0.528 / 0.587 V, parada 0.323 / 0.294 V (medido / sim)
+Rampa T3_rampa_sinetapa_decay1_atras_01    arranque 0.646 / 0.587 V, parada 0.323 / 0.294 V (medido / sim)
+Rampa T3_rampa_sinetapa_decay1_atras_02    arranque 0.616 / 0.587 V, parada 0.323 / 0.294 V (medido / sim)
+Rampa T3_rampa_sinetapa_decay1_atras_03    arranque 0.440 / 0.587 V, parada 0.294 / 0.294 V (medido / sim)
+Zona muerta: error medio arranque +0.039 V (max 0.147), parada -0.024 V (max 0.029)  [criterio +-0,05 V]
+Secuencia T3_seq_sinetapa_d1_01: RMSE 0.54 % del rango; regimen por tramo [%] [-2.6 -1.6 -0.6 -1 -3.5 -2.2 -1.4 -2.4 -2 -4.5 -1.7 -2.8 -0.8]
+Secuencia T3_seq_sinetapa_d1_02: RMSE 0.53 % del rango; regimen por tramo [%] [-2.1 -1.6 -0.9 -1.4 -2.9 -1.6 -1.4 -2.6 -3 -3.7 -1.7 -2.5 -0.9]
+Secuencia: RMSE max 0.54 %  [criterio < 5 %]; regimen |e| max 4.53 %, rms 2.26 %

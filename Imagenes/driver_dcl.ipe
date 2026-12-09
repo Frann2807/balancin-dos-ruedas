@@ -1,0 +1,934 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="Ipe 7.2.29">
+<info created="D:20261127210000" modified="D:20261127210000"/>
+<ipestyle name="basic">
+<symbol name="arrow/arc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/farc(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/ptarc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/fptarc(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="mark/circle(sx)" transformations="translations">
+<path fill="sym-stroke">
+0.6 0 0 0.6 0 0 e
+0.4 0 0 0.4 0 0 e
+</path>
+</symbol>
+<symbol name="mark/disk(sx)" transformations="translations">
+<path fill="sym-stroke">
+0.6 0 0 0.6 0 0 e
+</path>
+</symbol>
+<symbol name="mark/fdisk(sfx)" transformations="translations">
+<group>
+<path fill="sym-fill">
+0.5 0 0 0.5 0 0 e
+</path>
+<path fill="sym-stroke" fillrule="eofill">
+0.6 0 0 0.6 0 0 e
+0.4 0 0 0.4 0 0 e
+</path>
+</group>
+</symbol>
+<symbol name="mark/box(sx)" transformations="translations">
+<path fill="sym-stroke" fillrule="eofill">
+-0.6 -0.6 m
+0.6 -0.6 l
+0.6 0.6 l
+-0.6 0.6 l
+h
+-0.4 -0.4 m
+0.4 -0.4 l
+0.4 0.4 l
+-0.4 0.4 l
+h
+</path>
+</symbol>
+<symbol name="mark/square(sx)" transformations="translations">
+<path fill="sym-stroke">
+-0.6 -0.6 m
+0.6 -0.6 l
+0.6 0.6 l
+-0.6 0.6 l
+h
+</path>
+</symbol>
+<symbol name="mark/fsquare(sfx)" transformations="translations">
+<group>
+<path fill="sym-fill">
+-0.5 -0.5 m
+0.5 -0.5 l
+0.5 0.5 l
+-0.5 0.5 l
+h
+</path>
+<path fill="sym-stroke" fillrule="eofill">
+-0.6 -0.6 m
+0.6 -0.6 l
+0.6 0.6 l
+-0.6 0.6 l
+h
+-0.4 -0.4 m
+0.4 -0.4 l
+0.4 0.4 l
+-0.4 0.4 l
+h
+</path>
+</group>
+</symbol>
+<symbol name="mark/cross(sx)" transformations="translations">
+<group>
+<path fill="sym-stroke">
+-0.43 -0.57 m
+0.57 0.43 l
+0.43 0.57 l
+-0.57 -0.43 l
+h
+</path>
+<path fill="sym-stroke">
+-0.43 0.57 m
+0.57 -0.43 l
+0.43 -0.57 l
+-0.57 0.43 l
+h
+</path>
+</group>
+</symbol>
+<symbol name="arrow/fnormal(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/pointed(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/fpointed(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/linear(spx)">
+<path stroke="sym-stroke" pen="sym-pen">
+-1 0.333 m
+0 0 l
+-1 -0.333 l
+</path>
+</symbol>
+<symbol name="arrow/fdouble(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+-1 0 m
+-2 0.333 l
+-2 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/double(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+-1 0 m
+-2 0.333 l
+-2 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-normal(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0.5 0 m
+-0.5 0.333 l
+-0.5 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-fnormal(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0.5 0 m
+-0.5 0.333 l
+-0.5 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-pointed(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0.5 0 m
+-0.5 0.333 l
+-0.3 0 l
+-0.5 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-fpointed(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0.5 0 m
+-0.5 0.333 l
+-0.3 0 l
+-0.5 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-double(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+1 0 m
+0 0.333 l
+0 -0.333 l
+h
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-fdouble(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+1 0 m
+0 0.333 l
+0 -0.333 l
+h
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<anglesize name="22.5 deg" value="22.5"/>
+<anglesize name="30 deg" value="30"/>
+<anglesize name="45 deg" value="45"/>
+<anglesize name="60 deg" value="60"/>
+<anglesize name="90 deg" value="90"/>
+<arrowsize name="large" value="10"/>
+<arrowsize name="small" value="5"/>
+<arrowsize name="tiny" value="3"/>
+<color name="blue" value="0 0 1"/>
+<color name="brown" value="0.647 0.165 0.165"/>
+<color name="darkblue" value="0 0 0.545"/>
+<color name="darkcyan" value="0 0.545 0.545"/>
+<color name="darkgray" value="0.663"/>
+<color name="darkgreen" value="0 0.392 0"/>
+<color name="darkmagenta" value="0.545 0 0.545"/>
+<color name="darkorange" value="1 0.549 0"/>
+<color name="darkred" value="0.545 0 0"/>
+<color name="gold" value="1 0.843 0"/>
+<color name="gray" value="0.745"/>
+<color name="green" value="0 1 0"/>
+<color name="lightblue" value="0.678 0.847 0.902"/>
+<color name="lightcyan" value="0.878 1 1"/>
+<color name="lightgray" value="0.827"/>
+<color name="lightgreen" value="0.565 0.933 0.565"/>
+<color name="lightyellow" value="1 1 0.878"/>
+<color name="navy" value="0 0 0.502"/>
+<color name="orange" value="1 0.647 0"/>
+<color name="pink" value="1 0.753 0.796"/>
+<color name="purple" value="0.627 0.125 0.941"/>
+<color name="red" value="1 0 0"/>
+<color name="seagreen" value="0.18 0.545 0.341"/>
+<color name="turquoise" value="0.251 0.878 0.816"/>
+<color name="violet" value="0.933 0.51 0.933"/>
+<color name="yellow" value="1 1 0"/>
+<dashstyle name="dash dot dotted" value="[4 2 1 2 1 2] 0"/>
+<dashstyle name="dash dotted" value="[4 2 1 2] 0"/>
+<dashstyle name="dashed" value="[4] 0"/>
+<dashstyle name="dotted" value="[1 3] 0"/>
+<gridsize name="10 pts (~3.5 mm)" value="10"/>
+<gridsize name="14 pts (~5 mm)" value="14"/>
+<gridsize name="16 pts (~6 mm)" value="16"/>
+<gridsize name="20 pts (~7 mm)" value="20"/>
+<gridsize name="28 pts (~10 mm)" value="28"/>
+<gridsize name="32 pts (~12 mm)" value="32"/>
+<gridsize name="4 pts" value="4"/>
+<gridsize name="56 pts (~20 mm)" value="56"/>
+<gridsize name="8 pts (~3 mm)" value="8"/>
+<opacity name="10%" value="0.1"/>
+<opacity name="30%" value="0.3"/>
+<opacity name="50%" value="0.5"/>
+<opacity name="75%" value="0.75"/>
+<pen name="fat" value="1.2"/>
+<pen name="heavier" value="0.8"/>
+<pen name="ultrafat" value="2"/>
+<symbolsize name="large" value="5"/>
+<symbolsize name="small" value="2"/>
+<symbolsize name="tiny" value="1.1"/>
+<textsize name="Huge" value="\Huge"/>
+<textsize name="LARGE" value="\LARGE"/>
+<textsize name="Large" value="\Large"/>
+<textsize name="footnote" value="\footnotesize"/>
+<textsize name="huge" value="\huge"/>
+<textsize name="large" value="\large"/>
+<textsize name="script" value="\scriptsize"/>
+<textsize name="small" value="\small"/>
+<textsize name="tiny" value="\tiny"/>
+<textstyle name="center" begin="\begin{center}" end="\end{center}"/>
+<textstyle name="item" begin="\begin{itemize}\item{}" end="\end{itemize}"/>
+<textstyle name="itemize" begin="\begin{itemize}" end="\end{itemize}"/>
+<tiling name="falling" angle="-60" step="4" width="1"/>
+<tiling name="rising" angle="30" step="4" width="1"/>
+</ipestyle>
+
+<ipestyle name="hoja">
+<layout paper="660 230" origin="0 16" frame="660 230"/>
+</ipestyle>
+<page>
+<layer name="alpha"/>
+<view layers="alpha" active="alpha"/>
+<path stroke="black" pen="heavier">
+54.00 124.00 m
+54.00 200.00 l
+280.00 200.00 l
+</path>
+<path stroke="black" pen="heavier">
+54.00 104.00 m
+54.00 20.00 l
+280.00 20.00 l
+</path>
+<path stroke="black" pen="heavier">
+100.00 110.00 m
+280.00 110.00 l
+</path>
+<path stroke="black" pen="heavier">
+100.00 200.00 m
+100.00 175.00 l
+</path>
+<path stroke="black" pen="heavier">
+100.00 135.00 m
+100.00 110.00 l
+</path>
+<path stroke="black" pen="normal">
+100.00 140.00 m
+120.00 140.00 l
+120.00 170.00 l
+100.00 170.00 l
+</path>
+<path stroke="black" pen="heavier">
+100.00 110.00 m
+100.00 85.00 l
+</path>
+<path stroke="black" pen="heavier">
+100.00 45.00 m
+100.00 20.00 l
+</path>
+<path stroke="black" pen="normal">
+100.00 50.00 m
+120.00 50.00 l
+120.00 80.00 l
+100.00 80.00 l
+</path>
+<path stroke="black" pen="heavier">
+280.00 200.00 m
+280.00 175.00 l
+</path>
+<path stroke="black" pen="heavier">
+280.00 135.00 m
+280.00 110.00 l
+</path>
+<path stroke="black" pen="normal">
+280.00 140.00 m
+300.00 140.00 l
+300.00 170.00 l
+280.00 170.00 l
+</path>
+<path stroke="black" pen="heavier">
+280.00 110.00 m
+280.00 85.00 l
+</path>
+<path stroke="black" pen="heavier">
+280.00 45.00 m
+280.00 20.00 l
+</path>
+<path stroke="black" pen="normal">
+280.00 50.00 m
+300.00 50.00 l
+300.00 80.00 l
+280.00 80.00 l
+</path>
+<path stroke="black" pen="fat">
+100.00 135.00 m
+100.00 175.00 l
+</path>
+<path stroke="black" pen="fat">
+100.00 45.00 m
+89.00 79.00 l
+</path>
+<path stroke="black" pen="fat">
+280.00 135.00 m
+269.00 169.00 l
+</path>
+<path stroke="black" pen="fat">
+280.00 45.00 m
+280.00 85.00 l
+</path>
+<path stroke="red" pen="fat">
+54.00 104.00 m
+54.00 20.00 l
+280.00 20.00 l
+280.00 110.00 l
+100.00 110.00 l
+100.00 200.00 l
+54.00 200.00 l
+54.00 124.00 l
+</path>
+<path stroke="black" pen="normal" fill="black">
+1.8 0 0 1.8 100.00 175.00 e
+</path>
+<path stroke="black" pen="normal" fill="black">
+1.8 0 0 1.8 100.00 135.00 e
+</path>
+<text transformations="translations" pos="84.00 155.00" stroke="black" type="label" halign="right" valign="center" size="normal">$Q_1$</text>
+<path stroke="black" pen="normal" fill="black">
+114.00 149.00 m
+126.00 149.00 l
+120.00 160.00 l
+h
+</path>
+<path stroke="black" pen="heavier">
+114.00 161.00 m
+126.00 161.00 l
+</path>
+<path stroke="black" pen="normal" fill="black">
+1.8 0 0 1.8 100.00 85.00 e
+</path>
+<path stroke="black" pen="normal" fill="black">
+1.8 0 0 1.8 100.00 45.00 e
+</path>
+<text transformations="translations" pos="84.00 65.00" stroke="black" type="label" halign="right" valign="center" size="normal">$Q_2$</text>
+<path stroke="black" pen="normal" fill="black">
+114.00 59.00 m
+126.00 59.00 l
+120.00 70.00 l
+h
+</path>
+<path stroke="black" pen="heavier">
+114.00 71.00 m
+126.00 71.00 l
+</path>
+<path stroke="black" pen="normal" fill="black">
+1.8 0 0 1.8 280.00 175.00 e
+</path>
+<path stroke="black" pen="normal" fill="black">
+1.8 0 0 1.8 280.00 135.00 e
+</path>
+<text transformations="translations" pos="310.00 155.00" stroke="black" type="label" halign="left" valign="center" size="normal">$Q_3$</text>
+<path stroke="black" pen="normal" fill="black">
+294.00 149.00 m
+306.00 149.00 l
+300.00 160.00 l
+h
+</path>
+<path stroke="black" pen="heavier">
+294.00 161.00 m
+306.00 161.00 l
+</path>
+<path stroke="black" pen="normal" fill="black">
+1.8 0 0 1.8 280.00 85.00 e
+</path>
+<path stroke="black" pen="normal" fill="black">
+1.8 0 0 1.8 280.00 45.00 e
+</path>
+<text transformations="translations" pos="310.00 65.00" stroke="black" type="label" halign="left" valign="center" size="normal">$Q_4$</text>
+<path stroke="black" pen="normal" fill="black">
+294.00 59.00 m
+306.00 59.00 l
+300.00 70.00 l
+h
+</path>
+<path stroke="black" pen="heavier">
+294.00 71.00 m
+306.00 71.00 l
+</path>
+<path stroke="black" pen="fat">
+44.00 124.00 m
+64.00 124.00 l
+</path>
+<path stroke="black" pen="ultrafat">
+49.00 104.00 m
+59.00 104.00 l
+</path>
+<text transformations="translations" pos="46.00 132.00" stroke="black" type="label" halign="center" valign="center" size="small">$+$</text>
+<text transformations="translations" pos="42.00 114.00" stroke="black" type="label" halign="right" valign="center" size="normal">$V_{bat}$</text>
+<path stroke="black" pen="fat" fill="white">
+122.00 104.00 m
+152.00 104.00 l
+152.00 116.00 l
+122.00 116.00 l
+h
+</path>
+<text transformations="translations" pos="137.00 125.00" stroke="black" type="label" halign="center" valign="center" size="normal">$R_m$</text>
+<path stroke="black" pen="fat" fill="black">
+162.00 104.00 m
+192.00 104.00 l
+192.00 116.00 l
+162.00 116.00 l
+h
+</path>
+<text transformations="translations" pos="177.00 125.00" stroke="black" type="label" halign="center" valign="center" size="normal">$L_a$</text>
+<path stroke="black" pen="fat" fill="white">
+13 0 0 13 226.00 110.00 e
+</path>
+<text transformations="translations" pos="226.00 110.00" stroke="black" type="label" halign="center" valign="center" size="normal">M</text>
+<text transformations="translations" pos="226.00 131.00" stroke="black" type="label" halign="center" valign="center" size="normal">$e_b$</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+250.00 118.00 m
+266.00 118.00 l
+</path>
+<text transformations="translations" pos="258.00 126.00" stroke="black" type="label" halign="center" valign="center" size="normal">$i$</text>
+<text transformations="translations" pos="167.00 -2.00" stroke="black" type="label" halign="center" valign="center" size="small">(a) encendido: $Q_1$ y $Q_4$</text>
+<path stroke="black" pen="heavier">
+374.00 124.00 m
+374.00 200.00 l
+600.00 200.00 l
+</path>
+<path stroke="black" pen="heavier">
+374.00 104.00 m
+374.00 20.00 l
+600.00 20.00 l
+</path>
+<path stroke="black" pen="heavier">
+420.00 110.00 m
+600.00 110.00 l
+</path>
+<path stroke="black" pen="heavier">
+420.00 200.00 m
+420.00 175.00 l
+</path>
+<path stroke="black" pen="heavier">
+420.00 135.00 m
+420.00 110.00 l
+</path>
+<path stroke="black" pen="normal">
+420.00 140.00 m
+440.00 140.00 l
+440.00 170.00 l
+420.00 170.00 l
+</path>
+<path stroke="black" pen="heavier">
+420.00 110.00 m
+420.00 85.00 l
+</path>
+<path stroke="black" pen="heavier">
+420.00 45.00 m
+420.00 20.00 l
+</path>
+<path stroke="black" pen="normal">
+420.00 50.00 m
+440.00 50.00 l
+440.00 80.00 l
+420.00 80.00 l
+</path>
+<path stroke="black" pen="heavier">
+600.00 200.00 m
+600.00 175.00 l
+</path>
+<path stroke="black" pen="heavier">
+600.00 135.00 m
+600.00 110.00 l
+</path>
+<path stroke="black" pen="normal">
+600.00 140.00 m
+620.00 140.00 l
+620.00 170.00 l
+600.00 170.00 l
+</path>
+<path stroke="black" pen="heavier">
+600.00 110.00 m
+600.00 85.00 l
+</path>
+<path stroke="black" pen="heavier">
+600.00 45.00 m
+600.00 20.00 l
+</path>
+<path stroke="black" pen="normal">
+600.00 50.00 m
+620.00 50.00 l
+620.00 80.00 l
+600.00 80.00 l
+</path>
+<path stroke="black" pen="fat">
+420.00 135.00 m
+409.00 169.00 l
+</path>
+<path stroke="black" pen="fat">
+420.00 45.00 m
+420.00 85.00 l
+</path>
+<path stroke="black" pen="fat">
+600.00 135.00 m
+589.00 169.00 l
+</path>
+<path stroke="black" pen="fat">
+600.00 45.00 m
+600.00 85.00 l
+</path>
+<path stroke="red" pen="fat">
+420.00 110.00 m
+600.00 110.00 l
+600.00 20.00 l
+420.00 20.00 l
+420.00 110.00 l
+</path>
+<path stroke="black" pen="normal" fill="black">
+1.8 0 0 1.8 420.00 175.00 e
+</path>
+<path stroke="black" pen="normal" fill="black">
+1.8 0 0 1.8 420.00 135.00 e
+</path>
+<text transformations="translations" pos="404.00 155.00" stroke="black" type="label" halign="right" valign="center" size="normal">$Q_1$</text>
+<path stroke="black" pen="normal" fill="black">
+434.00 149.00 m
+446.00 149.00 l
+440.00 160.00 l
+h
+</path>
+<path stroke="black" pen="heavier">
+434.00 161.00 m
+446.00 161.00 l
+</path>
+<path stroke="black" pen="normal" fill="black">
+1.8 0 0 1.8 420.00 85.00 e
+</path>
+<path stroke="black" pen="normal" fill="black">
+1.8 0 0 1.8 420.00 45.00 e
+</path>
+<text transformations="translations" pos="404.00 65.00" stroke="black" type="label" halign="right" valign="center" size="normal">$Q_2$</text>
+<path stroke="black" pen="normal" fill="black">
+434.00 59.00 m
+446.00 59.00 l
+440.00 70.00 l
+h
+</path>
+<path stroke="black" pen="heavier">
+434.00 71.00 m
+446.00 71.00 l
+</path>
+<path stroke="black" pen="normal" fill="black">
+1.8 0 0 1.8 600.00 175.00 e
+</path>
+<path stroke="black" pen="normal" fill="black">
+1.8 0 0 1.8 600.00 135.00 e
+</path>
+<text transformations="translations" pos="630.00 155.00" stroke="black" type="label" halign="left" valign="center" size="normal">$Q_3$</text>
+<path stroke="black" pen="normal" fill="black">
+614.00 149.00 m
+626.00 149.00 l
+620.00 160.00 l
+h
+</path>
+<path stroke="black" pen="heavier">
+614.00 161.00 m
+626.00 161.00 l
+</path>
+<path stroke="black" pen="normal" fill="black">
+1.8 0 0 1.8 600.00 85.00 e
+</path>
+<path stroke="black" pen="normal" fill="black">
+1.8 0 0 1.8 600.00 45.00 e
+</path>
+<text transformations="translations" pos="630.00 65.00" stroke="black" type="label" halign="left" valign="center" size="normal">$Q_4$</text>
+<path stroke="black" pen="normal" fill="black">
+614.00 59.00 m
+626.00 59.00 l
+620.00 70.00 l
+h
+</path>
+<path stroke="black" pen="heavier">
+614.00 71.00 m
+626.00 71.00 l
+</path>
+<path stroke="black" pen="fat">
+364.00 124.00 m
+384.00 124.00 l
+</path>
+<path stroke="black" pen="ultrafat">
+369.00 104.00 m
+379.00 104.00 l
+</path>
+<text transformations="translations" pos="366.00 132.00" stroke="black" type="label" halign="center" valign="center" size="small">$+$</text>
+<text transformations="translations" pos="362.00 114.00" stroke="black" type="label" halign="right" valign="center" size="normal">$V_{bat}$</text>
+<path stroke="black" pen="fat" fill="white">
+442.00 104.00 m
+472.00 104.00 l
+472.00 116.00 l
+442.00 116.00 l
+h
+</path>
+<text transformations="translations" pos="457.00 125.00" stroke="black" type="label" halign="center" valign="center" size="normal">$R_m$</text>
+<path stroke="black" pen="fat" fill="black">
+482.00 104.00 m
+512.00 104.00 l
+512.00 116.00 l
+482.00 116.00 l
+h
+</path>
+<text transformations="translations" pos="497.00 125.00" stroke="black" type="label" halign="center" valign="center" size="normal">$L_a$</text>
+<path stroke="black" pen="fat" fill="white">
+13 0 0 13 546.00 110.00 e
+</path>
+<text transformations="translations" pos="546.00 110.00" stroke="black" type="label" halign="center" valign="center" size="normal">M</text>
+<text transformations="translations" pos="546.00 131.00" stroke="black" type="label" halign="center" valign="center" size="normal">$e_b$</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+570.00 118.00 m
+586.00 118.00 l
+</path>
+<text transformations="translations" pos="578.00 126.00" stroke="black" type="label" halign="center" valign="center" size="normal">$i$</text>
+<text transformations="translations" pos="487.00 -2.00" stroke="black" type="label" halign="center" valign="center" size="small">(b) apagado, decaimiento lento: $Q_2$ y $Q_4$</text>
+</page>
+<page>
+<layer name="alpha"/>
+<view layers="alpha" active="alpha"/>
+<path stroke="black" pen="heavier">
+54.00 124.00 m
+54.00 200.00 l
+280.00 200.00 l
+</path>
+<path stroke="black" pen="heavier">
+54.00 104.00 m
+54.00 20.00 l
+280.00 20.00 l
+</path>
+<path stroke="black" pen="heavier">
+100.00 110.00 m
+280.00 110.00 l
+</path>
+<path stroke="black" pen="heavier">
+100.00 200.00 m
+100.00 175.00 l
+</path>
+<path stroke="black" pen="heavier">
+100.00 135.00 m
+100.00 110.00 l
+</path>
+<path stroke="black" pen="normal">
+100.00 140.00 m
+120.00 140.00 l
+120.00 170.00 l
+100.00 170.00 l
+</path>
+<path stroke="black" pen="heavier">
+100.00 110.00 m
+100.00 85.00 l
+</path>
+<path stroke="black" pen="heavier">
+100.00 45.00 m
+100.00 20.00 l
+</path>
+<path stroke="black" pen="normal">
+100.00 50.00 m
+120.00 50.00 l
+120.00 80.00 l
+100.00 80.00 l
+</path>
+<path stroke="black" pen="heavier">
+280.00 200.00 m
+280.00 175.00 l
+</path>
+<path stroke="black" pen="heavier">
+280.00 135.00 m
+280.00 110.00 l
+</path>
+<path stroke="black" pen="normal">
+280.00 140.00 m
+300.00 140.00 l
+300.00 170.00 l
+280.00 170.00 l
+</path>
+<path stroke="black" pen="heavier">
+280.00 110.00 m
+280.00 85.00 l
+</path>
+<path stroke="black" pen="heavier">
+280.00 45.00 m
+280.00 20.00 l
+</path>
+<path stroke="black" pen="normal">
+280.00 50.00 m
+300.00 50.00 l
+300.00 80.00 l
+280.00 80.00 l
+</path>
+<path stroke="black" pen="fat">
+100.00 135.00 m
+89.00 169.00 l
+</path>
+<path stroke="black" pen="fat">
+100.00 45.00 m
+89.00 79.00 l
+</path>
+<path stroke="black" pen="fat">
+280.00 135.00 m
+269.00 169.00 l
+</path>
+<path stroke="black" pen="fat">
+280.00 45.00 m
+269.00 79.00 l
+</path>
+<path stroke="red" pen="fat">
+100.00 110.00 m
+280.00 110.00 l
+280.00 140.00 l
+300.00 140.00 l
+300.00 170.00 l
+280.00 170.00 l
+280.00 200.00 l
+54.00 200.00 l
+54.00 124.00 l
+54.00 104.00 l
+54.00 20.00 l
+100.00 20.00 l
+100.00 50.00 l
+120.00 50.00 l
+120.00 80.00 l
+100.00 80.00 l
+100.00 110.00 l
+</path>
+<path stroke="black" pen="normal" fill="black">
+1.8 0 0 1.8 100.00 175.00 e
+</path>
+<path stroke="black" pen="normal" fill="black">
+1.8 0 0 1.8 100.00 135.00 e
+</path>
+<text transformations="translations" pos="84.00 155.00" stroke="black" type="label" halign="right" valign="center" size="normal">$Q_1$</text>
+<path stroke="black" pen="normal" fill="black">
+114.00 149.00 m
+126.00 149.00 l
+120.00 160.00 l
+h
+</path>
+<path stroke="black" pen="heavier">
+114.00 161.00 m
+126.00 161.00 l
+</path>
+<path stroke="black" pen="normal" fill="black">
+1.8 0 0 1.8 100.00 85.00 e
+</path>
+<path stroke="black" pen="normal" fill="black">
+1.8 0 0 1.8 100.00 45.00 e
+</path>
+<text transformations="translations" pos="84.00 65.00" stroke="black" type="label" halign="right" valign="center" size="normal">$Q_2$</text>
+<path stroke="black" pen="normal" fill="black">
+114.00 59.00 m
+126.00 59.00 l
+120.00 70.00 l
+h
+</path>
+<path stroke="black" pen="heavier">
+114.00 71.00 m
+126.00 71.00 l
+</path>
+<path stroke="black" pen="normal" fill="black">
+1.8 0 0 1.8 280.00 175.00 e
+</path>
+<path stroke="black" pen="normal" fill="black">
+1.8 0 0 1.8 280.00 135.00 e
+</path>
+<text transformations="translations" pos="310.00 155.00" stroke="black" type="label" halign="left" valign="center" size="normal">$Q_3$</text>
+<path stroke="black" pen="normal" fill="black">
+294.00 149.00 m
+306.00 149.00 l
+300.00 160.00 l
+h
+</path>
+<path stroke="black" pen="heavier">
+294.00 161.00 m
+306.00 161.00 l
+</path>
+<path stroke="black" pen="normal" fill="black">
+1.8 0 0 1.8 280.00 85.00 e
+</path>
+<path stroke="black" pen="normal" fill="black">
+1.8 0 0 1.8 280.00 45.00 e
+</path>
+<text transformations="translations" pos="310.00 65.00" stroke="black" type="label" halign="left" valign="center" size="normal">$Q_4$</text>
+<path stroke="black" pen="normal" fill="black">
+294.00 59.00 m
+306.00 59.00 l
+300.00 70.00 l
+h
+</path>
+<path stroke="black" pen="heavier">
+294.00 71.00 m
+306.00 71.00 l
+</path>
+<path stroke="black" pen="fat">
+44.00 124.00 m
+64.00 124.00 l
+</path>
+<path stroke="black" pen="ultrafat">
+49.00 104.00 m
+59.00 104.00 l
+</path>
+<text transformations="translations" pos="46.00 132.00" stroke="black" type="label" halign="center" valign="center" size="small">$+$</text>
+<text transformations="translations" pos="42.00 114.00" stroke="black" type="label" halign="right" valign="center" size="normal">$V_{bat}$</text>
+<path stroke="black" pen="fat" fill="white">
+122.00 104.00 m
+152.00 104.00 l
+152.00 116.00 l
+122.00 116.00 l
+h
+</path>
+<text transformations="translations" pos="137.00 125.00" stroke="black" type="label" halign="center" valign="center" size="normal">$R_m$</text>
+<path stroke="black" pen="fat" fill="black">
+162.00 104.00 m
+192.00 104.00 l
+192.00 116.00 l
+162.00 116.00 l
+h
+</path>
+<text transformations="translations" pos="177.00 125.00" stroke="black" type="label" halign="center" valign="center" size="normal">$L_a$</text>
+<path stroke="black" pen="fat" fill="white">
+13 0 0 13 226.00 110.00 e
+</path>
+<text transformations="translations" pos="226.00 110.00" stroke="black" type="label" halign="center" valign="center" size="normal">M</text>
+<text transformations="translations" pos="226.00 131.00" stroke="black" type="label" halign="center" valign="center" size="normal">$e_b$</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+250.00 118.00 m
+266.00 118.00 l
+</path>
+<text transformations="translations" pos="258.00 126.00" stroke="black" type="label" halign="center" valign="center" size="normal">$i$</text>
+<text transformations="translations" pos="167.00 -2.00" stroke="black" type="label" halign="center" valign="center" size="small">(c) apagado, decaimiento rápido: todo abierto</text>
+</page>
+</ipe>

@@ -1,0 +1,8 @@
+componente,repeticion,valor_g,resolucion_g,instrumento,nota,excluir
+total,1,84,1,balanza,"configuracion N = 20: ruedas directas sobre el eje de la caja 1:20, sin etapa 1:2; con bateria; una sola lectura informada",0
+sin_ruedas,1,73,1,balanza,una sola lectura,0
+rueda_1,1,6,1,balanza,rueda directa con goma; una sola lectura,0
+rueda_2,1,6,1,balanza,rueda directa con goma; una sola lectura,0
+ruedas_juntas,1,12,1,balanza,una sola lectura,0
+sin_ruedas,2,73,1,balanza,"30/11, sin etapa y sin ruedas, tal como se cuelga en el ensayo D",0
+sin_ruedas,3,73,1,balanza,"30/11",0

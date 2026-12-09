@@ -1,0 +1,10 @@
+magnitud,repeticion,valor,resolucion,unidad,instrumento,nota,excluir
+piezas_etapa,1,,1,g,balanza,"todas las piezas que se quitan, de los dos lados, pesadas juntas",0
+piezas_etapa,2,,1,g,balanza,,0
+piezas_etapa,3,,1,g,balanza,,0
+piezas_etapa,4,,1,g,balanza,,0
+piezas_etapa,5,,1,g,balanza,,0
+e_ejes,1,,0.02,mm,calibre,"centro del eje del motor a centro del eje de la rueda, medido a lo largo del cuerpo",0
+e_ejes,2,,0.02,mm,calibre,,0
+e_ejes,3,,0.02,mm,calibre,,0
+z_piezas,1,,1,mm,estimado,"altura del CM de las piezas sobre el eje de la rueda (positivo hacia la bateria)",0

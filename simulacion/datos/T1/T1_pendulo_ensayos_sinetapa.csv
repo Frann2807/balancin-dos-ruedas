@@ -1,0 +1,6 @@
+archivo,pivote,s_mm,resolucion_s_mm,columna,nota,excluir,apoyo,d_eje_mm,D_ag_mm,res_mm,ruedas
+T1_pendulo_eje_sinetapa_01.csv,eje,0,0.02,tasa_rad_s,"30/11, sin etapa (N = 20), SIN ruedas; ejes de los motores (3 mm, parte redonda abajo) sobre el canto plano de dos PCB a la misma altura",0,canto,3.00,0,0.02,0
+T1_pendulo_eje_sinetapa_02.csv,eje,0,0.02,tasa_rad_s,,0,canto,3.00,0,0.02,0
+T1_pendulo_eje_sinetapa_03.csv,eje,0,0.02,tasa_rad_s,"impacto contra una pared durante la oscilacion (informado por Francisco)",1,canto,3.00,0,0.02,0
+T1_pendulo_eje_sinetapa_04.csv,eje,0,0.02,tasa_rad_s,"rozo contra un borde unas 4 veces (informado por Francisco)",1,canto,3.00,0,0.02,0
+T1_pendulo_eje_sinetapa_05.csv,eje,0,0.02,tasa_rad_s,,0,canto,3.00,0,0.02,0

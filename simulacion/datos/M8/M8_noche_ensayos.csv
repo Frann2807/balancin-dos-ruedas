@@ -1,0 +1,11 @@
+archivo,config,vbat_V,piaw,ts_ms,kpw,kiw,carga,valido,nota
+M8L_N20_ts5_td10_01.csv,20,8.26,1,5,0.282,7.21,aire,1,"2/12 a la manana (protocolo de la noche del 1/12)"
+M8L_N20_ts5_td7_01.csv,20,8.26,1,5,0.403,10.3,aire,1,
+M8L_N20_ts5_td7_02.csv,20,8.26,1,5,0.403,10.3,aire,1,
+M8L_N20_ts5_td5_01.csv,20,8.26,1,5,0.564,14.4,aire,1,
+M8L_N20_ts5_td5_02.csv,20,8.26,1,5,0.564,14.4,aire,1,
+M8L_N20_ts2_td10_01.csv,20,8.26,1,2,0.282,7.21,aire,1,
+M8L_N20_ts2_td10_02.csv,20,8.26,1,2,0.282,7.21,aire,1,
+M8L_N20_ts2_td5_01.csv,20,8.26,1,2,0.564,14.4,aire,1,
+M8L_N20_ts2_td5_02.csv,20,8.26,1,2,0.564,14.4,aire,1,
+M8L_N20_ts1_td10_01.csv,20,8.26,1,1,0.282,7.21,aire,1,

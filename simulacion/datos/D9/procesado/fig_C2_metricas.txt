@@ -1,0 +1,12 @@
+fig_consulta_C2 03-Dec-2026 23:05:24 (registros del 3/12 y su simulacion; 2 cifras significativas)
+registro               fuente | resultado          | theta [g] | x [mm]  | PWM std
+perfil2_01             real  | balancea           | 4,0       | 70      | 28     
+perfil2_01             sim   | balancea           | 3,3       | 60      | 25     
+perfil3_01             real  | SE CAE (0,6 s)     | -         | -       | -      
+perfil3_01             sim   | SE CAE (0,5 s)     | -         | -       | -      
+perfil1_01             real  | balancea           | 2,1       | 15      | 27     
+perfil1_01             sim   | balancea           | 1,7       | 14      | 16     
+perfil1_kalman_01      real  | balancea           | 6,6       | 65      | 62     
+perfil1_kalman_01      sim   | balancea           | 1,8       | 19      | 19     
+
+Empujones (perfil1_empujon_01): picos de |theta| > 8 grados: [-8 9 -10 -13 12 -21] grados en t = [1.2 3.4 6 8.3 10.4 12.3] s; freno en t = 14.2 s

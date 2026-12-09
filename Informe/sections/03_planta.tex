@@ -1,0 +1,400 @@
+\section{Modelo de la planta}
+\label{sec:planta}
+
+\subsection{Cadena de capas, coordenadas e hipótesis}
+\label{sec:coordenadas}
+El accionamiento de cada rueda se modela como una cadena de capas:
+PWM $\to$ driver $\to$ motor $\to$ caja 1:20 $\to$ rueda, y el encoder mide
+el ángulo del motor. Cada capa se identificó con ensayos propios, con las
+ruedas en el aire, y se validó contra el robot con datos que no se usaron
+para ajustarla, antes de agregar la siguiente (anexo, ensayos del
+accionamiento). Los ensayos se citan por su código, con el protocolo en el
+anexo: T1, masas, geometría e inercias; D1 y D2, identificación del motor
+y de la caja; M4, juego de la transmisión; M7, caídas libres; M8, lazo de velocidad; y M9, motor sin la caja.
+
+Se modela el plano de cabeceo (\cref{fig:dcl}). Las coordenadas son la
+posición del eje de las ruedas, $x$, y el ángulo del cuerpo respecto de la
+vertical, $\theta$, positivo hacia $+x$. Con $\varphi$ el ángulo absoluto
+de la rueda y $r_w$ su radio, el ángulo de la rueda relativo al cuerpo, que
+es el que mueven el motor y la caja y el que mide el encoder, es
+\begin{equation}
+\label{eq:alpha}
+\alpha = \varphi - \theta = \frac{x}{r_w} - \theta .
+\end{equation}
+Hipótesis: (H1) el cabeceo depende de la suma de los torques de las dos
+ruedas y el giro alrededor de la vertical, de su diferencia; en el modelo
+lineal los dos movimientos se desacoplan, así que el cabeceo se estudia con
+la tensión media de los dos motores y el giro aparte (\cref{sec:yaw}); (H2) las ruedas no deslizan,
+$x=r_w\varphi$; (H3) el cuerpo, las ruedas, los rotores y los engranajes
+son sólidos rígidos; la holgura y la elasticidad de la transmisión se
+concentran en un único contacto equivalente, sin masa, ubicado en el juego
+(\cref{sec:juego}); (H4) el estator gira con el
+cuerpo, así que la velocidad absoluta del rotor es $\dot\theta+\dot\alpha_m$,
+con $\alpha_m$ el ángulo del motor relativo al cuerpo.
+
+En Simulink cada capa es un subsistema de una biblioteca propia, de
+bloques elementales, que usan igual el banco del motor y el balancín
+(anexo, modelos de Simulink).
+
+\subsection{Driver y motor}
+\label{sec:driver}
+\label{sec:motor}
+El driver DRV8833 es un puente H de cuatro MOSFET de canal N, cada uno con su diodo de cuerpo
+(anexo, driver). El firmware fija el ciclo de trabajo
+$u=\text{PWM}/255$ de una señal de \SI{25}{\kilo\hertz}. Durante la
+fracción $u$ del período el motor ve la batería; en el resto, en
+decaimiento lento, queda en cortocircuito. La tensión media en bornes es
+entonces
+\begin{equation}
+\label{eq:driver}
+v = u\,V_{bat}, \qquad |u|\le 1,
+\end{equation}
+con $V_{bat}$ la tensión de la batería.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\linewidth]{motor_dcl.pdf}
+\caption{Diagrama del motor para el modelo: circuito de armadura y rotor,
+con los sentidos positivos de $\omega_m$.}
+\label{fig:dcl_motor}
+\label{fig:dcl_accionamiento}
+\end{figure}
+
+El motor de corriente continua convierte corriente en torque, y su giro
+induce una tensión opuesta. Del circuito y del rotor de la
+\cref{fig:dcl_accionamiento}, con la corriente de armadura $i$, la
+resistencia del circuito $R_m$ (armadura, puente y batería), la inductancia
+$L_a$, la constante de fuerza contraelectromotriz $k_e$, la velocidad del
+rotor relativa al cuerpo $\omega_m=\dot\alpha_m$, la inercia del rotor
+$J_m$, la constante de torque $k_t$, la fricción de escobillas y bujes
+$\tau_f$ y el torque que devuelve la caja, $\tau_1/N_1$, con $\tau_1$ el
+torque en el engranaje mayor de su primer par y $N_1$ la reducción de ese
+par:
+\begin{align}
+v &= R_m\, i + L_a \frac{di}{dt} + k_e\, \omega_m, \label{eq:malla}\\
+J_m\,\dot\omega_m &= k_t\, i - \tau_f(\omega_m) - \frac{\tau_1}{N_1}. \label{eq:rotor}
+\end{align}
+La fricción es de Coulomb con fricción estática (Stribeck)
+\cite{armstrong1994,olsson1998}: arrancar
+cuesta más que mantener el giro,
+\begin{equation}
+\label{eq:friccion}
+\tau_f(\omega) = \left[\tau_c + (\tau_s-\tau_c)\,e^{-(\omega/\omega_{st})^2}\right]\tanh(\omega/\omega_s),
+\end{equation}
+con $\omega$ la velocidad del rotor, $\tau_c$ la fricción de Coulomb y
+$\tau_s$ la estática. Los otros dos
+son parámetros de forma, sin medición directa: $\omega_{st}$ fija hasta qué
+velocidad pesa la fricción estática y $\omega_s$ es un suavizado numérico
+que reemplaza a la función signo, discontinua en cero, para que el
+integrador no tenga que resolver el salto; se elige pequeño frente a las
+velocidades de trabajo.
+
+La constante eléctrica, $L_a/R_m=\SI{0,215}{\milli\second}$, es unas 160
+veces menor que la mecánica del motor solo, $T_m\approx\SI{34,5}{\milli\second}$: la
+corriente llega a su régimen mucho antes de que cambie la velocidad. Para
+el análisis y el diseño se usa el modelo reducido, que desprecia
+$L_a\,di/dt$ en \eqref{eq:malla} y reemplaza $i$ en \eqref{eq:rotor},
+\begin{equation}
+\label{eq:motor_reducido}
+i \simeq \frac{v-k_e\,\omega_m}{R_m}
+\quad\Rightarrow\quad
+J_m\,\dot\omega_m = \frac{k_t}{R_m}\left(v-k_e\,\omega_m\right) - \tau_f(\omega_m) - \frac{\tau_1}{N_1}.
+\end{equation}
+Así el motor queda de primer orden y el modelo lineal, con cuatro
+estados (anexo, modelo reducido); la simulación conserva $L_a$. El motor se identificó sin la caja ajustando
+por mínimos cuadrados 20 escalones de PWM (M9): $J_m$, $\tau_c$ y un $k_e$
+efectivo; $\tau_s$ sale de la tensión de arranque de rampas lentas,
+\SI{0,54}{\volt} (anexo, motor; valores en la \cref{tab:parametros}).
+
+\subsection{Caja 1:20 y encoder}
+\label{sec:caja}
+\label{sec:etapa}
+\label{sec:capa_encoder}
+La caja 1:20 es un tren de varias etapas de engranajes rectos y la rueda va montada directamente sobre su
+eje de salida. Cada par de engranajes del tren se modela con la
+\cref{fig:dcl_etapa}: un piñón de
+radio $r_a$ y una rueda de radio $r_b$, con reducción $N_j=r_b/r_a$,
+velocidades $\omega_a$ y $\omega_b$, inercias $J_a$ y $J_b$ (las de cada
+engranaje alrededor de su propio eje), torque de
+entrada $\tau_a$, carga $\tau_{carga}$, fuerza entre dientes $F$ y
+fricción del par $\tau_{fj}$:
+\begin{equation}
+\label{eq:par}
+J_a\,\dot\omega_a = \tau_a - F r_a - \tau_{fj}, \qquad
+J_b\,\dot\omega_b = F r_b - \tau_{carga}, \qquad
+\omega_b=\frac{\omega_a}{N_j}.
+\end{equation}
+Despejando $F$ de la segunda y reemplazando en la primera, la salida pesa en la entrada como
+$(J_a+J_b/N_j^2)\,\dot\omega_a=\tau_a-\tau_{fj}-\tau_{carga}/N_j$.
+Aplicando lo mismo etapa por etapa, el tren entero se reduce a una sola
+relación $N=\prod N_j=20$ vista desde el eje del motor; con $J_{c1}$ la
+inercia de todos sus engranajes reflejada al motor, $J_r$ la de la rueda y $\tau_{f1}=\tau_{c1}\tanh(\omega_m/\omega_s)$
+su fricción de Coulomb,
+\begin{equation}
+\label{eq:rotor_caja}
+\left(J_m+J_{c1}+\frac{J_r}{N^2}\right)\dot\omega_m = k_t\, i - \tau_f - \tau_{f1} - \frac{\tau_{carga}}{N},
+\end{equation}
+y el torque que la transmisión entrega a la rueda es $\tau_m$. La caja no
+tiene fricción estática ni viscosa medibles por separado: identificados
+por diferencia entre el motor solo (M9) y el conjunto con caja, con el
+motor ya fijado, su fricción es
+el \SI{4}{\percent} de la del motor y su inercia, el \SI{3,6}{\percent} del
+rotor, verificada prediciendo el ensayo con la etapa sin haberlo usado
+(D2).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.42\linewidth]{engranaje_par_dcl.pdf}
+\caption{Par de engranajes $j$ de la caja 1:20, con los dos ejes
+separados.}
+\label{fig:dcl_etapa}
+\end{figure}
+
+El encoder de cuadratura da $n_e=28$ cuentas por vuelta del motor (7 pulsos
+magnéticos del disco por 4 flancos de la cuadratura). Cada
+$T_s=\SI{5}{\milli\second}$ el firmware lee la cuenta y estima la
+velocidad de la rueda por diferencia de cuentas,
+\begin{equation}
+\label{eq:encoder}
+n_k = \left\lfloor \frac{n_e\,\alpha_m(kT_s)}{2\pi} \right\rfloor ,
+\qquad
+\hat{\dot\alpha}_k=\frac{2\pi}{n_e N}\,\frac{n_k-n_{k-1}}{T_s},
+\end{equation}
+donde $\alpha_m(kT_s)$ es el ángulo del motor en el instante de muestreo
+$k$ y $n_k$ la cuenta, entera porque solo cambia al pasar un flanco. La
+estimación llega con medio período de atraso y está cuantizada en
+\SI{2,24}{\radian\per\second} de rueda, es decir, la mínima diferencia que puede leer el encoder con este período de muestreo.
+
+\label{sec:carga}
+El conjunto motor, caja y encoder se identificó en banco y se validó
+contra una secuencia de escalones de PWM que no se usó para ajustar: con
+la rueda en el aire, el modelo reproduce la velocidad del motor con un
+error cuadrático medio del \SIrange{0,4}{0,5}{\percent} del rango (anexo,
+resultados del accionamiento y encoder).
+
+\subsection{Rueda, cuerpo y juego}
+\label{sec:juego}
+En el balancín la transmisión empuja la rueda contra el piso y el cuerpo
+recibe la reacción (\cref{fig:dcl}).
+
+\begin{figure}[!htb]
+\centering
+\begin{subfigure}{0.42\linewidth}\centering
+\includegraphics[width=\linewidth]{ruedas_dcl.pdf}
+\caption{Rueda.}\label{fig:dcl_rueda}
+\end{subfigure}\hspace{0.03\linewidth}%
+\begin{subfigure}{0.5\linewidth}\centering
+\includegraphics[width=\linewidth]{chasis_dcl.pdf}
+\caption{Cuerpo, con la IMU a $h_{imu}$ del eje.}\label{fig:dcl_cuerpo}
+\end{subfigure}
+\caption{Diagramas de cuerpo libre en el plano de cabeceo.}
+\label{fig:dcl}
+\end{figure}
+
+ Para cada rueda, de masa $m_r$ e
+inercia $J_r$, con $R_x$ y $R_y$ las fuerzas del cuerpo en el eje, $F_t$ y
+$N_r$ la tracción y la normal del piso, $\tau_m$ el torque de la
+transmisión y $g$ la aceleración de la gravedad:
+\begin{equation}
+\label{eq:rueda}
+m_r\ddot x = F_t + R_x, \qquad
+J_r\ddot\varphi = \tau_m - F_t\, r_w, \qquad
+N_r = m_r g + R_y.
+\end{equation}
+El cuerpo, de masa $M_p$ e inercia $J_p$ respecto de su centro de masa $G$,
+a $l_p$ del eje, recibe las reacciones de las dos ruedas, su peso, el
+torque de reacción de las transmisiones $\tau$ y un empujón horizontal
+$F_d$ en $G$:
+\begin{align}
+M_p\,\frac{d^2}{dt^2}\left(x+l_p\sin\theta\right) &= F_d - 2R_x, \qquad
+M_p\,\frac{d^2}{dt^2}\left(l_p\cos\theta\right) = 2R_y - M_p g, \label{eq:cuerpo_x}\\
+J_p\ddot\theta &= 2l_p\left(R_x\cos\theta + R_y\sin\theta\right) - \tau. \label{eq:cuerpo_giro}
+\end{align}
+Como los rotores giran respecto del cuerpo, $\tau$ incluye el torque que
+los acelera, con su velocidad absoluta $\omega_{rot}=\dot\theta+\dot\alpha_m$,
+donde $\dot\alpha_m = N(\dot x/r_w-\dot\theta)$ (de \eqref{eq:alpha}), de
+modo que
+\begin{equation}
+\dot\omega_{rot} = \ddot\theta + N\left(\ddot x/r_w-\ddot\theta\right)
+= N\,\ddot x/r_w - (N-1)\,\ddot\theta,
+\end{equation}
+y
+\begin{equation}
+\label{eq:tau_cuerpo}
+\tau = \sum_{\text{izq, der}}\left(\tau_m + (J_m+J_{c1})\,\dot\omega_{rot}\right).
+\end{equation}
+
+El juego es la holgura entre los dientes: al invertir el torque, la rueda
+gira un ángulo $\delta$, medido en \SI{2,8}{\degree} (M4), sin transmitir
+torque. Es el juego de toda la cadena, medido en ángulo de rueda, y se
+modela concentrado entre la salida de la transmisión y la rueda
+(\cref{fig:dcl_juego}). 
+Del rotor a la salida la caja se supone rígida, con
+ángulo $\beta=\alpha_m/N$ relativo al cuerpo; la elasticidad del camino
+del rotor a la rueda (contacto de los dientes, ejes y soportes) se
+concentra en un único contacto equivalente. Con $\Delta=\alpha-\beta$ la
+posición dentro del hueco, $e$ cuánto cede ese camino, en ángulo de rueda,
+cuando el diente está contra la pared del hueco, $k_c$ y $c_c$ la
+rigidez y el amortiguamiento equivalentes y $F_c$ el par que transmite el
+contacto,
+\begin{equation}
+\label{eq:contacto}
+e=\begin{cases}\Delta-\frac{\delta}{2}\operatorname{sgn}\Delta & |\Delta|>\frac{\delta}{2}\\ 0 & |\Delta|\le\frac{\delta}{2}\end{cases},\qquad
+F_c=k_c\,e+c_c\,\dot\Delta,\qquad
+\tau_m=\begin{cases}-\max(F_c,0) & e>0\\ -\min(F_c,0) & e<0\\ 0 & e=0.\end{cases}
+\end{equation}
+El contacto solo empuja. En el modelo base $k_c$ y $c_c$ no se midieron:
+se eligen para que el contacto sea rígido y sin rebote, y multiplicar $k_c$
+por 0,1 o por 10 no cambia la validación (anexo). Con el contacto rígido
+la simulación no reproducía la vibración que tenía el control directo;
+con un $k_c$ finito, ajustado a su amplitud, el modelo la reproduce a
+\SI{13}{\hertz}, cerca de los 14 a \SI{16}{\hertz} del robot (anexo,
+desarrollo: control directo).
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.52\linewidth]{juego_dcl.pdf}
+\caption{Juego de la transmisión, en ángulo de rueda: en el hueco no hay
+par; contra una pared, el contacto equivalente ($k_c$, $c_c$) concentra la
+elasticidad del camino del rotor a la rueda.}
+\label{fig:dcl_juego}
+\end{figure}
+
+\subsection{Modelo no lineal acoplado y linealización}
+\label{sec:lineal}
+Con los dientes en contacto, eliminando $R_x$, $R_y$ y $F_t$, con
+$x=r_w\varphi$ (rodadura sin deslizamiento) y $\dot\omega_m =
+N(\ddot x/r_w-\ddot\theta)$ (de derivar \eqref{eq:alpha}: la cadena
+rotor--caja--rueda se supone rígida, y el ángulo del rotor queda
+determinado por $x$ y $\theta$), y despreciando los términos de orden
+$1/N$ de \eqref{eq:tau_cuerpo}, queda (anexo, derivación y Euler-Lagrange)
+\begin{equation}
+\label{eq:no_lineal}
+\begin{bmatrix} m_a & m_b\cos\theta - m_c\\ m_b\cos\theta - m_c & m_d\end{bmatrix}
+\begin{bmatrix}\ddot x\\ \ddot\theta\end{bmatrix}
+=
+\begin{bmatrix} \tau_e/r_w + m_b\sin\theta\,\dot\theta^2 + F_d\\
+ -\tau_e + M_p g\, l_p\sin\theta + l_p\cos\theta\, F_d\end{bmatrix},
+\end{equation}
+con $\tau_e = 2N\left(k_t i-\tau_f-\tau_{f1}\right)$ el torque de los dos
+motores en las ruedas, $M=M_p+2m_r$ la masa total, $J_w=2J_r$ la inercia
+de las ruedas, $J_\alpha = 2(J_m+J_{c1})N^2$ la de los rotores vista desde
+la rueda y
+\begin{equation}
+\label{eq:coeficientes}
+m_a = M + \frac{J_w + J_\alpha}{r_w^2},\quad
+m_b = M_p l_p,\quad
+m_c = \frac{J_\alpha}{r_w},\quad
+m_d = J_p + M_p l_p^2 + J_\alpha .
+\end{equation}
+Frente a un carrito empujado por una fuerza aparecen la reacción $-\tau_e$
+sobre el cuerpo y $J_\alpha$, once veces la inercia de las ruedas: casi no
+mueve el polo inestable, pero divide por cuatro la aceleración angular del
+cuerpo por volt. Fuera del contacto la simulación integra por separado la
+rueda, el cuerpo, el juego y la cadena de cada lado.
+Estas hipótesis son las idealizaciones del modelo continuo: en la
+simulación las no idealidades correspondientes se agregan por bloques ---el
+juego con el contacto elástico, la fricción y la zona muerta del motor, la
+cuantización del encoder---, cada una identificada y validada por separado
+(anexo).
+
+Se linealiza alrededor de $\theta=\dot\theta=0$, sin fricción y con el
+motor reducido: $\tau_e = K_\tau v - B_e\dot\alpha$, con $K_\tau =
+2Nk_t/R_m$ el torque por volt y $B_e = 2N^2k_tk_e/R_m$ el freno de la
+fuerza contraelectromotriz. Con el estado
+$\mathbf{x}=[x\ \ \dot x\ \ \theta\ \ \dot\theta]^T$ y la tensión $v$ de
+los dos motores como entrada,
+\begin{equation}
+\label{eq:ss}
+\dot{\mathbf{x}} = A\mathbf{x} + Bv + B_FF_d,\quad
+A=\begin{bmatrix}0&1&0&0\\0&-15{,}50&-0{,}623&0{,}256\\0&0&0&1\\0&323{,}3&137{,}8&-5{,}338\end{bmatrix},\quad
+B=\begin{bmatrix}0\\3{,}547\\0\\-73{,}99\end{bmatrix}.
+\end{equation}
+con $B_F$ la entrada del empujón. Los polos de lazo abierto son $0$, $-23{,}2$, $-8{,}04$ y
+$+10{,}38$~\si{\radian\per\second}: el positivo es la caída del péndulo, con
+una constante de tiempo de \SI{0,1}{\second}. La dinámica no depende de
+$x$ (primera columna nula). El acople entre coordenadas está en las filas
+de las aceleraciones: la de la base depende de $\theta$ y de
+$\dot\theta$ (la reacción del motor y la gravedad transferida), además del
+freno de la FCEM sobre $\dot x$; la del cuerpo depende de $\theta$ (el
+término gravitatorio), de $\dot\theta$ y de $\dot x$ (el mismo acople del
+motor, por acción--reacción). Con esa estructura cruzada, una única
+tensión alcanza para mover las dos coordenadas a la vez
+(\cref{sec:controlabilidad}).
+
+\subsection{Rumbo (yaw)}
+\label{sec:yaw}
+Una diferencia de tensión entre las ruedas gira el robot alrededor de la
+vertical (\cref{fig:dcl_yaw}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.4\linewidth]{yaw_dcl.pdf}
+\caption{Rumbo: vista superior del robot.}
+\label{fig:dcl_yaw}
+\end{figure}
+
+Con $\psi$ el ángulo de rumbo, positivo
+hacia la izquierda visto desde atrás (antihorario visto desde arriba, como
+en el robot: \texttt{girar 90} lo gira a la izquierda), $d_w$ la
+distancia entre ruedas, $F_R$ y $F_L$ las fuerzas de tracción de cada
+rueda, $J_{z,ef}$ la inercia de todo el robot respecto de la vertical por
+su centro (incluidos los rotores y las ruedas reflejados, desarrollada abajo), $c$ el freno de
+la fuerza contraelectromotriz y $M_d$ un par de perturbación (asimetrías
+de fricción y juego entre lados),
+\begin{equation}
+\label{eq:yaw}
+J_{z,ef}\,\ddot\psi=\frac{d_w}{2}\left(F_R-F_L\right)-c\,\dot\psi+M_d,
+\qquad \frac{d_w}{2}(F_R-F_L)\simeq a_u\,(v_R-v_L),
+\end{equation}
+con $v_R$ y $v_L$ la tensión de cada motor y
+$a_u=Nk_td_w/(2R_mr_w)$ y $c=N^2k_tk_ed_w^2/(2R_mr_w^2)$ del motor
+reducido. El rumbo se mide con los encoders,
+$\psi=r_w(\alpha_R-\alpha_L)/d_w$, con $\alpha_R$ y $\alpha_L$ el ángulo
+de cada rueda respecto del cuerpo. En el lineal el rumbo no se acopla con
+el cabeceo: este usa la tensión media y el rumbo, la diferencia.
+La inercia del robot alrededor de la vertical se midió con un péndulo
+bifilar, $J_z=\SI{8,45e-5}{\kilo\gram\meter\squared}\pm\SI{6,7}{\percent}$
+(anexo, ensayo G), con las ruedas girando junto con el robot, de modo que
+incluye su masa. Al girar sobre el piso, además, cada rueda gira sobre su
+eje y su rotor lo hace $N$ veces más rápido: con $k=d_w/(2r_w)$,
+$J_{z,ef}=J_z+(J_w+2N^2J_m)\,k^2=\SI{4,0e-4}{\kilo\gram\meter\squared}$. La inercia
+reflejada de los rotores es casi cuatro veces la del robot.
+
+\subsection{Validación sin control}
+\label{sec:val_balancin}
+El modelo acoplado se validó sin controlador soltando el robot cerca de la
+vertical (M7) y comparando el tiempo de caída de \SI{10}{} a
+\SI{30}{\degree}: con $N=20$ el error medio es de \SI{-1,6}{\percent} y las
+seis caídas quedan dentro de \SI{\pm10}{\percent}. El juego no cambia
+estos resultados (menos de 0,3 puntos porcentuales): solo actúa cuando el
+torque se invierte, como en el balance con control. El acople entre el
+motor y el cuerpo de \eqref{eq:tau_cuerpo} se verificó además con el robot
+colgado del eje (anexo, balancín sin control).
+
+\subsection{Parámetros}
+\label{sec:validez}
+\begin{table}[htbp]
+\centering
+\caption{Parámetros del modelo ($N=20$). Origen: T1 = mediciones del
+27-30/11; M = medido antes de T1; D1, D2, M4 = ensayos e identificación
+del 30/11. Fuente única: \texttt{simulacion/variables.m}; los de $N=40$ y
+los límites del modelo, en el anexo.}
+\label{tab:parametros}
+\footnotesize
+\begin{tabular}{llll}
+\toprule
+Símbolo & Valor & Origen & Descripción \\
+\midrule
+$M$, $2m_r$ & \SI{84}{}, \SI{12}{\gram} & T1 & masa total (con batería), dos ruedas \\
+$l_p$, $J_p$ & \SI{33,2}{\milli\meter}, \SI{6,9e-5}{\kilogram\meter\squared} & T1 & eje a $G$; inercia del cuerpo en $G$ \\
+$r_w$, $\kappa$ & \SI{16,51}{\milli\meter}, 0,72 & T1 & radio; $J_r/(m_rr_w^2)$ \\
+$h_{imu}$, $d_w$ & \SI{56,6}{}, \SI{113,2}{\milli\meter} & T1 & eje a la IMU; entre ruedas \\
+$\delta$ & \SI{2,8}{\degree} & M4 & juego en la rueda \\
+$R_m$, $L_a$, $k_t$ & \SI{11,65}{\ohm}, \SI{2,5}{\milli\henry}, \SI{2,88e-3}{\newton\meter\per\ampere} & M & armadura; constante de torque \\
+$k_e$ & \SI{3,607e-3}{\volt\second\per\radian} & D1 & constante de FCEM \\
+$J_m$, $J_{c1}$ & \SI{3,086e-8}{}, \SI{1,11e-9}{\kilogram\meter\squared} & D1, D2 & rotor; caja \\
+$\tau_c$, $\tau_s$, $\tau_{c1}$ & \SI{5,75e-5}{}, \SI{1,3e-4}{}, \SI{2,4e-6}{\newton\meter} & D1, D2 & motor; caja \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,96 @@
+\section{Introducción}
+\label{sec:introduccion}
+
+Un balancín de dos ruedas es un péndulo invertido montado sobre su propio
+eje de tracción: el equilibrio vertical es inestable y solo se sostiene con
+realimentación \cite{grasser2002}. El problema reúne en un sistema pequeño
+los temas centrales de la materia: modelado físico no lineal,
+linealización, sensores con ruido, estimación de estado y control digital.
+
+\subsection{Objetivos}
+\label{sec:objetivos_control}
+El objetivo es estabilizar el robot real con un control discreto en
+cascada, diseñado sobre un modelo no lineal construido por capas y validado
+contra el robot, y llevarlo a una posición y angulo Yaw solicitado. Se compara
+LQR vs PD aplicados a la misma arquitectura en la planta lineal, en la
+no lineal y en el robot. Los objetivos del control se fijaron antes de
+diseñar, con valores medibles en la simulación y en el robot
+(\cref{tab:objetivos}). Con el juego y la fricción estática el robot no
+queda quieto, sino en un ciclo límite alrededor de la vertical, y el objetivo
+es acotarlo (O3).
+
+\begin{table}[htbp]
+\centering
+\caption{Objetivos del control del balancín.}
+\label{tab:objetivos}
+\footnotesize
+\begin{tabular}{@{}l>{\raggedright}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.72\linewidth}@{}}
+\toprule
+& Objetivo & Valor y por qué \\
+\midrule
+O1 & Recuperarse de un ángulo inicial & \SI{5}{\degree} sin perder el equilibrio, $|\theta|<\SI{2}{\degree}$ antes de \SI{1,5}{\second}: 15 constantes de tiempo del polo inestable. \\
+O2 & Empujón pequeño & \SI{5}{\milli\newton\second} en $G$ (\SI{0,1}{\newton} durante \SI{50}{\milli\second}) sin perder el equilibrio ni saturar el PWM: el \SI{30}{\percent} del que satura el lazo lineal. \\
+O3 & Régimen & semiamplitud de $\theta$ $\le\SI{1}{\degree}$ (deseable) o $\le\SI{2}{\degree}$ (aceptable); $x$ dentro de \SI{\pm2}{\centi\meter}. \\
+O4 & Esfuerzo & PWM pico menor que 255 en O1 y O2; desvío del PWM en régimen $\le25$ (\SI{10}{\percent}), del orden de la ondulación del lazo de velocidad medida en el robot. \\
+O5 & Robustez & O1 a O3 con la inercia del cuerpo $J_p\pm\SI{20}{\percent}$, la tensión de batería $V_{bat}$ de \SIrange{6,5}{8,4}{\volt} y un sesgo residual del giróscopo de \SI{-3,2}{\degree\per\second} (el peor medido). \\
+O6 & Márgenes del lazo lineal & ganancia admisible de $\le0{,}5$ a $\ge2$, fase $\ge\SI{35}{\degree}$, retardo admisible $\ge T_s$, el período de muestreo (\SI{5}{\milli\second}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Descripción del sistema}
+El cuerpo del robot es la propia placa de circuito impreso, de fenólico,
+con la batería en la parte superior (\cref{fig:ejes}). Cada rueda se mueve
+con un motor N20 con caja 1:20, montada directamente sobre la rueda
+($N=20$). Se analizó también una etapa impresa 1:2 adicional ($N=40$), que
+se descartó por su juego (anexo). La \cref{tab:hardware} resume los
+componentes.
+
+\begin{table}[htbp]
+\centering
+\caption{Componentes del balancín.}
+\label{tab:hardware}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l>{\raggedright}p{0.33\linewidth}l>{\raggedright\arraybackslash}p{0.33\linewidth}@{}}
+\toprule
+Procesador & ESP32-C3 (sin unidad de punto flotante), lazo de \SI{5}{\milli\second} & Motores & N20, encoder magnético de 7 pulsos por vuelta, caja 1:20 \cite{aslong_n20} \\
+Sensor inercial & MPU-6050: $\pm4g$ y $\pm\SI{1000}{\degree\per\second}$ \cite{mpu6050_datasheet} & Batería & 2S de litio, \SIrange{6,0}{8,4}{\volt}, \SI{15,8}{\gram} \\
+Puente H & DRV8833, PWM de \SI{25}{\kilo\hertz} \cite{drv8833_datasheet} & Masa total & \SI{84}{\gram}, con la batería \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.26\linewidth}\centering
+\includegraphics[width=\linewidth]{ejes_cad.png}
+\caption{Modelo en CAD.}
+\end{subfigure}\hspace{0.04\linewidth}%
+\begin{subfigure}[b]{0.26\linewidth}\centering
+\includegraphics[width=\linewidth]{ejes_foto.png}
+\caption{Robot.}
+\end{subfigure}\hspace{0.04\linewidth}%
+\begin{subfigure}[b]{0.3\linewidth}\centering
+\includegraphics[width=\linewidth]{ejes_dcl.pdf}
+\caption{Ejes y ángulos.}
+\end{subfigure}
+\caption{El balancín desde la misma perspectiva. En (c): avance $x$,
+inclinación $\theta$, giro de la rueda ($\varphi$ absoluto, $\alpha$
+relativo al cuerpo), rumbo $\psi$, centro de masa $G$ y la MPU (placa
+azul) a $h_{imu}$ del eje.}
+\label{fig:ejes}
+\end{figure}
+
+Son de elaboración propia la placa (KiCad, fabricada con pintura en
+aerosol, cortadora láser y ataque con ácido), el modelo mecánico (Onshape), las piezas de
+montaje, la batería, los diagramas (Ipe), los modelos de Simulink en
+bloques elementales, los scripts de identificación y diseño, el firmware
+(solo con las bibliotecas de Arduino para el ESP32 y NimBLE) y los
+programas de registro.
+
+El informe sigue el orden de la guía de la cátedra: modelo de la planta
+(\cref{sec:planta}), sensores y estimación (\cref{sec:senales}),
+controlador (\cref{sec:control}), resultados (\cref{sec:resultados}) y
+conclusiones. Las derivaciones secundarias, los ensayos de medición y los
+problemas resueltos están en un anexo, disponible a pedido.

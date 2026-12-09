@@ -1,0 +1,487 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="Ipe 7.2.29">
+<info created="D:20261127210000" modified="D:20261127210000"/>
+<ipestyle name="basic">
+<symbol name="arrow/arc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/farc(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/ptarc(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/fptarc(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="mark/circle(sx)" transformations="translations">
+<path fill="sym-stroke">
+0.6 0 0 0.6 0 0 e
+0.4 0 0 0.4 0 0 e
+</path>
+</symbol>
+<symbol name="mark/disk(sx)" transformations="translations">
+<path fill="sym-stroke">
+0.6 0 0 0.6 0 0 e
+</path>
+</symbol>
+<symbol name="mark/fdisk(sfx)" transformations="translations">
+<group>
+<path fill="sym-fill">
+0.5 0 0 0.5 0 0 e
+</path>
+<path fill="sym-stroke" fillrule="eofill">
+0.6 0 0 0.6 0 0 e
+0.4 0 0 0.4 0 0 e
+</path>
+</group>
+</symbol>
+<symbol name="mark/box(sx)" transformations="translations">
+<path fill="sym-stroke" fillrule="eofill">
+-0.6 -0.6 m
+0.6 -0.6 l
+0.6 0.6 l
+-0.6 0.6 l
+h
+-0.4 -0.4 m
+0.4 -0.4 l
+0.4 0.4 l
+-0.4 0.4 l
+h
+</path>
+</symbol>
+<symbol name="mark/square(sx)" transformations="translations">
+<path fill="sym-stroke">
+-0.6 -0.6 m
+0.6 -0.6 l
+0.6 0.6 l
+-0.6 0.6 l
+h
+</path>
+</symbol>
+<symbol name="mark/fsquare(sfx)" transformations="translations">
+<group>
+<path fill="sym-fill">
+-0.5 -0.5 m
+0.5 -0.5 l
+0.5 0.5 l
+-0.5 0.5 l
+h
+</path>
+<path fill="sym-stroke" fillrule="eofill">
+-0.6 -0.6 m
+0.6 -0.6 l
+0.6 0.6 l
+-0.6 0.6 l
+h
+-0.4 -0.4 m
+0.4 -0.4 l
+0.4 0.4 l
+-0.4 0.4 l
+h
+</path>
+</group>
+</symbol>
+<symbol name="mark/cross(sx)" transformations="translations">
+<group>
+<path fill="sym-stroke">
+-0.43 -0.57 m
+0.57 0.43 l
+0.43 0.57 l
+-0.57 -0.43 l
+h
+</path>
+<path fill="sym-stroke">
+-0.43 0.57 m
+0.57 -0.43 l
+0.43 -0.57 l
+-0.57 0.43 l
+h
+</path>
+</group>
+</symbol>
+<symbol name="arrow/fnormal(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/pointed(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/fpointed(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-0.8 0 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/linear(spx)">
+<path stroke="sym-stroke" pen="sym-pen">
+-1 0.333 m
+0 0 l
+-1 -0.333 l
+</path>
+</symbol>
+<symbol name="arrow/fdouble(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+-1 0 m
+-2 0.333 l
+-2 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/double(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+-1 0 m
+-2 0.333 l
+-2 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-normal(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0.5 0 m
+-0.5 0.333 l
+-0.5 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-fnormal(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0.5 0 m
+-0.5 0.333 l
+-0.5 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-pointed(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+0.5 0 m
+-0.5 0.333 l
+-0.3 0 l
+-0.5 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-fpointed(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+0.5 0 m
+-0.5 0.333 l
+-0.3 0 l
+-0.5 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-double(spx)">
+<path stroke="sym-stroke" fill="sym-stroke" pen="sym-pen">
+1 0 m
+0 0.333 l
+0 -0.333 l
+h
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<symbol name="arrow/mid-fdouble(spx)">
+<path stroke="sym-stroke" fill="white" pen="sym-pen">
+1 0 m
+0 0.333 l
+0 -0.333 l
+h
+0 0 m
+-1 0.333 l
+-1 -0.333 l
+h
+</path>
+</symbol>
+<anglesize name="22.5 deg" value="22.5"/>
+<anglesize name="30 deg" value="30"/>
+<anglesize name="45 deg" value="45"/>
+<anglesize name="60 deg" value="60"/>
+<anglesize name="90 deg" value="90"/>
+<arrowsize name="large" value="10"/>
+<arrowsize name="small" value="5"/>
+<arrowsize name="tiny" value="3"/>
+<color name="blue" value="0 0 1"/>
+<color name="brown" value="0.647 0.165 0.165"/>
+<color name="darkblue" value="0 0 0.545"/>
+<color name="darkcyan" value="0 0.545 0.545"/>
+<color name="darkgray" value="0.663"/>
+<color name="darkgreen" value="0 0.392 0"/>
+<color name="darkmagenta" value="0.545 0 0.545"/>
+<color name="darkorange" value="1 0.549 0"/>
+<color name="darkred" value="0.545 0 0"/>
+<color name="gold" value="1 0.843 0"/>
+<color name="gray" value="0.745"/>
+<color name="green" value="0 1 0"/>
+<color name="lightblue" value="0.678 0.847 0.902"/>
+<color name="lightcyan" value="0.878 1 1"/>
+<color name="lightgray" value="0.827"/>
+<color name="lightgreen" value="0.565 0.933 0.565"/>
+<color name="lightyellow" value="1 1 0.878"/>
+<color name="navy" value="0 0 0.502"/>
+<color name="orange" value="1 0.647 0"/>
+<color name="pink" value="1 0.753 0.796"/>
+<color name="purple" value="0.627 0.125 0.941"/>
+<color name="red" value="1 0 0"/>
+<color name="seagreen" value="0.18 0.545 0.341"/>
+<color name="turquoise" value="0.251 0.878 0.816"/>
+<color name="violet" value="0.933 0.51 0.933"/>
+<color name="yellow" value="1 1 0"/>
+<dashstyle name="dash dot dotted" value="[4 2 1 2 1 2] 0"/>
+<dashstyle name="dash dotted" value="[4 2 1 2] 0"/>
+<dashstyle name="dashed" value="[4] 0"/>
+<dashstyle name="dotted" value="[1 3] 0"/>
+<gridsize name="10 pts (~3.5 mm)" value="10"/>
+<gridsize name="14 pts (~5 mm)" value="14"/>
+<gridsize name="16 pts (~6 mm)" value="16"/>
+<gridsize name="20 pts (~7 mm)" value="20"/>
+<gridsize name="28 pts (~10 mm)" value="28"/>
+<gridsize name="32 pts (~12 mm)" value="32"/>
+<gridsize name="4 pts" value="4"/>
+<gridsize name="56 pts (~20 mm)" value="56"/>
+<gridsize name="8 pts (~3 mm)" value="8"/>
+<opacity name="10%" value="0.1"/>
+<opacity name="30%" value="0.3"/>
+<opacity name="50%" value="0.5"/>
+<opacity name="75%" value="0.75"/>
+<pen name="fat" value="1.2"/>
+<pen name="heavier" value="0.8"/>
+<pen name="ultrafat" value="2"/>
+<symbolsize name="large" value="5"/>
+<symbolsize name="small" value="2"/>
+<symbolsize name="tiny" value="1.1"/>
+<textsize name="Huge" value="\Huge"/>
+<textsize name="LARGE" value="\LARGE"/>
+<textsize name="Large" value="\Large"/>
+<textsize name="footnote" value="\footnotesize"/>
+<textsize name="huge" value="\huge"/>
+<textsize name="large" value="\large"/>
+<textsize name="script" value="\scriptsize"/>
+<textsize name="small" value="\small"/>
+<textsize name="tiny" value="\tiny"/>
+<textstyle name="center" begin="\begin{center}" end="\end{center}"/>
+<textstyle name="item" begin="\begin{itemize}\item{}" end="\end{itemize}"/>
+<textstyle name="itemize" begin="\begin{itemize}" end="\end{itemize}"/>
+<tiling name="falling" angle="-60" step="4" width="1"/>
+<tiling name="rising" angle="30" step="4" width="1"/>
+</ipestyle>
+
+<ipestyle name="hoja">
+<layout paper="400 250" origin="0 0" frame="400 250"/>
+</ipestyle>
+<page>
+<layer name="alpha"/>
+<view layers="alpha" active="alpha"/>
+<path stroke="black" pen="fat">
+160.00 228.00 m
+240.00 228.00 l
+</path>
+<path stroke="black" pen="normal">
+165.00 228.00 m
+173.00 238.00 l
+</path>
+<path stroke="black" pen="normal">
+176.00 228.00 m
+184.00 238.00 l
+</path>
+<path stroke="black" pen="normal">
+187.00 228.00 m
+195.00 238.00 l
+</path>
+<path stroke="black" pen="normal">
+198.00 228.00 m
+206.00 238.00 l
+</path>
+<path stroke="black" pen="normal">
+209.00 228.00 m
+217.00 238.00 l
+</path>
+<path stroke="black" pen="normal">
+220.00 228.00 m
+228.00 238.00 l
+</path>
+<path stroke="black" pen="normal">
+231.00 228.00 m
+239.00 238.00 l
+</path>
+<path stroke="black" pen="heavier">
+200.00 228.00 m
+200.00 175.00 l
+</path>
+<path stroke="black" pen="normal" dash="dashed">
+200.00 25.00 m
+200.00 220.00 l
+</path>
+<path stroke="black" pen="heavier" fill="lightgray">
+210.76 177.29 m
+237.79 50.13 l
+216.27 45.55 l
+189.24 172.71 l
+h
+</path>
+<path stroke="black" pen="heavier" fill="black">
+3 0 0 3 214.55 106.53 e
+</path>
+<text transformations="translations" pos="230.55 110.53" stroke="black" type="label" halign="left" valign="center" size="normal">$G$</text>
+<text transformations="translations" pos="230.55 96.53" stroke="black" type="label" halign="left" valign="center" size="small">$M_p,\ J_p$</text>
+<path stroke="red" pen="fat" arrow="normal/normal">
+214.55 106.53 m
+214.55 61.53 l
+</path>
+<text transformations="translations" pos="200.55 66.53" stroke="red" type="label" halign="right" valign="center" size="normal">$M_p g$</text>
+<path stroke="black" pen="normal" arrow="normal/normal" rarrow="normal/normal">
+174.57 169.59 m
+189.12 101.12 l
+</path>
+<text transformations="translations" pos="172.06 133.28" stroke="black" type="label" halign="center" valign="center" size="small">$l_p$</text>
+<path stroke="black" pen="heavier" arrow="normal/normal">
+200.00 191.00 m
+197.77 190.84 l
+195.59 190.38 l
+193.49 189.62 l
+191.52 188.57 l
+189.72 187.26 l
+188.11 185.71 l
+186.74 183.95 l
+185.62 182.01 l
+184.78 179.94 l
+184.24 177.78 l
+184.01 175.56 l
+184.09 173.33 l
+184.48 171.13 l
+185.17 169.01 l
+186.14 167.00 l
+187.39 165.15 l
+188.89 163.49 l
+190.60 162.06 l
+192.49 160.87 l
+194.53 159.96 l
+196.67 159.35 l
+198.88 159.04 l
+201.12 159.04 l
+203.33 159.35 l
+</path>
+<text transformations="translations" pos="174.00 185.00" stroke="black" type="label" halign="center" valign="center" size="normal">$\theta$</text>
+<path stroke="black" pen="heavier" fill="black">
+3 0 0 3 200.00 175.00 e
+</path>
+<text transformations="translations" pos="208.00 165.00" stroke="black" type="label" halign="left" valign="center" size="normal">$O$</text>
+<path stroke="black" pen="fat" arrow="normal/normal">
+275.00 175.00 m
+206.00 175.00 l
+</path>
+<text transformations="translations" pos="279.00 175.00" stroke="black" type="label" halign="left" valign="center" size="normal">$R_x$</text>
+<path stroke="black" pen="fat" arrow="normal/normal">
+208.00 179.00 m
+208.00 217.00 l
+</path>
+<text transformations="translations" pos="213.00 215.00" stroke="black" type="label" halign="left" valign="center" size="normal">$R_y$</text>
+<path stroke="orange" pen="fat" arrow="normal/normal">
+222.94 142.23 m
+223.89 142.92 l
+224.81 143.62 l
+225.71 144.36 l
+226.59 145.12 l
+227.45 145.91 l
+228.28 146.72 l
+229.09 147.55 l
+229.88 148.41 l
+230.64 149.29 l
+231.38 150.19 l
+232.08 151.11 l
+232.77 152.06 l
+233.42 153.02 l
+234.04 154.00 l
+234.64 155.00 l
+235.21 156.02 l
+235.75 157.05 l
+236.25 158.10 l
+236.73 159.16 l
+237.17 160.23 l
+237.59 161.32 l
+237.97 162.42 l
+238.32 163.53 l
+238.64 164.65 l
+</path>
+<text transformations="translations" pos="250.00 149.00" stroke="orange" type="label" halign="left" valign="center" size="normal">$\tau$</text>
+<path stroke="blue" pen="fat" arrow="normal/normal">
+170.17 217.60 m
+168.80 216.60 l
+167.45 215.55 l
+166.14 214.47 l
+164.87 213.34 l
+163.63 212.17 l
+162.44 210.96 l
+161.28 209.71 l
+160.17 208.42 l
+159.09 207.10 l
+158.06 205.75 l
+157.08 204.36 l
+156.14 202.94 l
+155.25 201.49 l
+154.41 200.01 l
+153.62 198.51 l
+152.87 196.98 l
+152.18 195.42 l
+151.54 193.85 l
+150.94 192.25 l
+150.41 190.64 l
+149.92 189.01 l
+149.49 187.36 l
+149.11 185.70 l
+148.79 184.03 l
+</path>
+<text transformations="translations" pos="144.00 209.00" stroke="blue" type="label" halign="right" valign="center" size="small">$b_{piv}\dot\theta$</text>
+<path stroke="black" pen="normal" dash="dashed">
+24 0 0 24 200.00 175.00 e
+</path>
+<text transformations="translations" pos="290.00 205.00" stroke="black" type="label" halign="left" valign="center" size="small">ruedas en el aire</text>
+<text transformations="translations" pos="290.00 193.00" stroke="black" type="label" halign="left" valign="center" size="small">($J_w$, ángulo $\varphi$)</text>
+<text transformations="translations" pos="200.00 12.00" stroke="black" type="label" halign="center" valign="center" size="small">Colgado del eje (M6): $O$ fijo; $R_x$ y $R_y$ no hacen momento respecto de $O$</text>
+</page>
+</ipe>

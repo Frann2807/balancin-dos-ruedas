@@ -1,0 +1,3 @@
+hora,vbat_V,instrumento,nota
+11:40,7.61,multimetro,"30/11, antes de los ensayos con motores (bornes de la bateria, sin carga)"
+14:35,7.45,multimetro,"30/11, despues de M9; para cada registro se interpola linealmente con la hora del archivo"

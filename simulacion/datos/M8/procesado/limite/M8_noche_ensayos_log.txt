@@ -1,0 +1,238 @@
+
+===== Limite del PI: robot contra el banco D6 (M8_noche_ensayos.csv, 02-Dec-2026 08:21:03) =====
+
+--- M8L_N20_ts5_td10_01: N = 20, aire, V_bat 8.26 V, Ts 5 ms (medido 5.00), Kp 0.282, Ki 7.21 (Ti 39.1 ms, tau_d eq. 10.0 ms), piaw 1 ---
+control firmware: max |w_fw - diff(p)| = 0.00997 (L), 0.00997 (R) rad/s
+analitico: 1 cuenta de diferencia = 2.24 rad/s de rueda = 19.5 de PWM
+ondulacion en regimen               L          R      banco
+  desvio del PWM                 11.5       11.7        8.7
+  pico |PWM - media|               37         37         20
+  PWM saturado [%]                0.0        0.0        0.0
+  desvio de w_hat [rad/s]        1.41       1.43       1.07
+RMSE de w(t) contra el banco (% del rango 75 rad/s): L 0.59 %, R 0.62 %
+escalon         lin | tr ms L / R / sim     | Mp %  L / R / sim    
+  0.0 ->  15.0    1 |    20 /    20 /    20 |   1.0 /   4.7 /   4.7
+ 15.0 ->  30.0    1 |    20 /    15 /    15 |   2.0 /   5.7 /   5.7
+ 30.0 ->  45.0    1 |    15 /    20 /    15 |   3.0 /   3.0 /   2.9
+ 45.0 ->  30.0    1 |    15 /    15 /    15 |   1.8 /   5.5 /   5.5
+ 30.0 ->  15.0    1 |    15 /    15 /    15 |   2.8 /   2.8 /   6.5
+ 15.0 ->   0.0    1 |    15 /    15 /    20 |   0.0 /   0.0 /   0.0
+  0.0 -> -15.0    1 |    25 /    35 /    20 |   4.7 /   4.7 /   1.0
+-15.0 -> -30.0    1 |    20 /    15 /    15 |   5.7 /   5.7 /   2.0
+-30.0 ->  30.0    0 |    40 /    45 /    35 |   1.4 /   0.5 /   0.5
+ 30.0 ->   0.0    1 |    15 /    15 /    20 |   0.0 /   0.0 /   0.0
+promedio de los escalones lineales: tr 18 / 18 / 17 ms; Mp 2.3 / 3.6 / 3.1 %
+
+--- M8L_N20_ts5_td7_01: N = 20, aire, V_bat 8.26 V, Ts 5 ms (medido 5.00), Kp 0.403, Ki 10.3 (Ti 39.1 ms, tau_d eq. 7.0 ms), piaw 1 ---
+control firmware: max |w_fw - diff(p)| = 0.00997 (L), 0.00997 (R) rad/s
+analitico: 1 cuenta de diferencia = 2.24 rad/s de rueda = 27.9 de PWM
+ondulacion en regimen               L          R      banco
+  desvio del PWM                 17.6       17.5       12.8
+  pico |PWM - media|               53         53         35
+  PWM saturado [%]                0.0        0.0        0.0
+  desvio de w_hat [rad/s]        1.51       1.50       1.09
+RMSE de w(t) contra el banco (% del rango 75 rad/s): L 0.58 %, R 0.53 %
+escalon         lin | tr ms L / R / sim     | Mp %  L / R / sim    
+  0.0 ->  15.0    1 |    15 /    15 /    15 |   4.7 /   8.5 /   8.5
+ 15.0 ->  30.0    1 |    10 /    10 /    10 |   9.4 /   9.4 /   9.4
+ 30.0 ->  45.0    0 |    15 /    15 /    15 |   3.0 /   3.0 /   2.9
+ 45.0 ->  30.0    1 |    10 /    10 /    10 |   9.3 /   9.3 /   9.3
+ 30.0 ->  15.0    1 |    10 /    10 /    15 |  10.2 /  10.2 /  10.2
+ 15.0 ->   0.0    1 |    15 /    15 /    15 |   3.7 /   0.0 /   7.5
+  0.0 -> -15.0    1 |    15 /    15 /    15 |   4.7 /   4.7 /   8.5
+-15.0 -> -30.0    1 |    15 /    10 /    15 |   9.5 /   5.7 /   9.4
+-30.0 ->  30.0    0 |    40 /    45 /    30 |   0.5 /   0.5 /   0.5
+ 30.0 ->   0.0    0 |    15 /    15 /    15 |   0.0 /   0.0 /   0.0
+promedio de los escalones lineales: tr 13 / 12 / 14 ms; Mp 7.4 / 6.8 / 9.0 %
+
+--- M8L_N20_ts5_td7_02: N = 20, aire, V_bat 8.26 V, Ts 5 ms (medido 5.00), Kp 0.403, Ki 10.3 (Ti 39.1 ms, tau_d eq. 7.0 ms), piaw 1 ---
+control firmware: max |w_fw - diff(p)| = 0.00997 (L), 0.00997 (R) rad/s
+analitico: 1 cuenta de diferencia = 2.24 rad/s de rueda = 27.9 de PWM
+ondulacion en regimen               L          R      banco
+  desvio del PWM                 18.2       18.3       12.8
+  pico |PWM - media|               53         53         35
+  PWM saturado [%]                0.0        0.0        0.0
+  desvio de w_hat [rad/s]        1.56       1.57       1.09
+RMSE de w(t) contra el banco (% del rango 75 rad/s): L 0.68 %, R 0.65 %
+escalon         lin | tr ms L / R / sim     | Mp %  L / R / sim    
+  0.0 ->  15.0    1 |    15 /    15 /    15 |   8.5 /   4.7 /   8.5
+ 15.0 ->  30.0    1 |    10 /    15 /    10 |   9.4 /   9.4 /   9.4
+ 30.0 ->  45.0    0 |    15 /    15 /    15 |   6.7 /   3.0 /   2.9
+ 45.0 ->  30.0    1 |    10 /    15 /    10 |  13.0 /   9.3 /   9.3
+ 30.0 ->  15.0    1 |    10 /    10 /    15 |  10.2 /  10.2 /  10.2
+ 15.0 ->   0.0    1 |    15 /    10 /    15 |   3.7 /   3.7 /   7.5
+  0.0 -> -15.0    1 |    15 /    15 /    15 |   4.7 /   4.7 /   8.5
+-15.0 -> -30.0    1 |    10 /    10 /    15 |   9.4 /   9.4 /   9.4
+-30.0 ->  30.0    0 |    45 /    40 /    30 |   1.4 /   0.6 /   0.5
+ 30.0 ->   0.0    0 |    15 /    15 /    15 |   0.0 /   0.0 /   0.0
+promedio de los escalones lineales: tr 12 / 13 / 14 ms; Mp 8.4 / 7.4 / 9.0 %
+
+--- M8L_N20_ts5_td5_01: N = 20, aire, V_bat 8.26 V, Ts 5 ms (medido 5.00), Kp 0.564, Ki 14.4 (Ti 39.2 ms, tau_d eq. 5.0 ms), piaw 1 ---
+control firmware: max |w_fw - diff(p)| = 0.00997 (L), 0.00997 (R) rad/s
+analitico: 1 cuenta de diferencia = 2.24 rad/s de rueda = 39.1 de PWM
+ondulacion en regimen               L          R      banco
+  desvio del PWM                 29.6       30.9       20.0
+  pico |PWM - media|               85         76         52
+  PWM saturado [%]                0.0        0.0        0.0
+  desvio de w_hat [rad/s]        1.81       1.90       1.22
+RMSE de w(t) contra el banco (% del rango 75 rad/s): L 0.99 %, R 0.88 %
+escalon         lin | tr ms L / R / sim     | Mp %  L / R / sim    
+  0.0 ->  15.0    0 |    10 /    10 /    10 |   4.7 /   4.7 /   4.7
+ 15.0 ->  30.0    0 |    10 /    10 /    10 |   5.7 /   5.7 /   5.7
+ 30.0 ->  45.0    0 |    15 /    15 /    10 |   6.7 /   3.0 /   6.7
+ 45.0 ->  30.0    1 |    10 /    10 /    10 |  16.7 /  16.7 /  13.0
+ 30.0 ->  15.0    1 |    10 /    10 /    10 |  14.0 /  14.0 /  17.7
+ 15.0 ->   0.0    1 |    10 /    10 /    10 |  11.2 /   7.5 /  15.0
+  0.0 -> -15.0    0 |    10 /    10 /    15 |   8.5 /   4.7 /   4.7
+-15.0 -> -30.0    0 |    10 /    10 /    10 |   5.7 /   5.7 /   2.0
+-30.0 ->  30.0    0 |    25 /    25 /    25 |   1.4 /   1.4 /   0.5
+ 30.0 ->   0.0    0 |    15 /    15 /    15 |   0.0 /   0.0 /   0.0
+promedio de los escalones lineales: tr 10 / 10 / 10 ms; Mp 14.0 / 12.7 / 15.2 %
+
+--- M8L_N20_ts5_td5_02: N = 20, aire, V_bat 8.26 V, Ts 5 ms (medido 5.00), Kp 0.564, Ki 14.4 (Ti 39.2 ms, tau_d eq. 5.0 ms), piaw 1 ---
+control firmware: max |w_fw - diff(p)| = 0.00997 (L), 0.00997 (R) rad/s
+analitico: 1 cuenta de diferencia = 2.24 rad/s de rueda = 39.1 de PWM
+ondulacion en regimen               L          R      banco
+  desvio del PWM                 30.3       29.6       20.0
+  pico |PWM - media|               99         87         52
+  PWM saturado [%]                0.0        0.0        0.0
+  desvio de w_hat [rad/s]        1.86       1.82       1.23
+RMSE de w(t) contra el banco (% del rango 75 rad/s): L 0.55 %, R 0.58 %
+escalon         lin | tr ms L / R / sim     | Mp %  L / R / sim    
+  0.0 ->  15.0    0 |    10 /    10 /    10 |   4.7 /   4.7 /   4.7
+ 15.0 ->  30.0    0 |    10 /    10 /    15 |   2.0 /   2.0 /   5.7
+ 30.0 ->  45.0    0 |    15 /    15 /    15 |   3.0 /   2.9 /   2.9
+ 45.0 ->  30.0    1 |    10 /    10 /    10 |  13.0 /  13.0 /  16.7
+ 30.0 ->  15.0    1 |    10 /    10 /    10 |  17.7 /  14.0 /  14.0
+ 15.0 ->   0.0    1 |    10 /    10 /    10 |  15.0 /   7.5 /  11.2
+  0.0 -> -15.0    0 |    15 /    15 /    10 |   4.7 /   4.7 /   4.7
+-15.0 -> -30.0    0 |    10 /    10 /    10 |   5.7 /   5.7 /   5.7
+-30.0 ->  30.0    0 |    25 /    25 /    25 |   1.4 /   1.4 /   1.4
+ 30.0 ->   0.0    0 |    15 /    15 /    15 |   0.0 /   1.9 /   0.0
+promedio de los escalones lineales: tr 10 / 10 / 10 ms; Mp 15.2 / 11.5 / 14.0 %
+
+--- M8L_N20_ts2_td10_01: N = 20, aire, V_bat 8.26 V, Ts 2 ms (medido 2.00), Kp 0.282, Ki 7.21 (Ti 39.1 ms, tau_d eq. 10.0 ms), piaw 1 ---
+control firmware: max |w_fw - diff(p)| = 0.00999 (L), 0.00999 (R) rad/s
+analitico: 1 cuenta de diferencia = 5.61 rad/s de rueda = 48.8 de PWM
+ondulacion en regimen               L          R      banco
+  desvio del PWM                 23.3       23.5       22.5
+  pico |PWM - media|               64         64         49
+  PWM saturado [%]                0.0        0.0        0.0
+  desvio de w_hat [rad/s]        2.74       2.77       2.65
+RMSE de w(t) contra el banco (% del rango 75 rad/s): L 0.64 %, R 0.70 %
+escalon         lin | tr ms L / R / sim     | Mp %  L / R / sim    
+  0.0 ->  15.0    1 |    28 /    24 /    26 |   4.7 /   4.7 /   1.0
+ 15.0 ->  30.0    1 |    18 /    20 /    22 |   2.0 /   2.0 /   2.0
+ 30.0 ->  45.0    1 |    20 /    26 /    22 |   3.0 /   3.0 /   2.9
+ 45.0 ->  30.0    1 |    20 /    22 /    20 |   1.8 /   1.8 /   1.8
+ 30.0 ->  15.0    1 |    20 /    20 /    20 |   2.8 /   2.8 /   2.8
+ 15.0 ->   0.0    1 |    18 /    22 /    22 |   0.0 /   0.0 /   0.0
+  0.0 -> -15.0    1 |    36 /    34 /    32 |   1.0 /   4.7 /   1.0
+-15.0 -> -30.0    1 |    20 /    20 /    20 |   2.1 /   2.1 /   2.0
+-30.0 ->  30.0    0 |    38 /    34 /    38 |   0.5 /   0.5 /   0.5
+ 30.0 ->   0.0    1 |    20 /    20 /    22 |   0.0 /   0.0 /   0.0
+promedio de los escalones lineales: tr 22 / 23 / 23 ms; Mp 1.9 / 2.3 / 1.5 %
+
+--- M8L_N20_ts2_td10_02: N = 20, aire, V_bat 8.26 V, Ts 2 ms (medido 2.00), Kp 0.282, Ki 7.21 (Ti 39.1 ms, tau_d eq. 10.0 ms), piaw 1 ---
+control firmware: max |w_fw - diff(p)| = 0.00999 (L), 0.00999 (R) rad/s
+analitico: 1 cuenta de diferencia = 5.61 rad/s de rueda = 48.8 de PWM
+ondulacion en regimen               L          R      banco
+  desvio del PWM                 23.2       23.2       22.5
+  pico |PWM - media|               64         64         49
+  PWM saturado [%]                0.0        0.0        0.0
+  desvio de w_hat [rad/s]        2.73       2.73       2.65
+RMSE de w(t) contra el banco (% del rango 75 rad/s): L 0.51 %, R 0.54 %
+escalon         lin | tr ms L / R / sim     | Mp %  L / R / sim    
+  0.0 ->  15.0    1 |    24 /    28 /    26 |   4.7 /   1.0 /   1.0
+ 15.0 ->  30.0    1 |    20 /    20 /    22 |   2.0 /   2.0 /   2.0
+ 30.0 ->  45.0    1 |    20 /    22 /    22 |   3.0 /   3.0 /   2.9
+ 45.0 ->  30.0    1 |    20 /    22 /    20 |   2.0 /   2.0 /   1.8
+ 30.0 ->  15.0    1 |    20 /    22 /    20 |   2.8 /   2.8 /   2.8
+ 15.0 ->   0.0    1 |    20 /    22 /    22 |   0.0 /   0.0 /   0.0
+  0.0 -> -15.0    1 |    42 /    34 /    32 |   4.7 /   1.0 /   1.0
+-15.0 -> -30.0    1 |    20 /    20 /    20 |   2.0 /   2.2 /   2.0
+-30.0 ->  30.0    0 |    38 /    40 /    38 |   0.5 /   0.5 /   0.5
+ 30.0 ->   0.0    1 |    18 /    20 /    22 |   0.0 /   0.0 /   0.0
+promedio de los escalones lineales: tr 23 / 23 / 23 ms; Mp 2.4 / 1.5 / 1.5 %
+
+--- M8L_N20_ts2_td5_01: N = 20, aire, V_bat 8.26 V, Ts 2 ms (medido 2.00), Kp 0.564, Ki 14.4 (Ti 39.2 ms, tau_d eq. 5.0 ms), piaw 1 ---
+control firmware: max |w_fw - diff(p)| = 0.00999 (L), 0.00999 (R) rad/s
+analitico: 1 cuenta de diferencia = 5.61 rad/s de rueda = 97.7 de PWM
+ondulacion en regimen               L          R      banco
+  desvio del PWM                 48.9       49.1       46.1
+  pico |PWM - media|              144        159         99
+  PWM saturado [%]                0.1        0.0        0.0
+  desvio de w_hat [rad/s]        2.89       2.90       2.71
+RMSE de w(t) contra el banco (% del rango 75 rad/s): L 0.50 %, R 0.50 %
+escalon         lin | tr ms L / R / sim     | Mp %  L / R / sim    
+  0.0 ->  15.0    0 |    20 /    20 /    16 |   4.7 /   4.7 /   1.0
+ 15.0 ->  30.0    0 |    14 /    16 /    14 |   2.0 /   5.7 /   2.0
+ 30.0 ->  45.0    0 |    16 /    18 /    16 |   3.0 /   3.0 /   2.9
+ 45.0 ->  30.0    1 |    12 /    12 /    12 |   1.8 /   5.5 /   1.8
+ 30.0 ->  15.0    1 |    12 /    12 /    12 |   2.8 /   2.8 /   2.8
+ 15.0 ->   0.0    1 |    12 /    12 /    14 |   0.0 /   0.0 /   0.0
+  0.0 -> -15.0    0 |    14 /    22 /    22 |   4.7 /   1.1 /   1.0
+-15.0 -> -30.0    0 |    14 /    14 /    18 |   2.3 /   2.3 /   2.0
+-30.0 ->  30.0    0 |    28 /    28 /    26 |   1.4 /   0.5 /   0.5
+ 30.0 ->   0.0    0 |    16 /    16 /    16 |   0.0 /   0.0 /   0.0
+promedio de los escalones lineales: tr 12 / 12 / 13 ms; Mp 1.5 / 2.8 / 1.5 %
+
+--- M8L_N20_ts2_td5_02: N = 20, aire, V_bat 8.26 V, Ts 2 ms (medido 2.00), Kp 0.564, Ki 14.4 (Ti 39.2 ms, tau_d eq. 5.0 ms), piaw 1 ---
+control firmware: max |w_fw - diff(p)| = 0.00999 (L), 0.00999 (R) rad/s
+analitico: 1 cuenta de diferencia = 5.61 rad/s de rueda = 97.7 de PWM
+ondulacion en regimen               L          R      banco
+  desvio del PWM                 49.7       49.6       46.1
+  pico |PWM - media|              158        159         99
+  PWM saturado [%]                0.0        0.0        0.0
+  desvio de w_hat [rad/s]        2.93       2.92       2.71
+RMSE de w(t) contra el banco (% del rango 75 rad/s): L 0.49 %, R 0.52 %
+escalon         lin | tr ms L / R / sim     | Mp %  L / R / sim    
+  0.0 ->  15.0    0 |    18 /    20 /    16 |   1.0 /   1.0 /   1.0
+ 15.0 ->  30.0    0 |    14 /    14 /    14 |   2.2 /   2.2 /   2.0
+ 30.0 ->  45.0    0 |    18 /    18 /    16 |   3.0 /   2.9 /   2.9
+ 45.0 ->  30.0    1 |    12 /    12 /    12 |   5.5 /   5.5 /   1.8
+ 30.0 ->  15.0    1 |    12 /    12 /    12 |   2.9 /   2.8 /   2.8
+ 15.0 ->   0.0    1 |    12 /    12 /    14 |   3.7 /   0.0 /   0.0
+  0.0 -> -15.0    0 |    16 /    16 /    22 |   4.7 /   4.7 /   1.0
+-15.0 -> -30.0    0 |    14 /    14 /    18 |   2.0 /   5.7 /   2.0
+-30.0 ->  30.0    0 |    26 /    26 /    26 |   0.5 /   1.4 /   0.5
+ 30.0 ->   0.0    0 |    16 /    16 /    16 |   0.0 /   0.0 /   0.0
+promedio de los escalones lineales: tr 12 / 12 / 13 ms; Mp 4.1 / 2.8 / 1.5 %
+
+--- M8L_N20_ts1_td10_01: N = 20, aire, V_bat 8.26 V, Ts 1 ms (medido 1.00), Kp 0.282, Ki 7.21 (Ti 39.1 ms, tau_d eq. 10.0 ms), piaw 1 ---
+control firmware: max |w_fw - diff(p)| = 0.00997 (L), 0.00997 (R) rad/s
+analitico: 1 cuenta de diferencia = 11.22 rad/s de rueda = 97.7 de PWM
+ondulacion en regimen               L          R      banco
+  desvio del PWM                 45.4       45.6       46.3
+  pico |PWM - media|              129         98         99
+  PWM saturado [%]                0.0        0.0        0.0
+  desvio de w_hat [rad/s]        5.31       5.33       5.41
+RMSE de w(t) contra el banco (% del rango 75 rad/s): L 0.57 %, R 0.58 %
+escalon         lin | tr ms L / R / sim     | Mp %  L / R / sim    
+  0.0 ->  15.0    1 |    31 /    32 /    30 |   4.7 /   1.0 /   1.0
+ 15.0 ->  30.0    1 |    21 /    21 /    22 |   2.0 /   2.1 /   2.0
+ 30.0 ->  45.0    0 |    30 /    26 /    26 |   3.0 /   3.0 /   2.9
+ 45.0 ->  30.0    1 |    22 /    22 /    22 |   1.8 /   1.8 /   1.8
+ 30.0 ->  15.0    1 |    23 /    21 /    22 |   2.8 /   2.8 /   2.8
+ 15.0 ->   0.0    1 |    23 /    21 /    23 |   0.0 /   0.0 /   0.0
+  0.0 -> -15.0    1 |    35 /    44 /    33 |   1.2 /   1.2 /   1.0
+-15.0 -> -30.0    1 |    21 /    21 /    22 |   2.0 /   2.0 /   2.0
+-30.0 ->  30.0    0 |    39 /    42 /    39 |   0.5 /   0.5 /   0.5
+ 30.0 ->   0.0    1 |    22 /    21 /    22 |   0.0 /   0.0 /   0.0
+promedio de los escalones lineales: tr 25 / 25 / 24 ms; Mp 1.8 / 1.4 / 1.3 %
+
+=== Resumen (M8_noche_ensayos.csv) ===
+           archivo           Ts_ms    tau_d_ms     dpwm     pwm_std_L    pwm_std_R    pwm_std_sim    what_std_L    what_std_R    what_std_sim     tr_L      tr_R     tr_sim     Mp_L      Mp_R     Mp_sim    rmse_L     rmse_R 
+    _____________________    _____    ________    ______    _________    _________    ___________    __________    __________    ____________    ______    ______    ______    ______    ______    ______    _______    _______
+
+    "M8L_N20_ts5_td10_01"      5       10.016     19.536     11.505       11.722        8.7326          1.406        1.4319         1.0715       17.778    18.334    17.222    2.3292    3.5682    3.1465    0.58735    0.61799
+    "M8L_N20_ts5_td7_01"       5        7.009     27.918     17.603       17.537        12.809         1.5063        1.5017         1.0945       12.859    12.144    13.571    7.3699    6.8384    8.9685    0.57551    0.53242
+    "M8L_N20_ts5_td7_02"       5        7.009     27.918     18.159       18.279        12.809         1.5565        1.5652         1.0945       12.142    12.857    13.571    8.4326    7.3692    8.9685     0.6764    0.64506
+    "M8L_N20_ts5_td5_01"       5       5.0082     39.072     29.573       30.919        19.986         1.8138        1.8986         1.2241       9.9993    9.9993        10    13.977    12.733    15.227     0.9927    0.87826
+    "M8L_N20_ts5_td5_02"       5       5.0082     39.072     30.314       29.634        19.996         1.8605         1.817         1.2273       10.001    10.001        10    15.224    11.485     13.98    0.54551    0.58082
+    "M8L_N20_ts2_td10_01"      2       10.016     48.839     23.301       23.504        22.479         2.7446        2.7686          2.649       22.222     23.11    22.889    1.9352    2.3485    1.4843    0.64497    0.69948
+    "M8L_N20_ts2_td10_02"      2       10.016     48.839     23.174       23.204        22.479         2.7307         2.733          2.649       22.662    23.328    22.889     2.355     1.543    1.4843    0.51094    0.54104
+    "M8L_N20_ts2_td5_01"       2       5.0082     97.679     48.865        49.14        46.063         2.8893        2.8958         2.7139           12        12    12.667    1.5167    2.7652    1.5136    0.50345    0.50004
+    "M8L_N20_ts2_td5_02"       2       5.0082     97.679     49.729       49.604        46.063         2.9307        2.9223         2.7139           12        12    12.667    4.0752    2.7677    1.5136    0.48789    0.52333
+    "M8L_N20_ts1_td10_01"      1       10.016     97.679      45.43       45.639         46.28         5.3056        5.3328         5.4057        24.75    25.375      24.5    1.8111    1.3522    1.3024    0.57004     0.5822
+

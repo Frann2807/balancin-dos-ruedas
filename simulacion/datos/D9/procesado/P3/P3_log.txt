@@ -1,0 +1,44 @@
+P3 04-Dec-2026 12:04:23. N = 20, V_bat 8.20 V, observador; LQR B (k perfil 1) + fv 25; PD de D9 sin filtro. 2 cifras significativas.
+
+1) Lineal contra no lineal, theta0 = 10 grados, 6 s
+   LQR B + fv 25  | theta max lin 10 / nl 10 grados | x max lin 21 / nl 26 mm | PWM max lin 100 (equiv.) / nl 120 | dif. RMS de theta: primer segundo 0,67, ultimos 3 s NaN grados; nl: theta +-1,4 en regimen (lin: 0,0027)
+   PD + posicion  | theta max lin 10 / nl 10 grados | x max lin 16 / nl 38 mm | PWM max lin 150 (equiv.) / nl 160 | dif. RMS de theta: primer segundo 0,67, ultimos 3 s NaN grados; nl: theta +-2,4 en regimen (lin: 0,059)
+
+2) Arranque desde theta0 (quieto), 6 s; no lineal con angmax 30 (como el robot)
+   control          th0 | lineal: x max / PWM eq. max | no lineal: resultado, x max, PWM max, satura
+   LQR B + fv 25      5 | x    11 mm, PWM    51     | balancea  x    15 mm, PWM   80, sat 0 %
+   LQR B + fv 25     10 | x    21 mm, PWM   100     | balancea  x    26 mm, PWM  120, sat 0 %
+   LQR B + fv 25     15 | x    32 mm, PWM   150     | balancea  x    35 mm, PWM  190, sat 0 %
+   LQR B + fv 25     20 | x    43 mm, PWM   200     | balancea  x    46 mm, PWM  240, sat 0 %
+   LQR B + fv 25     25 | x    54 mm, PWM   250     | balancea  x    60 mm, PWM  260, sat 0,17 %
+   PD + posicion      5 | x   8,2 mm, PWM    75     | balancea  x    37 mm, PWM   79, sat 0 %
+   PD + posicion     10 | x    16 mm, PWM   150     | balancea  x    38 mm, PWM  160, sat 0 %
+   PD + posicion     15 | x    24 mm, PWM   220     | balancea  x    53 mm, PWM  230, sat 0 %
+   PD + posicion     20 | x    33 mm, PWM   300     | balancea  x    52 mm, PWM  260, sat 0,43 %
+   PD + posicion     25 | x    41 mm, PWM   370     | balancea  x    59 mm, PWM  260, sat 0,47 %
+   (lineal: continuo = no lineal, punteado = lineal; el lineal siempre estabiliza: no tiene saturacion)
+   limite de theta0 (no lineal, angmax 30): LQR B + fv 25 entre 28 y 30 grados
+   limite de theta0 (no lineal, angmax 80): LQR B + fv 25 entre 74 y 76 grados
+   limite de theta0 (no lineal, angmax 30): PD + posicion entre 28 y 30 grados
+   limite de theta0 (no lineal, angmax 80): PD + posicion entre 74 y 76 grados
+
+3) Empujon creciente (50 ms en t = 1 s, desde la vertical, 5 s), no lineal con angmax 30; lineal: escala con el impulso
+   LQR B + fv 25  lineal, por mN s: theta max 0,74 grados, x max 2,5 mm, PWM eq. 6,8 (llega a 255 con 38 mN s)
+   LQR B + fv 25    10 mN s: balancea  theta max   6,6 grados, x max    28 mm, PWM max   85, sat 0 %
+   LQR B + fv 25    20 mN s: balancea  theta max    14 grados, x max    53 mm, PWM max  130, sat 0 %
+   LQR B + fv 25    30 mN s: balancea  theta max    21 grados, x max    78 mm, PWM max  180, sat 0 %
+   LQR B + fv 25    40 mN s: balancea  theta max    29 grados, x max   100 mm, PWM max  230, sat 0 %
+   LQR B + fv 25    50 mN s: balancea  theta max    36 grados, x max   130 mm, PWM max  260, sat 0,47 %
+   LQR B + fv 25    60 mN s: balancea  theta max    44 grados, x max   150 mm, PWM max  260, sat 0,57 %
+   LQR B + fv 25    70 mN s: CAE 1,18s theta max    51 grados, x max   180 mm, PWM max  260, sat 8,5 %
+   LQR B + fv 25  limite de theta_d0 (desde la vertical, angmax 30): entre 11 y 12 rad/s
+   PD + posicion  lineal, por mN s: theta max 0,70 grados, x max 2,6 mm, PWM eq. 7,2 (llega a 255 con 35 mN s)
+   PD + posicion    10 mN s: balancea  theta max   7,3 grados, x max    57 mm, PWM max   93, sat 0 %
+   PD + posicion    20 mN s: balancea  theta max    14 grados, x max    73 mm, PWM max  150, sat 0 %
+   PD + posicion    30 mN s: balancea  theta max    21 grados, x max    89 mm, PWM max  220, sat 0 %
+   PD + posicion    40 mN s: balancea  theta max    28 grados, x max   110 mm, PWM max  260, sat 0,25 %
+   PD + posicion    50 mN s: balancea  theta max    35 grados, x max   130 mm, PWM max  260, sat 0,50 %
+   PD + posicion    60 mN s: balancea  theta max    42 grados, x max   150 mm, PWM max  260, sat 0,59 %
+   PD + posicion    70 mN s: balancea  theta max    47 grados, x max   190 mm, PWM max  260, sat 0,75 %
+   PD + posicion    80 mN s: CAE 1,06s theta max    11 grados, x max    27 mm, PWM max  260, sat 12 %
+   PD + posicion  limite de theta_d0 (desde la vertical, angmax 30): entre 11 y 12 rad/s

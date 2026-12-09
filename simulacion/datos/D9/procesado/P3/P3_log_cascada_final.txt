@@ -1,0 +1,9 @@
+P3 cascada final 04-Dec-2026 18:40:35
+
+Robot, t = 5-20 s: desvio de theta, x min/max, desvio del PWM
+   Cascada (perfil final)   (perfil4_01): theta sd 0,42 grados, x -1,9 / 1,9 mm, PWM sd 12
+   LQR directo B + fv 25    (perfil1_fv25_01): theta sd 0,66 grados, x -17 / 20 mm, PWM sd 17
+
+Yaw (psi de los encoders, r_w (alpha_R - alpha_L)/d_w; sin el giro z, el patinamiento no se ve)
+   cascada_girar_01      : psi final -0,013 grados (ultimos 3 s: -0,28 a 0,19), |psi| max 90 grados en t = 9,0 s; x final 0,12 mm
+   cascada_secuencia_01  : psi final -90 grados (ultimos 3 s: -90 a -90), |psi| max 90 grados en t = 12 s; x final 600 mm

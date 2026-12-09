@@ -1,0 +1,9 @@
+archivo,condicion,fecha,nota,excluir
+E2_parado_01.csv,parado,2026-12-02,"apoyado contra la pared, levemente inclinado (angulo no medido); comp 0, tlmdiv 1; V_bat 8,26 V",0
+E2_parado_02.csv,parado,2026-12-02,"idem",0
+E2_parado_03.csv,parado,2026-12-02,"perturbacion desde t = 30 s (picos de -17 a +2,5 deg): usar solo 0-30 s",0
+E2_mesa_01.csv,acostado,2026-12-02,"acostado en el suelo en su posicion natural (ruedas y borde del soporte de la bateria apoyados); angulo real no medido",0
+E2_inclinado_01.csv,inclinado,2026-12-02,"control de que es el acelerometro: pared -11 deg, adelante ~+30, atras ~-35; desde t ~17 s acostado (-94,6, igual que E2_mesa)",0
+E2_colgado_01.csv,colgado,2026-12-02,"sin ruedas, apoyado sobre la cara plana del eje en D (no la parte redonda): sirve para el ruido, NO para el offset; motores sin comandos",0
+E2_colgado_02.csv,colgado,2026-12-02,"idem",0
+E2_colgado_redondo_01.csv,colgado,2026-12-02,"sin ruedas, sobre la parte redonda del eje (confirmado por Francisco); quieto los 90 s: AA 183,73 +- 0,27 deg",0

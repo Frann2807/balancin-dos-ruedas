@@ -1,0 +1,13 @@
+raiz = fullfile(fileparts(mfilename('fullpath')), '..', '..', '..');
+cd(raiz); addpath('scripts','scripts/control','scripts/validacion','scripts/sensores', fileparts(mfilename('fullpath')));
+config_N = 20; variables_silencio = true; run('variables.m');
+S = load('datos/F3/diseno_F3.mat'); D = S.DD.N20;
+K = [-13.5293 -11.6908 -18.0968 -1.26778]*1.669631;
+dv = drv; dv.V_bat = 7.97; deg = pi/180; M = {};
+b = struct('drv', dv);
+o = simular_D9(D, 'lqr', 'obs', struct('t_fin', 0.1)); disp(fieldnames(o)');
+M{end+1} = corrida_f4(D, K, b, 'base');
+c = b; c.juego_L = 5.6*deg; c.juego_R = 5.6*deg; m2 = mot; m2.J = mot.J/4; c.mot = m2; M{end+1} = corrida_f4(D, K, c, 'juego x2 + J/4');
+c = b; c.juego_L = 5.6*deg; c.juego_R = 5.6*deg; M{end+1} = corrida_f4(D, K, c, 'juego x2');
+c = b; c.k_c = 0.2; c.c_c = 0.5*sqrt(0.2*J_m*N^2); M{end+1} = corrida_f4(D, K, c, 'contacto k_c 0,2 z 0,25');
+save(fullfile(raiz, 'datos', 'F4', 'procesado', 'F4_vibracion_lote3.mat'), 'M');

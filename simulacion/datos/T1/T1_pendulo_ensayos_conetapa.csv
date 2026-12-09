@@ -1,0 +1,11 @@
+archivo,pivote,s_mm,resolucion_s_mm,columna,nota,excluir,apoyo,d_eje_mm,D_ag_mm,res_mm,ruedas
+T1_pendulo_eje_conetapa_01.csv,eje,0,0.02,tasa_rad_s,"30/11, con etapa 1:2; colgado del eje de las ruedas, ruedas en el aire; BG -1,8761 dps",0,agujero,2.907,4.867,0.02,1
+T1_pendulo_eje_conetapa_02.csv,eje,0,0.02,tasa_rad_s,,0,agujero,2.907,4.867,0.02,1
+T1_pendulo_eje_conetapa_03.csv,eje,0,0.02,tasa_rad_s,,0,agujero,2.907,4.867,0.02,1
+T1_pendulo_eje_conetapa_04.csv,eje,0,0.02,tasa_rad_s,,0,agujero,2.907,4.867,0.02,1
+T1_pendulo_eje_conetapa_05.csv,eje,0,0.02,tasa_rad_s,,0,agujero,2.907,4.867,0.02,1
+T1_pendulo_eje_conetapa_canto_01.csv,eje,0,0.02,tasa_rad_s,"30/11, con etapa rearmada; tornillos M3 sobre el canto plano de dos PCB; suelta desde ~10 deg, 60 s",0,canto,2.907,0,0.02,1
+T1_pendulo_eje_conetapa_canto_02.csv,eje,0,0.02,tasa_rad_s,"suelta desde ~7 deg",0,canto,2.907,0,0.02,1
+T1_pendulo_eje_conetapa_canto_03.csv,eje,0,0.02,tasa_rad_s,"suelta desde ~5 deg",0,canto,2.907,0,0.02,1
+T1_pendulo_eje_conetapa_canto_04.csv,eje,0,0.02,tasa_rad_s,"suelta desde ~3 deg",0,canto,2.907,0,0.02,1
+T1_pendulo_eje_conetapa_canto_05.csv,eje,0,0.02,tasa_rad_s,"suelta desde ~2 deg",0,canto,2.907,0,0.02,1

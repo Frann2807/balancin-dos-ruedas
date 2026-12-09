@@ -1,0 +1,25 @@
+P3 arranque y amplitudes, cascada 06-Dec-2026 13:24:13. 2 cifras significativas.
+
+A) Arranque (primeros 6 s): theta0 al armar | x max [mm] robot / no lineal / lineal | PWM max | tiempo saturado [s]
+   cascada_arranque10_02    11 grados (thd0 -0,15 rad/s) | x 42 / 22 / 22 | PWM 160 / 150 / 140 | sat 0 / 0 / 0
+   cascada_arranque15_01    16 grados (thd0 -0,059 rad/s) | x 51 / 34 / 33 | PWM 230 / 220 / 220 | sat 0 / 0 / 0
+   cascada_arranque20_01    21 grados (thd0 -0,096 rad/s) | x 59 / 49 / 44 | PWM 260 / 260 / 290 | sat 0,010 / 0,0050 / 0,0050
+
+B1) Barrido de theta0 (quieto, 6 s), cascada: no lineal (angmax 30) | lineal
+    5 grados: balancea  x max 12 mm, PWM max 69, sat 0 s | lineal: x max 11 mm, PWM eq. 70
+   10 grados: balancea  x max 21 mm, PWM max 140, sat 0 s | lineal: x max 21 mm, PWM eq. 140
+   15 grados: balancea  x max 33 mm, PWM max 210, sat 0 s | lineal: x max 32 mm, PWM eq. 210
+   20 grados: balancea  x max 49 mm, PWM max 260, sat 0,0050 s | lineal: x max 43 mm, PWM eq. 280
+   25 grados: balancea  x max 63 mm, PWM max 260, sat 0,010 s | lineal: x max 53 mm, PWM eq. 350
+   limite de theta0 (angmax 30): entre 30 y Inf grados
+
+B2) Empujon creciente (50 ms en t = 1 s, desde la vertical, 5 s), cascada, no lineal | lineal por mN s
+   lineal, por mN s: theta max 0,38 grados, x max 2,9 mm, PWM eq. 13 (llega a 255 con 19 mN s)
+    10 mN s: balancea  theta max 7,1 grados, x max 28 mm, PWM max 98, sat 0 s
+    20 mN s: balancea  theta max 15 grados, x max 56 mm, PWM max 140, sat 0 s
+    30 mN s: balancea  theta max 22 grados, x max 82 mm, PWM max 180, sat 0 s
+    40 mN s: balancea  theta max 30 grados, x max 110 mm, PWM max 240, sat 0 s
+    50 mN s: balancea  theta max 37 grados, x max 130 mm, PWM max 260, sat 0,015 s
+    60 mN s: balancea  theta max 44 grados, x max 170 mm, PWM max 260, sat 0,050 s
+    70 mN s: CAE 1,20s theta max 49 grados, x max 190 mm, PWM max 260, sat 0,090 s
+   limite de theta_d0 (desde la vertical): entre 11 y 12 rad/s

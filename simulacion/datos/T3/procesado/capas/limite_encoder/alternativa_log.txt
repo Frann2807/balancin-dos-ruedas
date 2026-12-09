@@ -1,0 +1,44 @@
+
+===== D6: estimador M/T frente a la diferencia de cuentas (01-Dec-2026 16:44:36) =====
+
+1) sim_pi_rapido (dif) contra el banco D6, N = 20, aire
+   Ts  tau_d | desvio PWM banco/rapido  | desvio w banco/rapido    | tau63 [ms] banco/rapido 
+  5 ms   10 ms |       10.5 / 9.0         |      0.354 / 0.317       |        7.8 / 7.7        
+  5 ms    5 ms |       21.3 / 24.1        |      0.762 / 0.841       |        6.0 / 6.0        
+  2 ms   10 ms |       24.8 / 25.3        |      0.322 / 0.333       |        7.8 / 7.8        
+  1 ms   20 ms |       17.8 / 18.4        |      0.129 / 0.128       |       19.0 / 19.0       
+
+2) Desvio del PWM en regimen [cuentas] (N = 20, aire). Columnas: dif, dif no unif., M/T, M/T no unif.
+Ts = 5 ms
+  tau_d 40 ms: PWM    1.9    3.0    0.4    2.1 | w real  0.086  0.108  0.026  0.066 rad/s | sat   0   0   0   0 %
+  tau_d 30 ms: PWM    2.7    4.4    0.4    2.8 | w real  0.105  0.145  0.018  0.092 rad/s | sat   0   0   0   0 %
+  tau_d 20 ms: PWM    4.0    6.9    0.4    4.3 | w real  0.143  0.219  0.017  0.127 rad/s | sat   0   0   0   0 %
+  tau_d 15 ms: PWM    5.9    8.2    0.4    5.9 | w real  0.216  0.277  0.020  0.182 rad/s | sat   0   0   0   0 %
+  tau_d 10 ms: PWM    9.0   13.2    0.4    8.6 | w real  0.317  0.416  0.017  0.278 rad/s | sat   0   0   0   0 %
+  tau_d  7 ms: PWM   15.6   20.4    0.4   13.0 | w real  0.564  0.653  0.020  0.417 rad/s | sat   0   0   0   0 %
+  tau_d  5 ms: PWM   24.1   28.7    0.4   20.5 | w real  0.841  0.918  0.018  0.614 rad/s | sat   0   0   0   0 %
+  tau_d  4 ms: PWM   33.0   43.4    0.4   28.5 | w real  1.207  1.497  0.017  0.875 rad/s | sat   0   0   0   0 %
+  tau_d  3 ms: PWM   61.8   79.5    1.5   37.5 | w real  2.233  2.739  0.064  1.172 rad/s | sat   1   3   0   0 %
+  tau_d  2 ms: PWM  161.9  145.0  158.2  150.1 | w real  5.882  5.176  5.690  5.512 rad/s | sat  37  29  42  29 %
+Ts = 2 ms
+  tau_d 40 ms: PWM    4.8    7.5    0.4    5.0 | w real  0.085  0.097  0.009  0.068 rad/s | sat   0   0   0   0 %
+  tau_d 30 ms: PWM    6.6   10.1    0.4    6.5 | w real  0.100  0.130  0.008  0.094 rad/s | sat   0   0   0   0 %
+  tau_d 20 ms: PWM    9.2   14.8    0.4    8.9 | w real  0.138  0.189  0.007  0.135 rad/s | sat   0   0   0   0 %
+  tau_d 15 ms: PWM   15.6   20.0    0.4   12.1 | w real  0.209  0.261  0.007  0.179 rad/s | sat   0   0   0   0 %
+  tau_d 10 ms: PWM   25.3   31.6    0.4   20.9 | w real  0.333  0.416  0.008  0.290 rad/s | sat   0   0   0   0 %
+  tau_d  7 ms: PWM   34.1   43.2    0.4   28.4 | w real  0.463  0.563  0.008  0.412 rad/s | sat   0   0   0   0 %
+  tau_d  5 ms: PWM   53.0   65.1    0.4   41.9 | w real  0.681  0.871  0.008  0.596 rad/s | sat   0   0   0   0 %
+  tau_d  4 ms: PWM   67.6   76.6    0.4   53.3 | w real  0.897  1.131  0.008  0.851 rad/s | sat   0   2   0   0 %
+  tau_d  3 ms: PWM   76.0  108.0    0.5   75.4 | w real  1.111  1.570  0.008  1.230 rad/s | sat   9  18   0   2 %
+  tau_d  2 ms: PWM   94.7  143.4    0.6  110.8 | w real  1.422  2.204  0.010  1.835 rad/s | sat   8  33   0  14 %
+Ts = 1 ms
+  tau_d 40 ms: PWM    9.4   13.6    0.4    8.1 | w real  0.078  0.097  0.010  0.084 rad/s | sat   0   0   0   0 %
+  tau_d 30 ms: PWM   12.4   17.6    0.4   10.3 | w real  0.091  0.129  0.008  0.081 rad/s | sat   0   0   0   0 %
+  tau_d 20 ms: PWM   18.4   26.0    0.4   15.6 | w real  0.128  0.185  0.008  0.124 rad/s | sat   0   0   0   0 %
+  tau_d 15 ms: PWM   29.2   35.4    0.4   21.2 | w real  0.191  0.257  0.009  0.173 rad/s | sat   0   0   0   0 %
+  tau_d 10 ms: PWM   48.2   54.4    0.4   32.0 | w real  0.297  0.391  0.009  0.252 rad/s | sat   0   0   0   0 %
+  tau_d  7 ms: PWM   54.5   78.7    0.4   45.0 | w real  0.398  0.568  0.009  0.398 rad/s | sat   3   5   0   0 %
+  tau_d  5 ms: PWM   73.2  102.4    0.4   65.6 | w real  0.489  0.769  0.009  0.543 rad/s | sat   5  15   0   0 %
+  tau_d  4 ms: PWM   88.0  124.0    0.6   83.5 | w real  0.563  0.967  0.007  0.738 rad/s | sat   8  22   0   1 %
+  tau_d  3 ms: PWM  141.5  148.4    0.7   98.6 | w real  0.681  1.172  0.007  0.938 rad/s | sat  30  32   0  12 %
+  tau_d  2 ms: PWM  198.4  202.4    0.9  134.8 | w real  0.996  1.572  0.007  1.201 rad/s | sat  75  77   0  20 %

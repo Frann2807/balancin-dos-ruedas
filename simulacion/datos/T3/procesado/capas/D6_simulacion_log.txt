@@ -1,0 +1,248 @@
+
+===== D6: PI en el banco no lineal (01-Dec-2026 00:26:15) =====
+
+N = 20, aire (V_bat 7.5 V, Kp 0.282, Ki 7.21, Ts 5 ms); PWM saturado 1 % del tiempo
+  escalon     t0 satura |   Mp[%]  tr[ms] ts5[ms]     ess |  Mp_med  tr_med  ts_med | r/s de rueda
+   0->20     0.60      0 |     3.0      10      15   -0.02 |     3.8      20      20
+  20->40     1.20      1 |     2.8      10      50    0.02 |     4.8      20      50
+  40->60     1.80      1 |     3.4      35      70    0.02 |     2.9      45     595
+  60->40     2.40      0 |     6.1      10      30    0.01 |    51.3      15     600
+  40->0      3.00      1 |     0.1      15      45    0.06 |     0.0      20      50
+   0->-40    3.60      1 |     1.7      35      75   -0.01 |    26.2      45     595
+ -40->40     4.20      1 |     0.9      50      80   -0.02 |    13.1      45     590
+  40->0      4.80      1 |     0.0      10      55    0.03 |     0.0      20      40
+Regimen: desvio de w real 0.32 rad/s (14.4 % de una cuenta/ciclo); desvio del PWM 8.2
+
+N = 20, carrito (V_bat 7.5 V, Kp 0.282, Ki 7.21, Ts 5 ms); PWM saturado 1 % del tiempo
+  escalon     t0 satura |   Mp[%]  tr[ms] ts5[ms]     ess |  Mp_med  tr_med  ts_med | r/s de rueda
+   0->20     0.60      0 |     9.4      20      85   -0.02 |     9.4      30      90
+  20->40     1.20      0 |    12.6      20      85    0.00 |    13.2      25      80
+  40->60     1.80      1 |     3.9      30      45    0.02 |     5.7      40      70
+  60->40     2.40      0 |    10.5      20     100   -0.00 |    51.3      25     600
+  40->0      3.00      1 |     2.5      25      30   -0.03 |     2.8      30      35
+   0->-40    3.60      1 |     2.4      40      50   -0.00 |    26.2      40     595
+ -40->40     4.20      1 |     0.4      60      75   -0.01 |    13.1      45     590
+  40->0      4.80      1 |     2.8      25      35   -0.03 |     2.8      30      40
+Regimen: desvio de w real 0.17 rad/s (7.5 % de una cuenta/ciclo); desvio del PWM 7.9
+
+N = 40, aire (V_bat 7.5 V, Kp 0.527, Ki 14.4, Ts 5 ms); PWM saturado 1 % del tiempo
+  escalon     t0 satura |   Mp[%]  tr[ms] ts5[ms]     ess |  Mp_med  tr_med  ts_med | r/s de rueda
+   0->10     0.60      0 |     3.0      10      15   -0.00 |     3.8      20      20
+  10->20     1.20      0 |     5.7      10      30   -0.01 |     4.8      15      20
+  20->30     1.80      1 |     3.5      15      40    0.00 |     2.9      20     595
+  30->20     2.40      0 |     7.1      10      35   -0.01 |    51.3      20     600
+  20->0      3.00      0 |     2.8      10      10    0.00 |     1.4      15      20
+   0->-20    3.60      1 |     1.2      30      60   -0.01 |    26.2      40     595
+ -20->20     4.20      1 |     0.6      40      65   -0.00 |    13.1      45     590
+  20->0      4.80      1 |     0.0      15      45    0.01 |     0.0      20      50
+Regimen: desvio de w real 0.16 rad/s (14.1 % de una cuenta/ciclo); desvio del PWM 7.8
+
+N = 40, carrito (V_bat 7.5 V, Kp 0.527, Ki 14.4, Ts 5 ms); PWM saturado 1 % del tiempo
+  escalon     t0 satura |   Mp[%]  tr[ms] ts5[ms]     ess |  Mp_med  tr_med  ts_med | r/s de rueda
+   0->10     0.60      0 |     5.8      15      50   -0.00 |     3.8      20      25
+  10->20     1.20      0 |     8.0      15      50    0.00 |     7.6      20      45
+  20->30     1.80      1 |     2.2      30      60    0.00 |     2.9      40      65
+  30->20     2.40      0 |     8.0      15      60    0.00 |    51.3      20     600
+  20->0      3.00      1 |     0.1      20      25    0.01 |     0.0      25      30
+   0->-20    3.60      1 |     1.1      30      50   -0.00 |    26.2      40     595
+ -20->20     4.20      1 |     0.5      45      65    0.00 |    13.1      40     590
+  20->0      4.80      0 |     3.8      15      20   -0.01 |     2.8      20      30
+Regimen: desvio de w real 0.12 rad/s (10.3 % de una cuenta/ciclo); desvio del PWM 7.2
+
+===== Velocidad baja (aire) =====
+N = 20, r = 4.49 rad/s (2 cuentas/ciclo): media 4.49, desvio w real 0.33 rad/s (7 %), PWM 20 +- 9.9
+N = 20, r = 8.98 rad/s (4 cuentas/ciclo): media 8.97, desvio w real 0.33 rad/s (4 %), PWM 30 +- 9.9
+N = 40, r = 2.24 rad/s (2 cuentas/ciclo): media 2.24, desvio w real 0.17 rad/s (7 %), PWM 18 +- 9.7
+N = 40, r = 4.49 rad/s (4 cuentas/ciclo): media 4.49, desvio w real 0.17 rad/s (4 %), PWM 30 +- 9.7
+
+===== D6: PI en el banco no lineal (01-Dec-2026 00:27:50) =====
+
+N = 20, aire (V_bat 7.5 V, Kp 0.282, Ki 7.21, Ts 5 ms); PWM saturado 0 % del tiempo
+  escalon     t0 satura |   Mp[%]  tr[ms] ts5[ms]     ess |  Mp_med  tr_med  ts_med | r/s de rueda
+   0->15     0.50      0 |     4.6      10      50   -0.00 |     4.7      20      20
+  15->30     1.00      0 |     9.6      10      30   -0.02 |     5.7      15      30
+  30->45     1.50      0 |     5.7      10     265    0.00 |     2.9      15      20
+  45->30     2.00      0 |     5.7      10      30   -0.02 |     5.5      15      35
+  30->15     2.50      0 |     6.3      10      30    0.02 |    25.2      15     445
+  15->0      3.00      0 |     1.0      10      15    0.01 |     0.0      20      25
+   0->-15    3.50      0 |     4.5      10      15    0.03 |    27.2      15     475
+ -15->-30    4.00      0 |     9.4      10      40    0.02 |    58.1      15     475
+ -30->30     4.50      1 |     1.0      50      75   -0.02 |    12.6      60     470
+  30->0      5.00      0 |     0.5      10      15    0.00 |     0.0      15      20
+Regimen: desvio de w real 0.32 rad/s (14.3 % de una cuenta/ciclo); desvio del PWM 9.7
+
+N = 20, carrito (V_bat 7.5 V, Kp 0.282, Ki 7.21, Ts 5 ms); PWM saturado 0 % del tiempo
+  escalon     t0 satura |   Mp[%]  tr[ms] ts5[ms]     ess |  Mp_med  tr_med  ts_med | r/s de rueda
+   0->15     0.50      0 |     9.7      20      90    0.02 |     8.5      30      75
+  15->30     1.00      0 |    12.7      20      95   -0.01 |    13.2      25     100
+  30->45     1.50      0 |    12.8      20     100    0.02 |    14.2      25     105
+  45->30     2.00      0 |    11.9      20     105    0.00 |    13.0      25     115
+  30->15     2.50      0 |    11.9      20      90   -0.01 |    25.2      25     445
+  15->0      3.00      0 |     0.3      20      25   -0.03 |     3.7      20      30
+   0->-15    3.50      0 |    13.3      20     110   -0.01 |    38.4      20     475
+ -15->-30    4.00      0 |    12.5      20      95    0.00 |    58.1      25     475
+ -30->30     4.50      1 |     0.8      50      65    0.01 |    12.6      55     470
+  30->0      5.00      0 |     7.3      20      70   -0.03 |     7.5      25      75
+Regimen: desvio de w real 0.16 rad/s (7.2 % de una cuenta/ciclo); desvio del PWM 9.1
+
+N = 40, aire (V_bat 7.5 V, Kp 0.527, Ki 14.4, Ts 5 ms); PWM saturado 0 % del tiempo
+  escalon     t0 satura |   Mp[%]  tr[ms] ts5[ms]     ess |  Mp_med  tr_med  ts_med | r/s de rueda
+   0->7.5    0.50      0 |     4.4      10      15    0.01 |     4.7      20      20
+ 7.5->15     1.00      0 |     9.6      10      30   -0.00 |     5.7      15      30
+  15->22.5   1.50      0 |     5.5      10     365   -0.01 |     2.9      15      15
+22.5->15     2.00      0 |     8.0      10      30   -0.00 |     5.5      15      35
+  15->7.5    2.50      0 |     6.8      10      40    0.01 |    28.9      15     445
+ 7.5->0      3.00      0 |     0.9      10      15    0.00 |     0.0      20      25
+   0->-7.5   3.50      0 |     4.0      10      40   -0.01 |    27.2      15     475
+-7.5->-15    4.00      0 |     8.9      10      30    0.01 |    54.3      15     475
+ -15->15     4.50      1 |     1.1      30      65   -0.00 |    12.6      30     470
+  15->0      5.00      0 |     3.3      10      15    0.00 |     1.9      15      20
+Regimen: desvio de w real 0.16 rad/s (14.1 % de una cuenta/ciclo); desvio del PWM 9.0
+
+N = 40, carrito (V_bat 7.5 V, Kp 0.527, Ki 14.4, Ts 5 ms); PWM saturado 0 % del tiempo
+  escalon     t0 satura |   Mp[%]  tr[ms] ts5[ms]     ess |  Mp_med  tr_med  ts_med | r/s de rueda
+   0->7.5    0.50      0 |     5.1      15      65    0.01 |     4.7      25      25
+ 7.5->15     1.00      0 |     8.5      15      60   -0.01 |     9.4      20      65
+  15->22.5   1.50      0 |     6.9      15      75   -0.00 |     6.7      20      65
+22.5->15     2.00      0 |    10.3      15      60   -0.01 |     9.3      20      65
+  15->7.5    2.50      0 |     9.0      15      70    0.01 |    28.9      20     445
+ 7.5->0      3.00      0 |     0.0      15      20   -0.00 |     0.0      20      25
+   0->-7.5   3.50      0 |     6.4      15      55    0.01 |    30.9      15     475
+-7.5->-15    4.00      0 |     7.7      15      60    0.01 |    54.3      20     475
+ -15->15     4.50      1 |     0.7      40      65   -0.01 |    13.6      45     470
+  15->0      5.00      0 |     2.5      15      20   -0.01 |     1.9      20      25
+Regimen: desvio de w real 0.12 rad/s (10.3 % de una cuenta/ciclo); desvio del PWM 8.5
+
+===== Velocidad baja (aire) =====
+N = 20, r = 4.49 rad/s (2 cuentas/ciclo): media 4.49, desvio w real 0.33 rad/s (7 %), PWM 20 +- 9.9
+N = 20, r = 8.98 rad/s (4 cuentas/ciclo): media 8.97, desvio w real 0.33 rad/s (4 %), PWM 30 +- 9.9
+N = 40, r = 2.24 rad/s (2 cuentas/ciclo): media 2.24, desvio w real 0.17 rad/s (7 %), PWM 18 +- 9.7
+N = 40, r = 4.49 rad/s (4 cuentas/ciclo): media 4.49, desvio w real 0.17 rad/s (4 %), PWM 30 +- 9.7
+
+===== D6: PI en el banco no lineal (01-Dec-2026 00:30:04) =====
+
+N = 20, aire (V_bat 7.5 V, Kp 0.282, Ki 7.21, Ts 5 ms); PWM saturado 0 % del tiempo
+  escalon     t0 satura |   Mp[%]  tr[ms] ts5[ms]     ess |  Mp_med  tr_med  ts_med | r/s de rueda
+   0->15     0.50      0 |     4.6      10      50   -0.00 |     4.7      20      20
+  15->30     1.00      0 |     9.6      10      30   -0.02 |     5.7      15      30
+  30->45     1.50      0 |     5.7      10     265    0.00 |     2.9      15      20
+  45->30     2.00      0 |     5.7      10      30   -0.02 |     5.5      15      35
+  30->15     2.50      0 |     6.3      10      30    0.02 |     2.8      15      20
+  15->0      3.00      0 |     1.0      10      15    0.01 |     0.0      20      20
+   0->-15    3.50      0 |     4.5      10      15    0.03 |     4.7      20      20
+ -15->-30    4.00      0 |     9.4      10      40    0.02 |     5.7      15      35
+ -30->30     4.50      1 |     1.0      50      75   -0.02 |     0.5      50      80
+  30->0      5.00      0 |     0.5      10      15    0.00 |     0.0      15      20
+Regimen: desvio de w real 0.32 rad/s (14.3 % de una cuenta/ciclo); desvio del PWM 9.7
+
+N = 20, carrito (V_bat 7.5 V, Kp 0.282, Ki 7.21, Ts 5 ms); PWM saturado 0 % del tiempo
+  escalon     t0 satura |   Mp[%]  tr[ms] ts5[ms]     ess |  Mp_med  tr_med  ts_med | r/s de rueda
+   0->15     0.50      0 |     9.7      20      90    0.02 |     8.5      30      75
+  15->30     1.00      0 |    12.7      20      95   -0.01 |    13.2      25     100
+  30->45     1.50      0 |    12.8      20     100    0.02 |    14.2      25     105
+  45->30     2.00      0 |    11.9      20     105    0.00 |    13.0      25     115
+  30->15     2.50      0 |    11.9      20      90   -0.01 |    10.2      25      95
+  15->0      3.00      0 |     0.3      20      25   -0.03 |     3.7      25      30
+   0->-15    3.50      0 |    13.3      20     110   -0.01 |    12.2      30      90
+ -15->-30    4.00      0 |    12.5      20      95    0.00 |    13.2      25     100
+ -30->30     4.50      1 |     0.8      50      65    0.01 |     0.5      50      70
+  30->0      5.00      0 |     7.3      20      70   -0.03 |     7.5      25      75
+Regimen: desvio de w real 0.16 rad/s (7.2 % de una cuenta/ciclo); desvio del PWM 9.1
+
+N = 40, aire (V_bat 7.5 V, Kp 0.527, Ki 14.4, Ts 5 ms); PWM saturado 0 % del tiempo
+  escalon     t0 satura |   Mp[%]  tr[ms] ts5[ms]     ess |  Mp_med  tr_med  ts_med | r/s de rueda
+   0->7.5    0.50      0 |     4.4      10      15    0.01 |     4.7      20      20
+ 7.5->15     1.00      0 |     9.6      10      30   -0.00 |     5.7      15      30
+  15->22.5   1.50      0 |     5.5      10     365   -0.01 |     2.9      15      15
+22.5->15     2.00      0 |     8.0      10      30   -0.00 |     5.5      15      35
+  15->7.5    2.50      0 |     6.8      10      40    0.01 |     6.5      15      35
+ 7.5->0      3.00      0 |     0.9      10      15    0.00 |     0.0      20      20
+   0->-7.5   3.50      0 |     4.0      10      40   -0.01 |     1.0      20      20
+-7.5->-15    4.00      0 |     8.9      10      30    0.01 |     5.7      15      30
+ -15->15     4.50      1 |     1.1      30      65   -0.00 |     0.5      35      65
+  15->0      5.00      0 |     3.3      10      15    0.00 |     1.9      15      20
+Regimen: desvio de w real 0.16 rad/s (14.1 % de una cuenta/ciclo); desvio del PWM 9.0
+
+N = 40, carrito (V_bat 7.5 V, Kp 0.527, Ki 14.4, Ts 5 ms); PWM saturado 0 % del tiempo
+  escalon     t0 satura |   Mp[%]  tr[ms] ts5[ms]     ess |  Mp_med  tr_med  ts_med | r/s de rueda
+   0->7.5    0.50      0 |     5.1      15      65    0.01 |     4.7      25      25
+ 7.5->15     1.00      0 |     8.5      15      60   -0.01 |     9.4      20      65
+  15->22.5   1.50      0 |     6.9      15      75   -0.00 |     6.7      20      65
+22.5->15     2.00      0 |    10.3      15      60   -0.01 |     9.3      20      65
+  15->7.5    2.50      0 |     9.0      15      70    0.01 |    10.2      20      75
+ 7.5->0      3.00      0 |     0.0      15      20   -0.00 |     0.0      20      25
+   0->-7.5   3.50      0 |     6.4      15      55    0.01 |     4.7      20      25
+-7.5->-15    4.00      0 |     7.7      15      60    0.01 |     5.7      20      65
+ -15->15     4.50      1 |     0.7      40      65   -0.01 |     0.5      45      70
+  15->0      5.00      0 |     2.5      15      20   -0.01 |     1.9      20      25
+Regimen: desvio de w real 0.12 rad/s (10.3 % de una cuenta/ciclo); desvio del PWM 8.5
+
+===== Velocidad baja (aire) =====
+N = 20, r = 4.49 rad/s (2 cuentas/ciclo): media 4.49, desvio w real 0.33 rad/s (7 %), PWM 19 +- 9.9
+N = 20, r = 8.98 rad/s (4 cuentas/ciclo): media 8.97, desvio w real 0.33 rad/s (4 %), PWM 30 +- 10.1
+N = 40, r = 2.24 rad/s (2 cuentas/ciclo): media 2.24, desvio w real 0.17 rad/s (7 %), PWM 19 +- 9.4
+N = 40, r = 4.49 rad/s (4 cuentas/ciclo): media 4.49, desvio w real 0.17 rad/s (4 %), PWM 30 +- 9.5
+
+===== D6: PI en el banco no lineal (01-Dec-2026 00:34:21) =====
+
+N = 20, aire (V_bat 7.5 V, Kp 0.282, Ki 7.21, Ts 5 ms); PWM saturado 0 % del tiempo
+  escalon     t0 satura |   Mp[%]  tr[ms] ts5[ms]     ess |  Mp_med  tr_med  ts_med | r/s de rueda
+   0->15     0.50      0 |     4.6      10      50   -0.00 |     4.7      20      20
+  15->30     1.00      0 |     9.6      10      30   -0.02 |     5.7      15      30
+  30->45     1.50      0 |     5.7      10     265    0.00 |     2.9      15      20
+  45->30     2.00      0 |     5.7      10      30   -0.02 |     5.5      15      35
+  30->15     2.50      0 |     6.3      10      30    0.02 |     2.8      15      20
+  15->0      3.00      0 |     1.0      10      15    0.01 |     0.0      20      20
+   0->-15    3.50      0 |     4.5      10      15    0.03 |     4.7      20      20
+ -15->-30    4.00      0 |     9.4      10      40    0.02 |     5.7      15      35
+ -30->30     4.50      1 |     1.0      50      75   -0.02 |     0.5      50      80
+  30->0      5.00      0 |     0.5      10      15    0.00 |     0.0      15      20
+Regimen: desvio de w real 0.32 rad/s (14.3 % de una cuenta/ciclo); desvio del PWM 9.7
+
+N = 20, carrito (V_bat 7.5 V, Kp 0.282, Ki 7.21, Ts 5 ms); PWM saturado 0 % del tiempo
+  escalon     t0 satura |   Mp[%]  tr[ms] ts5[ms]     ess |  Mp_med  tr_med  ts_med | r/s de rueda
+   0->15     0.50      0 |     9.7      20      90    0.02 |     8.5      30      75
+  15->30     1.00      0 |    12.7      20      95   -0.01 |    13.2      25     100
+  30->45     1.50      0 |    12.8      20     100    0.02 |    14.2      25     105
+  45->30     2.00      0 |    11.9      20     105    0.00 |    13.0      25     115
+  30->15     2.50      0 |    11.9      20      90   -0.01 |    10.2      25      95
+  15->0      3.00      0 |     0.3      20      25   -0.03 |     3.7      25      30
+   0->-15    3.50      0 |    13.3      20     110   -0.01 |    12.2      30      90
+ -15->-30    4.00      0 |    12.5      20      95    0.00 |    13.2      25     100
+ -30->30     4.50      1 |     0.8      50      65    0.01 |     0.5      50      70
+  30->0      5.00      0 |     7.3      20      70   -0.03 |     7.5      25      75
+Regimen: desvio de w real 0.16 rad/s (7.2 % de una cuenta/ciclo); desvio del PWM 9.1
+
+N = 40, aire (V_bat 7.5 V, Kp 0.527, Ki 14.4, Ts 5 ms); PWM saturado 0 % del tiempo
+  escalon     t0 satura |   Mp[%]  tr[ms] ts5[ms]     ess |  Mp_med  tr_med  ts_med | r/s de rueda
+   0->7.5    0.50      0 |     4.4      10      15    0.01 |     4.7      20      20
+ 7.5->15     1.00      0 |     9.6      10      30   -0.00 |     5.7      15      30
+  15->22.5   1.50      0 |     5.5      10     365   -0.01 |     2.9      15      15
+22.5->15     2.00      0 |     8.0      10      30   -0.00 |     5.5      15      35
+  15->7.5    2.50      0 |     6.8      10      40    0.01 |     6.5      15      35
+ 7.5->0      3.00      0 |     0.9      10      15    0.00 |     0.0      20      20
+   0->-7.5   3.50      0 |     4.0      10      40   -0.01 |     1.0      20      20
+-7.5->-15    4.00      0 |     8.9      10      30    0.01 |     5.7      15      30
+ -15->15     4.50      1 |     1.1      30      65   -0.00 |     0.5      35      65
+  15->0      5.00      0 |     3.3      10      15    0.00 |     1.9      15      20
+Regimen: desvio de w real 0.16 rad/s (14.1 % de una cuenta/ciclo); desvio del PWM 9.0
+
+N = 40, carrito (V_bat 7.5 V, Kp 0.527, Ki 14.4, Ts 5 ms); PWM saturado 0 % del tiempo
+  escalon     t0 satura |   Mp[%]  tr[ms] ts5[ms]     ess |  Mp_med  tr_med  ts_med | r/s de rueda
+   0->7.5    0.50      0 |     5.1      15      65    0.01 |     4.7      25      25
+ 7.5->15     1.00      0 |     8.5      15      60   -0.01 |     9.4      20      65
+  15->22.5   1.50      0 |     6.9      15      75   -0.00 |     6.7      20      65
+22.5->15     2.00      0 |    10.3      15      60   -0.01 |     9.3      20      65
+  15->7.5    2.50      0 |     9.0      15      70    0.01 |    10.2      20      75
+ 7.5->0      3.00      0 |     0.0      15      20   -0.00 |     0.0      20      25
+   0->-7.5   3.50      0 |     6.4      15      55    0.01 |     4.7      20      25
+-7.5->-15    4.00      0 |     7.7      15      60    0.01 |     5.7      20      65
+ -15->15     4.50      1 |     0.7      40      65   -0.01 |     0.5      45      70
+  15->0      5.00      0 |     2.5      15      20   -0.01 |     1.9      20      25
+Regimen: desvio de w real 0.12 rad/s (10.3 % de una cuenta/ciclo); desvio del PWM 8.5
+
+===== Velocidad baja (aire) =====
+N = 20, r = 4.49 rad/s (2 cuentas/ciclo): media 4.49, desvio w real 0.33 rad/s (7 %), PWM 19 +- 9.9
+N = 20, r = 8.98 rad/s (4 cuentas/ciclo): media 8.97, desvio w real 0.33 rad/s (4 %), PWM 30 +- 10.1
+N = 40, r = 2.24 rad/s (2 cuentas/ciclo): media 2.24, desvio w real 0.17 rad/s (7 %), PWM 19 +- 9.4
+N = 40, r = 4.49 rad/s (4 cuentas/ciclo): media 4.49, desvio w real 0.17 rad/s (4 %), PWM 30 +- 9.5

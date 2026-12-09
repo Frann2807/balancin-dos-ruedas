@@ -1,0 +1,4 @@
+Plotted to 'C:\Users\Francisco Miranda\Desktop\ProyectoCyS\PCB\Balancin_PCB\Balancin_PCB-B_Cu.svg'.
+Plotted to 'C:\Users\Francisco Miranda\Desktop\ProyectoCyS\PCB\Balancin_PCB\Balancin_PCB-B_Mask.svg'.
+Info: Done.
+Info: Done.

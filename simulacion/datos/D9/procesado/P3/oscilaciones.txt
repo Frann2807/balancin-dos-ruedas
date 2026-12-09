@@ -1,0 +1,20 @@
+| Caso | Registro | Fuente | Rápida: f [Hz] | θ [°] | x [mm] | Lenta: T [s] | θ [°] | x [mm] | Desvío θ [°] | x mín / máx [mm] | Desvío PWM |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cascada (perfil final) | perfil4\_01 | robot | 4,0 | 0,32 | 0,20 | 0,59 | 0,49 | 1,4 | 0,42 | -1,9 / 1,9 | 12 |
+| Cascada (perfil final) | perfil4\_01 | sim | 8,4 | 0,96 | 0,30 | 3,1 | 0,55 | 1,9 | 0,69 | -2,2 / 2,6 | 16 |
+| Cascada (perfil final) | perfil4\_02 | robot | 4,1 | 0,60 | 0,29 | 7,3 | 0,26 | 1,1 | 0,54 | -1,4 / 2,1 | 13 |
+| Cascada (perfil final) | perfil4\_02 | sim | 8,3 | 0,96 | 0,30 | 9,9 | 0,16 | 2,5 | 0,69 | -3,4 / 2,4 | 16 |
+| Cascada + carga 43 g (sim sin carga) | cascada\_carga43\_01 | robot | 5,4 | 0,28 | 0,27 | 8,6 | 0,36 | 0,94 | 0,88 | -4,1 / 2,4 | 16 |
+| Cascada + carga 43 g (sim sin carga) | cascada\_carga43\_01 | sim | 8,2 | 0,97 | 0,30 | 5,4 | 0,62 | 1,6 | 0,69 | -1,9 / 2,3 | 16 |
+| LQR B + fv 25 | perfil1\_fv25\_01 | robot | 14 | 0,74 | 0,30 | 7,0 | 0,89 | 19 | 0,65 | -17 / 20 | 17 |
+| LQR B + fv 25 | perfil1\_fv25\_01 | sim | 8,1 | 0,79 | 0,45 | 2,9 | 1,00 | 15 | 0,74 | -15 / 15 | 15 |
+| LQR B + fv 25 | perfil1\_fv25\_02 | robot | 16 | 0,78 | 0,28 | 5,3 | 0,96 | 21 | 0,75 | -15 / 28 | 20 |
+| LQR B + fv 25 | perfil1\_fv25\_02 | sim | 8,9 | 0,76 | 0,45 | 2,8 | 1,00 | 14 | 0,74 | -15 / 13 | 15 |
+| LQR B + fv 35 | perfil1\_fv35\_02 | robot | 18 | 1,1 | 0,39 | 4,1 | 1,0 | 18 | 0,95 | -20 / 17 | 28 |
+| LQR B + fv 35 | perfil1\_fv35\_02 | sim | 9,3 | 0,76 | 0,44 | 2,9 | 0,95 | 13 | 0,70 | -14 / 13 | 16 |
+| LQR B + fv 35 | perfil1\_01 | robot | 17 | 1,1 | 0,41 | 5,2 | 0,91 | 18 | 0,90 | -20 / 17 | 27 |
+| LQR B + fv 35 | perfil1\_01 | sim | 9,6 | 0,78 | 0,45 | 2,8 | 1,0 | 16 | 0,76 | -17 / 15 | 16 |
+| LQR D9 sin filtro | lqr\_obs\_01 | robot | 23 | 1,4 | 0,55 | 5,0 | 0,87 | 12 | 1,0 | -16 / 8,4 | 54 |
+| LQR D9 sin filtro | lqr\_obs\_01 | sim | 11 | 0,69 | 0,37 | 3,0 | 0,76 | 12 | 0,61 | -12 / 14 | 19 |
+| PD + posicion | perfil2\_01 | robot | 8,6 | 1,8 | 0,86 | 4,4 | 2,2 | 70 | 1,6 | -70 / 70 | 28 |
+| PD + posicion | perfil2\_01 | sim | 7,8 | 1,7 | 0,97 | 4,1 | 1,7 | 59 | 1,5 | -58 / 62 | 24 |

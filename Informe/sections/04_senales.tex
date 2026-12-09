@@ -1,0 +1,82 @@
+\section{Sensores y estimación}
+\label{sec:senales}
+
+\subsection{IMU}
+\label{sec:ruido}
+\noindent
+\begin{minipage}[t]{0.67\linewidth}
+\setlength{\parindent}{1.5em}
+\vspace{0pt}
+La IMU (MPU6050) está sobre el eje del cuerpo, a $h_{imu}$ del eje de las
+ruedas (\cref{fig:imu_ejes}). Se usan dos ejes del acelerómetro y uno
+del giróscopo ($y_s$). El sensor está montado girado: su eje $x_s$ va a lo
+largo del cuerpo y su eje $z_s$ hacia adelante, así que $f_z$ se lee en el
+canal $a_x$ y $f_x$ en el canal $a_z$.
+
+Un acelerómetro mide la fuerza específica, $\mathbf{f}=\mathbf{a}-\mathbf{g}$,
+con $\mathbf{a}$ su aceleración y $\mathbf{g}$ la de la gravedad:
+la fuerza que hacen sobre su masa de prueba los resortes que la sostienen,
+por unidad de masa. La gravedad actúa igual sobre la masa y sobre la carcasa,
+así que en reposo marca $+g$ hacia arriba y en caída libre, cero.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.30\linewidth}
+\vspace{0pt}\centering
+\includegraphics[width=\linewidth]{imu_ejes.pdf}
+\captionof{figure}{Ejes del cuerpo y del sensor (azul).}
+\label{fig:imu_ejes}
+\end{minipage}
+
+En los ejes del cuerpo, con $\ddot x$ la aceleración del eje de las ruedas,
+\begin{align}
+f_{x} &= \ddot x\cos\theta + h_{imu}\ddot\theta - g\sin\theta, \label{eq:fx}\\
+f_{z} &= \ddot x\sin\theta - h_{imu}\dot\theta^2 + g\cos\theta, \label{eq:fz}
+\end{align}
+donde $h_{imu}\ddot\theta$ y $h_{imu}\dot\theta^2$ son las aceleraciones
+tangencial y centrípeta de la IMU. El giróscopo mide
+$\omega_g=\dot\theta+b_g$, con $b_g$ un sesgo que cambia lentamente. El
+ángulo del acelerómetro, $\theta_a=-\operatorname{atan2}(f_x,f_z)$, es el
+que calcula el firmware con los dos canales. Para ángulos pequeños se
+expande en
+\begin{equation}
+\label{eq:contaminacion}
+\theta_a \simeq \theta - \frac{\ddot x + h_{imu}\ddot\theta}{g}:
+\end{equation}
+la aproximación, que no se usa en el código sino para el análisis, muestra
+que el acelerómetro da el ángulo del cuerpo solo si el robot no acelera:
+la traslación y el giro contaminan la lectura. Esta contaminación limita a todo
+estimador que lo use. El ruido medido con el robot quieto es de
+\SI{1,54e-3}{\radian\per\second} por muestra en el giróscopo y de
+$0{,}005\,g$ por eje en el acelerómetro (unos \SI{0,29}{\degree}). El modelo
+agrega el filtro interno, el muestreo, el ruido, la saturación y la
+cuantización de cada canal (anexo, sensores).
+
+\subsection{Observador de estado completo}
+\label{sec:observador}
+\label{sec:encoder}
+El observador \cite{ogata2010} usa el modelo lineal de la planta: predice el estado con la
+tensión aplicada, $\hat{\mathbf{x}}^-_k$, y lo corrige con la diferencia
+entre lo medido y lo predicho,
+\begin{equation}
+\label{eq:observador}
+\hat{\mathbf{x}}_k = \hat{\mathbf{x}}^-_k + M\left(\mathbf{y}_k - C\hat{\mathbf{x}}^-_k\right),\qquad
+\hat{\mathbf{x}}^-_{k+1} = A_d\hat{\mathbf{x}}_k + B_dv_k,
+\end{equation}
+con $A_d$ y $B_d$ la planta \eqref{eq:ss} discretizada con retención de
+orden cero, más el sesgo del giróscopo como quinto estado. Las mediciones
+$\mathbf{y}_k$ son el encoder, $\alpha=x/r_w-\theta$, y el giróscopo,
+$\dot\theta+b_g$, con su matriz de salida $C$. $M$ es la ganancia de régimen del estimador
+calculada en discreto, cuyo ruido de proceso incluye un torque
+entre rueda y cuerpo que representa la fricción que el modelo lineal no
+tiene.
+
+Se probó primero estimar el ángulo con un filtro que combina el giróscopo
+con el acelerómetro, y se descartó: durante el balance el acelerómetro
+mide la aceleración del cuerpo además de la gravedad
+\eqref{eq:contaminacion}. En las caídas libres (M7), cuando el cuerpo pasa
+por \SI{30}{\degree}, ese filtro se equivoca unos \SI{8}{\degree} y el
+observador \SI{0,3}{\degree}; en lazo cerrado le baja la fase al control
+de 51 a \SI{16}{\degree} (\cref{sec:margenes}). El acelerómetro solo se
+usa para el ángulo inicial, porque el encoder y el giróscopo no ven la
+vertical: con el robot quieto, antes de armar, el observador toma el
+ángulo del acelerómetro filtrado; desde el armado sigue solo con el
+encoder y el giróscopo.

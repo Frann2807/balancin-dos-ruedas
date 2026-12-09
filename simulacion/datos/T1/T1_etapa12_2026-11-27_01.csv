@@ -1,0 +1,9 @@
+magnitud,repeticion,valor,resolucion,unidad,instrumento,nota,excluir
+piezas_etapa_con_ruedas,1,39,1,g,balanza,"piezas de la etapa 1:2 de los dos lados MAS las dos ruedas (con engranaje y 623zz), pesadas juntas",0
+piezas_etapa_con_ruedas,2,39,1,g,balanza,,0
+piezas_etapa_con_ruedas,3,40,1,g,balanza,,0
+piezas_etapa_con_ruedas,4,39,1,g,balanza,"anotado como 39,g en el chat; se interpreta 39",0
+piezas_etapa_con_ruedas,5,39,1,g,balanza,,0
+e_ejes,1,19,1,mm,calibre,lectura redondeada informada como 19 mm; reemplazada por la lectura con calibre (repeticion 2),1
+e_ejes,2,19.20,0.02,mm,calibre,"centro del eje de la rueda a centro del eje del motor, con la etapa montada",0
+otras_piezas_quitadas,1,,1,g,balanza,tornillos y soportes que se quitan al montar la rueda directa (informado por Francisco 27/11); no pesados; por balance 118.2 - 39.2 + 12 - 84 = ~7 g,0

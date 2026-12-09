@@ -1,0 +1,85 @@
+D7 balancin sin control - 2026-12-03 00:19
+
+== M6 (T3_colgado_motor_conetapa_01.csv) ==
+Giro crudo: Kalman con rk = 0,2 (el acelerometro reconstruido queda en -199..211 deg; con rk = 5 sale de +-1000 deg)
+Frecuencia libre del cuerpo colgado (M6, 6 ventanas): 12.81 rad/s (12.55 a 13.05); periodo 0.490 s
+  modelo con J_p de T1 (pivote ideal): 12.14 rad/s; T1 sobre el canto medio 0.509 s
+  -> J_p efectivo del montaje colgado: 7.47e-05 kg m2 (T1: 0.000101, -26 %)
+
+caso                          RMSE w %    patada  motor L%  motor R% Delta max
+rho +1, juego 0                    4.5      0.90      1.05      2.84      0.0 deg
+rho +1, juego medido               4.5      0.86      1.06      2.84      3.1 deg
+rho +1, juego doble                4.5      0.88      1.05      2.84      5.1 deg
+rho +1, medido, k_c x0,1           4.5      0.86      1.06      2.84      3.1 deg
+rho +1, medido, k_c x10            4.5      0.86      1.06      2.84      3.1 deg
+rho -1, juego medido              21.9      0.13      1.05      2.84      3.0 deg
+rho +1, medido, J_p de T1         16.6      0.30      1.05      2.84      3.1 deg
+  RMSE w: de la velocidad del cuerpo, en % del rango medido (2.41 rad/s)
+  patada: amplitud simulada / medida de la oscilacion libre despues de cada escalon (mediana de 6)
+
+== M7: caidas libres ==
+
+-- N = 40 (conetapa): juego L 3.9, R 15.6 deg --
+lambda del modelo sin juego, freno: 9.44 1/s
+lambda del modelo sin juego, libre: 9.44 1/s
+Caida simulada desde 0,3 deg en reposo (freno): lambda ajustado y tiempo de 1 a 30 deg
+  juego x0: lambda 9.44 1/s, t(1->30 deg) = 0.363 s
+  juego x1: lambda 9.94 1/s, t(1->30 deg) = 0.363 s
+  juego x2: lambda 7.90 1/s, t(1->30 deg) = 0.335 s
+registro                lambda  t10-30  cuentas | caso                  t10-30   err %    RMSE  cuent
+conetapa freno 01         9.12   0.120    0/0   | juego 0                0.118    -1.7    0.41     -0
+                                               | juego medido           0.118    -1.7    0.42     -0
+                                               | juego doble            0.118    -1.7    0.42     -0
+conetapa freno 02        11.95   0.106    0/0   | juego 0                0.108    +1.9    0.85     -0
+                                               | juego medido           0.108    +1.9    0.84     -0
+                                               | juego doble            0.108    +1.9    0.84     -0
+conetapa freno 03        11.90   0.114    0/1   | juego 0                0.114    +0.0    0.17     -0
+                                               | juego medido           0.114    +0.0    0.19     -0
+                                               | juego doble            0.114    -0.1    0.19     -0
+conetapa libre 01        11.61   0.106    0/0   | juego 0                0.109    +2.7    0.94     -0
+                                               | juego medido           0.108    +2.3    0.93     -0
+                                               | juego doble            0.109    +2.7    0.93     -0
+conetapa libre 02         7.69   0.140    0/0   | juego 0                0.125   -11.1    5.43     -0
+                                               | juego medido           0.124   -11.1    5.45     -0
+                                               | juego doble            0.125   -10.7    5.45     -0
+conetapa libre 03         7.52   0.142    0/0   | juego 0                0.124   -12.4    3.03     -0
+                                               | juego medido           0.124   -12.4    3.04     -0
+                                               | juego doble            0.125   -12.0    3.04     -0
+
+-- N = 20 (sinetapa): juego L 2.8, R 2.8 deg --
+lambda del modelo sin juego, freno: 9.65 1/s
+lambda del modelo sin juego, libre: 9.65 1/s
+Caida simulada desde 0,3 deg en reposo (freno): lambda ajustado y tiempo de 1 a 30 deg
+  juego x0: lambda 9.65 1/s, t(1->30 deg) = 0.354 s
+  juego x1: lambda 9.99 1/s, t(1->30 deg) = 0.364 s
+  juego x2: lambda 9.09 1/s, t(1->30 deg) = 0.339 s
+registro                lambda  t10-30  cuentas | caso                  t10-30   err %    RMSE  cuent
+sinetapa freno 01         9.66   0.120    0/0   | juego 0                0.120    +0.0    0.02      0
+                                               | juego medido           0.120    +0.0    0.02      0
+                                               | juego doble            0.120    +0.0    0.02      0
+sinetapa freno 02         9.49   0.114    0/0   | juego 0                0.113    -0.8    0.16      0
+                                               | juego medido           0.114    -0.4    0.16      0
+                                               | juego doble            0.114    +0.0    0.16      0
+sinetapa freno 03        10.42   0.112    0/1   | juego 0                0.112    -0.0    0.05      0
+                                               | juego medido           0.112    -0.0    0.05      0
+                                               | juego doble            0.112    -0.0    0.05      0
+sinetapa libre 01        10.52   0.110    0/0   | juego 0                0.114    +3.6    1.48      0
+                                               | juego medido           0.114    +3.5    1.48      0
+                                               | juego doble            0.114    +3.6    1.48      0
+sinetapa libre 02         6.96   0.142    0/0   | juego 0                0.129    -9.2    4.72      0
+                                               | juego medido           0.129    -9.1    4.72      0
+                                               | juego doble            0.129    -9.2    4.72      0
+sinetapa libre 03         9.11   0.122    0/0   | juego 0                0.118    -3.3    1.30      0
+                                               | juego medido           0.118    -3.3    1.30      0
+                                               | juego doble            0.117    -3.8    1.30      0
+
+== Resumen M7 (sin la caida atajada): tiempo de 10 a 30 deg (criterio +-10 %) y lambda ==
+N    caso             media %   max |%|  n dentro  RMSE deg
+40   juego 0             -1.6      11.1      4/5       1.56
+40   juego medido        -1.7      11.1      4/5       1.57
+40   juego doble         -1.6      10.7      4/5       1.57
+     lambda medido N = 40: media 10.45, de 7.69 a 11.95 1/s (n = 5)
+20   juego 0             -1.6       9.2      6/6       1.29
+20   juego medido        -1.6       9.1      6/6       1.29
+20   juego doble         -1.5       9.2      6/6       1.29
+     lambda medido N = 20: media 9.36, de 6.96 a 10.52 1/s (n = 6)

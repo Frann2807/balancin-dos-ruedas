@@ -1,0 +1,5 @@
+paso,crudo_deg,corregido_deg,sd_deg,a_g,nota
+cerocolgado,,,0.25,1.006,"offset medido 3.85 deg y guardado en la flash; colgado sin ruedas sobre la parte redonda del eje; firmware 0af0913"
+angcolgado_1,183.86,180.02,0.26,1.007,CUMPLE
+angcolgado_2,183.91,180.06,0.25,1.007,CUMPLE
+angcolgado_3,183.99,180.14,0.24,1.007,CUMPLE

@@ -1,0 +1,27 @@
+# MATLAB / Simulink
+slprj/
+*.slxc
+*.mexw64
+*.asv
+*.autosave
+# LaTeX
+Informe/*.aux
+Informe/*.log
+Informe/*.out
+Informe/*.toc
+Informe/*.bbl
+Informe/*.blg
+Informe/*.bcf
+Informe/*.run.xml
+Informe/*.synctex.gz
+Informe/*.loc
+# Python
+__pycache__/
+*.pyc
+# Arduino
+firmware/**/build/
+# KiCad
+PCB/**/*-backups/
+PCB/**/fp-info-cache
+PCB/**/*.kicad_prl
+PCB/**/*.lck

@@ -1,0 +1,17 @@
+Se presenta el modelado, la estimación de estado y el control discreto de
+un balancín de dos ruedas construido con un ESP32-C3, una IMU MPU-6050, un
+puente H DRV8833 y dos motores N20 con encoder y caja de relación 20. El
+modelo no lineal se construye por capas (driver, motor, caja con juego,
+encoder, rueda y cuerpo), a partir de los diagramas de cuerpo libre, y
+cada capa se identifica y se valida contra el robot. Como el acelerómetro
+ve la aceleración del cuerpo además de la gravedad, el estado se estima
+con un observador que usa solo el encoder y el giróscopo. Sobre el modelo
+linealizado se verifican la controlabilidad y la observabilidad y se
+diseña una cascada: un lazo externo discreto, que realimenta el estado
+estimado, fija la velocidad de referencia de cada rueda, que sigue un PI por motor. Se comparan
+dos lazos externos con la misma cascada, un LQR y un PD de ángulo, en la
+planta lineal, en la no lineal y en el robot. Los dos regulan el ángulo
+igual, pero solo el LQR controla la posición. Con el LQR el robot real
+balancea con un ciclo límite de menos de \SI{2}{\degree}, se recupera
+desde \SI{21}{\degree}, tolera \SI{43}{\gram} de carga, y avanza y gira
+por comandos con la posición y el rumbo que predice la simulación.

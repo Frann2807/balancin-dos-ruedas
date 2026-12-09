@@ -1,0 +1,5 @@
+P3 09-Dec-2026 14:50:30. N = 20, V_bat 8.20 V, observador; LQR B (k perfil 1) + fv 25; PD de D9 sin filtro. 2 cifras significativas.
+
+1) Lineal contra no lineal, theta0 = 10 grados, 6 s
+   LQR B + fv 25  | theta max lin 10 / nl 10 grados | x max lin 21 / nl 26 mm | PWM max lin 100 (equiv.) / nl 120 | dif. RMS de theta: primer segundo 0,67, ultimos 3 s NaN grados; nl: theta +-1,3 en regimen (lin: 0,0027)
+   PD + posicion  | theta max lin 10 / nl 10 grados | x max lin 16 / nl 38 mm | PWM max lin 150 (equiv.) / nl 160 | dif. RMS de theta: primer segundo 0,68, ultimos 3 s NaN grados; nl: theta +-2,3 en regimen (lin: 0,059)
